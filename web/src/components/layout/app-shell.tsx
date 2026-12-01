@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Activity, Archive, ChevronsLeft, ChevronsRight, Cpu, HardDrive, Info, KeyRound, Layers3, LayoutDashboard, LayoutTemplate, ListChecks, LogOut, Menu, Moon, Network as NetworkIcon, ScrollText, Server, Settings2, ShieldCheck, Sun, Users, X, type LucideIcon } from "lucide-react";
+import { Activity, Archive, ChevronsLeft, ChevronsRight, Cpu, HardDrive, Info, Layers3, LayoutDashboard, LayoutTemplate, ListChecks, LogOut, Menu, Moon, Network as NetworkIcon, ScrollText, Server, Settings2, ShieldCheck, Sun, Users, X, type LucideIcon } from "lucide-react";
 import { ApiError, api, unauthorizedEvent } from "@/api/client";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -198,13 +198,16 @@ export function AppShell() {
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={theme === "dark" ? i18nT("common.m-cc1d476e") : i18nT("common.m-6422f491")}>
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
-          <div className="hidden items-center gap-2 sm:flex">
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">{user.username.slice(0, 1).toUpperCase()}</span>
-            <span className="max-w-28 truncate text-sm">{user.username}</span>
-          </div>
-          <Button asChild variant="ghost" size="sm">
-            <Link to="/account" aria-label={i18nT("common.m-17877464")} title={i18nT("common.m-17877464")} data-testid="account-security-link">
-              <KeyRound className="h-4 w-4" /><span className="hidden md:inline">{i18nT("common.m-17877464")}</span>
+          <Button asChild variant="ghost" size="sm" className={cn("h-8 gap-2 px-1.5 sm:pr-3", pathname === "/account" && "bg-accent text-accent-foreground")}>
+            <Link
+              to="/account"
+              aria-label={`${i18nT("common.m-17877464")}: ${user.username}`}
+              aria-current={pathname === "/account" ? "page" : undefined}
+              title={i18nT("common.m-17877464")}
+              data-testid="account-security-link"
+            >
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">{user.username.slice(0, 1).toUpperCase()}</span>
+              <span className="hidden max-w-28 truncate text-sm sm:inline">{user.username}</span>
             </Link>
           </Button>
           <Button variant="ghost" size="sm" onClick={() => void logout()} aria-label={i18nT("common.m-094774b4")}>
