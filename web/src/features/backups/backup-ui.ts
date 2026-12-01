@@ -1,27 +1,28 @@
 import { ApiError } from "@/api/client";
 import type { BackupStatus, Role } from "@/api/types";
 
+import { currentLocale, i18nT } from "@/i18n";
 export type BackupTab = "backups" | "schedules" | "repositories";
 export type BackupNotice = { tone: "success" | "error"; text: string };
 
 export const backupPageSize = 25;
 
 export const backupStatusMeta: Record<BackupStatus, { label: string; tone: "success" | "warning" | "destructive" | "secondary" | "default" }> = {
-  running: { label: "备份中", tone: "warning" },
-  completed: { label: "已完成", tone: "success" },
-  failed: { label: "失败", tone: "destructive" },
-  interrupted: { label: "已中断", tone: "secondary" },
-  deleting: { label: "删除中", tone: "warning" },
-  delete_failed: { label: "删除失败", tone: "destructive" },
+  running: { label: i18nT("common.m-9581738b"), tone: "warning" },
+  completed: { label: i18nT("common.m-e99b48a2"), tone: "success" },
+  failed: { label: i18nT("common.m-3e3c8068"), tone: "destructive" },
+  interrupted: { label: i18nT("common.m-8dd5ad76"), tone: "secondary" },
+  deleting: { label: i18nT("common.m-ba46be97"), tone: "warning" },
+  delete_failed: { label: i18nT("common.m-72250c59"), tone: "destructive" },
 };
 
 export const verifyMeta = {
-  unknown: { label: "未校验", tone: "secondary" as const },
-  verified: { label: "校验通过", tone: "success" as const },
-  failed: { label: "校验失败", tone: "destructive" as const },
+  unknown: { label: i18nT("common.m-dd9429c8"), tone: "secondary" as const },
+  verified: { label: i18nT("backups.m-7035f86d"), tone: "success" as const },
+  failed: { label: i18nT("backups.m-2da7449d"), tone: "destructive" as const },
 };
 
-const dateTime = new Intl.DateTimeFormat("zh-CN", {
+const dateTime = new Intl.DateTimeFormat(currentLocale(), {
   year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false,
 });
 
@@ -53,11 +54,11 @@ export function backupName(vmName: string) {
 }
 
 export function actionReason(role: Role | undefined, readOnly: boolean, action: "create" | "verify" | "restore" | "delete" | "admin") {
-  if (readOnly && action !== "verify") return "系统当前处于只读模式";
-  if (!role) return "正在读取账号权限";
-  if (action === "admin" && role !== "admin") return "仅管理员可执行此操作";
-  if (action === "restore" && role !== "admin") return "仅管理员可将备份恢复为新虚拟机";
-  if (action === "delete" && role !== "admin") return "仅管理员可删除备份";
-  if ((action === "create" || action === "verify") && role === "viewer") return "Viewer 账号只能查看备份";
+  if (readOnly && action !== "verify") return i18nT("common.m-c3efee76");
+  if (!role) return i18nT("backups.m-aa9f1d21");
+  if (action === "admin" && role !== "admin") return i18nT("backups.m-a640501b");
+  if (action === "restore" && role !== "admin") return i18nT("backups.m-2a841813");
+  if (action === "delete" && role !== "admin") return i18nT("backups.m-8d0c6f26");
+  if ((action === "create" || action === "verify") && role === "viewer") return i18nT("backups.m-bcf16ba5");
   return "";
 }

@@ -23,6 +23,7 @@ import { useNetworkDiagnosticsQuery } from "@/features/networks/use-network-diag
 import { useNetworkLeasesQuery } from "@/features/networks/use-network-leases-query";
 import { queryKeys } from "@/lib/query-keys";
 
+import { i18nT } from "@/i18n";
 export function NetworksPage() {
   const session = useSessionQuery();
   const queryClient = useQueryClient();
@@ -66,25 +67,25 @@ export function NetworksPage() {
   const readOnly = Boolean(session.data?.readOnly);
   const viewer = session.data?.user.role === "viewer";
   const canManage = Boolean(session.data) && !readOnly && !viewer;
-  const disabledReason = readOnly ? "系统当前处于只读模式" : viewer ? "当前账号没有管理网络的权限" : "";
+  const disabledReason = readOnly ? i18nT("common.m-c3efee76") : viewer ? i18nT("networks.m-74c77743") : "";
 
   const createMutation = useMutation({
     mutationFn: (input: VirtualNetworkCreateInput) => api.createNetwork(input),
     onSuccess: (network) => {
-      setSuccessMessage(`网络 ${network.name} 已创建。`);
+      setSuccessMessage(i18nT("networks.m-5e016301", { p0: (network.name) }));
       setCreateError("");
       setActionErrorText("");
       setCreateOpen(false);
       setCreateForm(initialCreateForm);
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.list });
     },
-    onError: (cause) => setCreateError(actionError(cause, "创建虚拟网络失败，请稍后重试。")),
+    onError: (cause) => setCreateError(actionError(cause, i18nT("networks.m-9eb3d193"))),
   });
 
   const updateMutation = useMutation({
     mutationFn: ({ name, input }: { name: string; input: ReturnType<typeof networkUpdateInput> }) => api.updateNetwork(name, input),
     onSuccess: (network) => {
-      setSuccessMessage(`网络 ${network.name} 配置已更新。`);
+      setSuccessMessage(i18nT("networks.m-d3ba9d11", { p0: (network.name) }));
       setEditError("");
       setActionErrorText("");
       setEditTarget(null);
@@ -92,25 +93,25 @@ export function NetworksPage() {
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.leases(network.name) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.diagnostics(network.name) });
     },
-    onError: (cause) => setEditError(actionError(cause, "更新虚拟网络失败，请稍后重试。")),
+    onError: (cause) => setEditError(actionError(cause, i18nT("networks.m-1e3c01bd"))),
   });
 
   const actionMutation = useMutation({
     mutationFn: ({ name, action }: { name: string; action: VirtualNetworkAction }) => api.networkAction(name, action),
     onSuccess: (_, variables) => {
-      setSuccessMessage(`网络 ${variables.name} 已${variables.action === "start" ? "启动" : "停止"}。`);
+      setSuccessMessage(i18nT("networks.m-e09b9c26", { p0: (variables.name), p1: (variables.action === "start" ? i18nT("common.m-ebd26da4") : i18nT("common.m-a17f70a8")) }));
       setActionErrorText("");
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.list });
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.leases(variables.name) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.diagnostics(variables.name) });
     },
-    onError: (cause) => setActionErrorText(actionError(cause, "更新网络状态失败，请稍后重试。")),
+    onError: (cause) => setActionErrorText(actionError(cause, i18nT("networks.m-c7181fb7"))),
   });
 
   const deleteMutation = useMutation({
     mutationFn: (name: string) => api.deleteNetwork(name),
     onSuccess: (_, name) => {
-      setSuccessMessage(`网络 ${name} 已删除。`);
+      setSuccessMessage(i18nT("networks.m-9a28421e", { p0: (name) }));
       setActionErrorText("");
       setDeleteTarget(null);
       setDeleteName("");
@@ -124,71 +125,71 @@ export function NetworksPage() {
       queryClient.removeQueries({ queryKey: queryKeys.networks.diagnostics(name) });
       queryClient.removeQueries({ queryKey: queryKeys.networks.portForwards(name) });
     },
-    onError: (cause) => setDeleteError(actionError(cause, "删除虚拟网络失败，请稍后重试。")),
+    onError: (cause) => setDeleteError(actionError(cause, i18nT("networks.m-0baeb726"))),
   });
 
   const addHostMutation = useMutation({
     mutationFn: ({ name, input }: { name: string; input: NetworkDHCPHostInput }) => api.addNetworkDHCPHost(name, input),
     onSuccess: (network) => {
-      setSuccessMessage(`网络 ${network.name} 的静态主机条目已添加，${network.active ? "已立即生效。" : "将在网络启动后生效。"}`);
+      setSuccessMessage(i18nT("networks.m-1d6dd415", { p0: (network.name), p1: (network.active ? i18nT("common.m-c7f3eaed") : i18nT("common.m-edd5873b")) }));
       setHostError("");
       setActionErrorText("");
       setHostForm(initialHostForm);
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.list });
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.diagnostics(network.name) });
     },
-    onError: (cause) => setHostError(actionError(cause, "添加静态主机失败，请稍后重试。")),
+    onError: (cause) => setHostError(actionError(cause, i18nT("networks.m-84cbd536"))),
   });
 
   const deleteHostMutation = useMutation({
     mutationFn: ({ name, host }: { name: string; host: NetworkDHCPHost }) => api.deleteNetworkDHCPHost(name, hostIdentity(host)),
     onSuccess: (network, variables) => {
-      setSuccessMessage(`网络 ${network.name} 的静态主机 ${hostIdentity(variables.host)} 已删除。`);
+      setSuccessMessage(i18nT("networks.m-3454b9fa", { p0: (network.name), p1: (hostIdentity(variables.host)) }));
       setHostError("");
       setActionErrorText("");
       setHostDeleteTarget(null);
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.list });
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.diagnostics(network.name) });
     },
-    onError: (cause) => setHostError(actionError(cause, "删除静态主机失败，请稍后重试。")),
+    onError: (cause) => setHostError(actionError(cause, i18nT("networks.m-662d29b9"))),
   });
 
   const addDNSHostMutation = useMutation({
     mutationFn: ({ name, input }: { name: string; input: NetworkDNSHostInput }) => api.addNetworkDNSHost(name, input),
     onSuccess: (network) => {
-      setSuccessMessage(`网络 ${network.name} 的 DNS 记录已添加，${network.active ? "已立即生效。" : "将在网络启动后生效。"}`);
+      setSuccessMessage(i18nT("networks.m-7a10178f", { p0: (network.name), p1: (network.active ? i18nT("common.m-c7f3eaed") : i18nT("common.m-edd5873b")) }));
       setDNSHostError("");
       setActionErrorText("");
       setDNSHostForm(initialDNSHostForm);
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.list });
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.diagnostics(network.name) });
     },
-    onError: (cause) => setDNSHostError(actionError(cause, "添加 DNS 记录失败，请稍后重试。")),
+    onError: (cause) => setDNSHostError(actionError(cause, i18nT("networks.m-45c13706"))),
   });
 
   const deleteDNSHostMutation = useMutation({
     mutationFn: ({ name, host }: { name: string; host: NetworkDNSHost }) => api.deleteNetworkDNSHost(name, host.ip),
     onSuccess: (network, variables) => {
-      setSuccessMessage(`网络 ${network.name} 的 DNS 记录 ${variables.host.ip} 已删除。`);
+      setSuccessMessage(i18nT("networks.m-467643e7", { p0: (network.name), p1: (variables.host.ip) }));
       setDNSHostError("");
       setActionErrorText("");
       setDNSHostDeleteTarget(null);
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.list });
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.diagnostics(network.name) });
     },
-    onError: (cause) => setDNSHostError(actionError(cause, "删除 DNS 记录失败，请稍后重试。")),
+    onError: (cause) => setDNSHostError(actionError(cause, i18nT("networks.m-fd71756b"))),
   });
 
   const reserveLeaseMutation = useMutation({
     mutationFn: ({ name, ip }: { name: string; ip: string }) => api.reserveNetworkLease(name, { ip }),
     onSuccess: (network, variables) => {
-      setSuccessMessage(`租约 ${variables.ip} 已保留为网络 ${network.name} 的静态主机。`);
+      setSuccessMessage(i18nT("networks.m-b58b8fb6", { p0: (variables.ip), p1: (network.name) }));
       setActionErrorText("");
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.list });
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.leases(network.name) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.diagnostics(network.name) });
     },
-    onError: (cause) => setActionErrorText(actionError(cause, "保留租约地址失败，请稍后重试。")),
+    onError: (cause) => setActionErrorText(actionError(cause, i18nT("networks.m-66377056"))),
   });
 
   function updateCreateForm<K extends keyof CreateFormState>(key: K, value: CreateFormState[K]) {
@@ -218,9 +219,9 @@ export function NetworksPage() {
       anchor.download = filename;
       anchor.click();
       URL.revokeObjectURL(url);
-      setSuccessMessage(`网络 ${network} 的静态主机已导出：${filename}`);
+      setSuccessMessage(i18nT("networks.m-9bf40c4b", { p0: (network), p1: (filename) }));
     } catch (cause) {
-      setHostError(actionError(cause, "导出静态主机失败，请稍后重试。"));
+      setHostError(actionError(cause, i18nT("networks.m-8ff1eba5")));
     } finally {
       setHostTransfer("");
     }
@@ -229,16 +230,16 @@ export function NetworksPage() {
   async function importHosts(network: string, file: File) {
     setHostError("");
     if (file.size > 1 << 20) {
-      setHostError("CSV 文件不能超过 1 MiB。");
+      setHostError(i18nT("networks.m-56cd2479"));
       return;
     }
     setHostTransfer("import");
     try {
       const result = await api.importNetworkDHCPHosts(network, await file.text());
-      setSuccessMessage(`网络 ${network} 静态主机导入完成：新增 ${result.imported} 条，跳过 ${result.skipped} 条。`);
+      setSuccessMessage(i18nT("networks.m-14f37d3a", { p0: (network), p1: (result.imported), p2: (result.skipped) }));
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.list });
     } catch (cause) {
-      setHostError(actionError(cause, "导入静态主机失败，请检查 CSV 格式后重试。"));
+      setHostError(actionError(cause, i18nT("networks.m-603af91d")));
     } finally {
       setHostTransfer("");
     }
@@ -251,7 +252,7 @@ export function NetworksPage() {
     setSuccessMessage("");
     setActionErrorText("");
     if (createForm.mode !== "bridge" && !createForm.subnet.trim() && !createForm.ipv6Subnet.trim()) {
-      setCreateError("IPv4 与 IPv6 子网至少需要填写一项。");
+      setCreateError(i18nT("networks.m-4bb10932"));
       return;
     }
     const mtuError = mtuInputError(createForm.mtu, Boolean(createForm.ipv6Subnet.trim()));
@@ -315,7 +316,7 @@ export function NetworksPage() {
     setSuccessMessage("");
     const ipv6 = hostIsIPv6(hostForm);
     if (ipv6 && !hostForm.id.trim() && !hostForm.name.trim()) {
-      setHostError("DHCPv6 静态主机需要填写 DUID/Client ID 或主机名。");
+      setHostError(i18nT("networks.m-81e9db49"));
       return;
     }
     addHostMutation.mutate({
@@ -336,11 +337,11 @@ export function NetworksPage() {
     setSuccessMessage("");
     const hostnames = splitDNSHostnames(dnsHostForm.hostnames);
     if (!dnsHostForm.ip.trim()) {
-      setDNSHostError("请填写 IPv4 或 IPv6 地址。");
+      setDNSHostError(i18nT("networks.m-b3b11c8b"));
       return;
     }
     if (!hostnames.length) {
-      setDNSHostError("请至少填写一个 DNS 主机名。");
+      setDNSHostError(i18nT("networks.m-4cfa8d81"));
       return;
     }
     addDNSHostMutation.mutate({ name: hostsNetwork, input: { ip: dnsHostForm.ip.trim(), hostnames } });
@@ -349,20 +350,19 @@ export function NetworksPage() {
   return (
     <>
       <PageHeader
-        title="虚拟网络"
-        breadcrumb="总览 / 网络"
-        description="管理 libvirt 虚拟网络、NAT、桥接、DHCP 范围和自动启动策略。"
+        title={i18nT("common.m-e462953b")}
+        breadcrumb={i18nT("networks.m-65e3a106")}
+        description={i18nT("networks.m-a8f52968")}
         actions={(
           <Button data-testid="network-create-toggle" disabled={!canManage || createMutation.isPending} title={disabledReason || undefined} onClick={() => { setCreateOpen((open) => !open); setCreateError(""); }}>
-            <Plus className="h-4 w-4" />新建网络
-          </Button>
+            <Plus className="h-4 w-4" />{i18nT("networks.m-e7b94b00")} </Button>
         )}
       />
 
       {!canManage ? (
         <div className="mb-4 flex items-start gap-2 rounded-lg border border-warning/35 bg-warning/10 px-4 py-3 text-sm text-warning" role="status" data-testid="network-manage-disabled-notice">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>{readOnly ? "只读模式已开启，网络写操作已禁用，仍可查看 DHCP 租约和诊断信息。" : "当前账号没有管理网络的权限，仍可查看 DHCP 租约和诊断信息。"}</span>
+          <span>{readOnly ? i18nT("networks.m-42e0ba46") : i18nT("networks.m-1ca17731")}</span>
         </div>
       ) : null}
 
@@ -384,8 +384,8 @@ export function NetworksPage() {
       {createOpen ? <NetworkCreateCard form={createForm} error={createError} canManage={canManage} pending={createMutation.isPending} onChange={updateCreateForm} onSubmit={submitCreate} onCancel={() => { setCreateOpen(false); setCreateError(""); }} /> : null}
       {editTarget ? <NetworkEditCard target={editTarget} form={editForm} error={editError} pending={updateMutation.isPending} onChange={updateEditForm} onSubmit={submitEdit} onCancel={() => { setEditTarget(null); setEditError(""); }} /> : null}
 
-      {query.isLoading ? <LoadingState label="正在读取虚拟网络" /> : null}
-      {query.isError ? <ErrorState message={query.error instanceof Error ? query.error.message : "无法读取虚拟网络"} onRetry={() => void query.refetch()} /> : null}
+      {query.isLoading ? <LoadingState label={i18nT("networks.m-7442855b")} /> : null}
+      {query.isError ? <ErrorState message={query.error instanceof Error ? query.error.message : i18nT("networks.m-5bdd44a2")} onRetry={() => void query.refetch()} /> : null}
 
       {query.data ? (
         <>

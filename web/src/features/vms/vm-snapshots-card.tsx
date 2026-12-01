@@ -24,7 +24,8 @@ import { overviewQueryKey } from "@/features/overview/use-overview-query";
 import { useVMSnapshotsQuery, vmQueryKey, vmSnapshotsQueryKey } from "@/features/vms/use-vm-query";
 import { queryKeys } from "@/lib/query-keys";
 
-const snapshotTimeFormatter = new Intl.DateTimeFormat("zh-CN", {
+import { currentLocale, i18nT, i18nTN } from "@/i18n";
+const snapshotTimeFormatter = new Intl.DateTimeFormat(currentLocale(), {
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
@@ -66,21 +67,21 @@ export function VMSnapshotsCard({ uuid, canMutate, disabledReason }: {
   const createMutation = useMutation({
     mutationFn: (input: VMSnapshotCreateInput) => api.createVMSnapshot(uuid, input),
     onSuccess: (snapshot) => {
-      setNotice({ tone: "success", text: `快照 ${snapshot.name} 已创建。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-bce57512", { p0: (snapshot.name) }) });
       setFormError("");
       setCreateOpen(false);
       setForm(initialForm());
       invalidateSnapshots();
     },
     onError: (cause) => {
-      setFormError(cause instanceof ApiError ? cause.message : "创建快照失败，请稍后重试。");
+      setFormError(cause instanceof ApiError ? cause.message : i18nT("vms.m-8c3add30"));
     },
   });
 
   const revertMutation = useMutation({
     mutationFn: (name: string) => api.revertVMSnapshot(uuid, name),
     onSuccess: (_result, name) => {
-      setNotice({ tone: "success", text: `快照 ${name} 已回滚，虚拟机状态已刷新。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-48c571f5", { p0: (name) }) });
       setRevertTarget(null);
       setActionError("");
       invalidateSnapshots();
@@ -89,20 +90,20 @@ export function VMSnapshotsCard({ uuid, canMutate, disabledReason }: {
       void queryClient.invalidateQueries({ queryKey: overviewQueryKey });
     },
     onError: (cause) => {
-      setActionError(cause instanceof ApiError ? cause.message : "回滚快照失败，请稍后重试。");
+      setActionError(cause instanceof ApiError ? cause.message : i18nT("vms.m-ceee9a39"));
     },
   });
 
   const deleteMutation = useMutation({
     mutationFn: (name: string) => api.deleteVMSnapshot(uuid, name),
     onSuccess: (_result, name) => {
-      setNotice({ tone: "success", text: `快照 ${name} 已删除。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-50635700", { p0: (name) }) });
       setDeleteTarget(null);
       setActionError("");
       invalidateSnapshots();
     },
     onError: (cause) => {
-      setActionError(cause instanceof ApiError ? cause.message : "删除快照失败，请稍后重试。");
+      setActionError(cause instanceof ApiError ? cause.message : i18nT("vms.m-98c3fef3"));
     },
   });
 
@@ -111,15 +112,15 @@ export function VMSnapshotsCard({ uuid, canMutate, disabledReason }: {
     if (!canMutate) return;
     const name = form.name.trim();
     if (!name) {
-      setFormError("请输入快照名称。");
+      setFormError(i18nT("vms.m-77f0b207"));
       return;
     }
     if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(name)) {
-      setFormError("快照名称需以字母或数字开头，仅允许字母、数字、点、下划线和短横线，最长 64 个字符。");
+      setFormError(i18nT("vms.m-6290c03c"));
       return;
     }
     if ((form.description ?? "").length > 1024) {
-      setFormError("快照描述不能超过 1024 个字符。");
+      setFormError(i18nT("vms.m-5e0b3e1f"));
       return;
     }
     setFormError("");
@@ -135,8 +136,8 @@ export function VMSnapshotsCard({ uuid, canMutate, disabledReason }: {
         <CardHeader>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <CardTitle>快照</CardTitle>
-              <CardDescription>查看 libvirt 域快照时间线。回滚会恢复磁盘状态，创建与回滚可能受磁盘格式和虚拟机运行状态限制。</CardDescription>
+              <CardTitle>{i18nT("common.m-83caf1ba")}</CardTitle>
+              <CardDescription>{i18nT("vms.m-467532e7")}</CardDescription>
             </div>
             <Button
               type="button"
@@ -144,11 +145,10 @@ export function VMSnapshotsCard({ uuid, canMutate, disabledReason }: {
               variant="outline"
               data-testid="vm-snapshot-create-toggle"
               disabled={!canMutate || createMutation.isPending}
-              title={disabledReason || "创建虚拟机快照"}
+              title={disabledReason || i18nT("vms.m-5d92b078")}
               onClick={() => { setCreateOpen((open) => !open); setFormError(""); setNotice(null); }}
             >
-              <Plus className="h-4 w-4" />创建快照
-            </Button>
+              <Plus className="h-4 w-4" />{i18nT("common.m-82f545bd")} </Button>
           </div>
         </CardHeader>
 
@@ -156,17 +156,17 @@ export function VMSnapshotsCard({ uuid, canMutate, disabledReason }: {
           <form onSubmit={submitCreate} className="border-y bg-muted/20 p-4" data-testid="vm-snapshot-create-form">
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="vm-snapshot-name">快照名称</Label>
-                <Input id="vm-snapshot-name" value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} placeholder="例如 before-upgrade" autoComplete="off" />
+                <Label htmlFor="vm-snapshot-name">{i18nT("vms.m-83ae8f09")}</Label>
+                <Input id="vm-snapshot-name" value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))} placeholder={i18nT("vms.m-aa235f08")} autoComplete="off" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="vm-snapshot-description">描述（可选）</Label>
-                <Input id="vm-snapshot-description" value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} placeholder="记录创建原因或变更窗口" autoComplete="off" />
+                <Label htmlFor="vm-snapshot-description">{i18nT("vms.m-552d7f37")}</Label>
+                <Input id="vm-snapshot-description" value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} placeholder={i18nT("vms.m-2ca61655")} autoComplete="off" />
               </div>
             </div>
             <label className="mt-3 flex items-start gap-3 rounded-md border bg-background p-3 text-sm">
               <input
-                aria-label="创建静默快照"
+                aria-label={i18nT("vms.m-7dcce593")}
                 data-testid="vm-snapshot-quiesce"
                 type="checkbox"
                 className="mt-0.5 h-4 w-4"
@@ -174,17 +174,17 @@ export function VMSnapshotsCard({ uuid, canMutate, disabledReason }: {
                 onChange={(event) => setForm((current) => ({ ...current, quiesce: event.target.checked }))}
               />
               <span>
-                <span className="block font-medium">静默快照（Quiesce）</span>
-                <span className="mt-0.5 block text-xs text-muted-foreground">要求 QEMU Guest Agent 已连接并支持 fsfreeze；不可用时会直接拒绝，不会静默降级。</span>
+                <span className="block font-medium">{i18nT("vms.m-8c087d65")}</span>
+                <span className="mt-0.5 block text-xs text-muted-foreground">{i18nT("vms.m-c1610555")}</span>
               </span>
             </label>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-muted-foreground">快照由 libvirt 创建并以其为唯一事实来源。qcow2 磁盘通常支持内部快照。</p>
+              <p className="text-xs text-muted-foreground">{i18nT("vms.m-1eb31a7f")}</p>
               <div className="flex items-center gap-2">
-                <Button type="button" variant="ghost" size="sm" onClick={() => { setCreateOpen(false); setFormError(""); }}>取消</Button>
+                <Button type="button" variant="ghost" size="sm" onClick={() => { setCreateOpen(false); setFormError(""); }}>{i18nT("common.m-4d0b4688")}</Button>
                 <Button type="submit" size="sm" data-testid="vm-snapshot-create-submit" disabled={createMutation.isPending}>
                   {createMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
-                  {createMutation.isPending ? "创建中..." : "创建快照"}
+                  {createMutation.isPending ? i18nT("common.m-8c6348dc") : i18nT("common.m-82f545bd")}
                 </Button>
               </div>
             </div>
@@ -203,28 +203,28 @@ export function VMSnapshotsCard({ uuid, canMutate, disabledReason }: {
         ) : null}
 
         <CardContent className="p-0">
-          {snapshotsQuery.isLoading ? <LoadingState label="正在读取虚拟机快照" /> : null}
-          {snapshotsQuery.isError ? <ErrorState message={snapshotsQuery.error instanceof Error ? snapshotsQuery.error.message : "无法读取虚拟机快照"} onRetry={() => void snapshotsQuery.refetch()} className="m-4" /> : null}
-          {snapshotsQuery.data && snapshots.length === 0 ? <p className="p-5 text-sm text-muted-foreground" data-testid="vm-snapshot-empty">暂无快照。创建快照后可按时间线查看和回滚。</p> : null}
+          {snapshotsQuery.isLoading ? <LoadingState label={i18nT("vms.m-a3900c12")} /> : null}
+          {snapshotsQuery.isError ? <ErrorState message={snapshotsQuery.error instanceof Error ? snapshotsQuery.error.message : i18nT("vms.m-bd00ddfa")} onRetry={() => void snapshotsQuery.refetch()} className="m-4" /> : null}
+          {snapshotsQuery.data && snapshots.length === 0 ? <p className="p-5 text-sm text-muted-foreground" data-testid="vm-snapshot-empty">{i18nT("vms.m-769ac010")}</p> : null}
           {snapshots.length ? (
             <Table className="min-w-[800px]">
-              <TableHeader><TableRow><TableHead>名称</TableHead><TableHead>创建时间</TableHead><TableHead>快照状态</TableHead><TableHead>当前</TableHead><TableHead>操作</TableHead></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>{i18nT("common.m-1be7ae4f")}</TableHead><TableHead>{i18nT("common.m-84e3802f")}</TableHead><TableHead>{i18nT("vms.m-3130a518")}</TableHead><TableHead>{i18nT("vms.m-25e74dce")}</TableHead><TableHead>{i18nT("common.m-f3ea6d34")}</TableHead></TableRow></TableHeader>
               <TableBody>
                 {snapshots.map((snapshot) => (
                   <TableRow key={snapshot.name} data-testid={`vm-snapshot-row-${snapshot.name}`}>
                     <TableCell>
                       <p className="font-medium">{snapshot.name}</p>
-                      <p className="max-w-80 truncate text-xs text-muted-foreground" title={snapshot.description}>{snapshot.description || "无描述"}</p>
+                      <p className="max-w-80 truncate text-xs text-muted-foreground" title={snapshot.description}>{snapshot.description || i18nT("common.m-2070d97c")}</p>
                     </TableCell>
                     <TableCell className="whitespace-nowrap text-xs text-muted-foreground">{formatSnapshotTime(snapshot.createdAt)}</TableCell>
                     <TableCell><StatusBadge state={snapshot.state} /></TableCell>
-                    <TableCell>{snapshot.current ? <Badge variant="success">当前</Badge> : <span className="text-xs text-muted-foreground">-</span>}</TableCell>
+                    <TableCell>{snapshot.current ? <Badge variant="success">{i18nT("vms.m-25e74dce")}</Badge> : <span className="text-xs text-muted-foreground">-</span>}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
-                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-revert-${snapshot.name}`} aria-label={`回滚快照 ${snapshot.name}`} disabled={!canMutate || revertMutation.isPending} title={canMutate ? "回滚到该快照" : disabledReason} onClick={() => { setActionError(""); setRevertTarget(snapshot.name); }}>
+                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-revert-${snapshot.name}`} aria-label={i18nT("vms.m-c4c93324", { p0: (snapshot.name) })} disabled={!canMutate || revertMutation.isPending} title={canMutate ? i18nT("vms.m-4df40949") : disabledReason} onClick={() => { setActionError(""); setRevertTarget(snapshot.name); }}>
                           <RotateCcw className="h-4 w-4" />
                         </Button>
-                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-delete-${snapshot.name}`} aria-label={`删除快照 ${snapshot.name}`} disabled={!canMutate || deleteMutation.isPending} title={canMutate ? "删除该快照" : disabledReason} onClick={() => { setActionError(""); setDeleteTarget(snapshot.name); }}>
+                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-delete-${snapshot.name}`} aria-label={i18nT("vms.m-c02a65e2", { p0: (snapshot.name) })} disabled={!canMutate || deleteMutation.isPending} title={canMutate ? i18nT("vms.m-b9fb8eb1") : disabledReason} onClick={() => { setActionError(""); setDeleteTarget(snapshot.name); }}>
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
@@ -240,15 +240,14 @@ export function VMSnapshotsCard({ uuid, canMutate, disabledReason }: {
       <AlertDialog open={revertTarget !== null} onOpenChange={(open) => { if (!open) { setRevertTarget(null); setActionError(""); } }}>
         <AlertDialogContent data-testid="vm-snapshot-revert-dialog">
           <AlertDialogHeader>
-            <AlertDialogTitle>回滚到快照？</AlertDialogTitle>
-            <AlertDialogDescription>虚拟机将恢复到快照 <span className="font-medium text-foreground">{revertTarget}</span> 的状态，当前状态和快照之后的磁盘变更可能丢失。此操作不可撤销。</AlertDialogDescription>
+            <AlertDialogTitle>{i18nT("vms.m-ef8928da")}</AlertDialogTitle>
+            <AlertDialogDescription>{i18nT("vms.m-8a12308c")} <span className="font-medium text-foreground">{revertTarget}</span> {i18nT("vms.m-03ecc84d")}</AlertDialogDescription>
           </AlertDialogHeader>
           {actionError ? <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{actionError}</p> : null}
           <AlertDialogFooter>
-            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogCancel>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
             <Button data-testid="vm-snapshot-confirm-revert" disabled={revertMutation.isPending} onClick={() => { if (!revertTarget) return; setActionError(""); revertMutation.mutate(revertTarget); }}>
-              {revertMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}确认回滚
-            </Button>
+              {i18nTN("vms.m-e57cfc81", { p0: (revertMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null) })} </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -256,15 +255,14 @@ export function VMSnapshotsCard({ uuid, canMutate, disabledReason }: {
       <AlertDialog open={deleteTarget !== null} onOpenChange={(open) => { if (!open) { setDeleteTarget(null); setActionError(""); } }}>
         <AlertDialogContent data-testid="vm-snapshot-delete-dialog">
           <AlertDialogHeader>
-            <AlertDialogTitle>删除快照？</AlertDialogTitle>
-            <AlertDialogDescription>将删除快照 <span className="font-medium text-foreground">{deleteTarget}</span> 及其 libvirt 元数据。存在子快照时删除会失败。</AlertDialogDescription>
+            <AlertDialogTitle>{i18nT("vms.m-389bb39f")}</AlertDialogTitle>
+            <AlertDialogDescription>{i18nT("vms.m-3dbe9e18")} <span className="font-medium text-foreground">{deleteTarget}</span> {i18nT("vms.m-02935b8c")}</AlertDialogDescription>
           </AlertDialogHeader>
           {actionError ? <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{actionError}</p> : null}
           <AlertDialogFooter>
-            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogCancel>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
             <Button variant="destructive" data-testid="vm-snapshot-confirm-delete" disabled={deleteMutation.isPending} onClick={() => { if (!deleteTarget) return; setActionError(""); deleteMutation.mutate(deleteTarget); }}>
-              {deleteMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}确认删除
-            </Button>
+              {i18nTN("common.m-d70560b3", { p0: (deleteMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null) })} </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

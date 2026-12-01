@@ -1,5 +1,6 @@
 import type { GuestAgentAction, GuestAgentInfo, VMState } from "@/api/types";
 
+import { i18nT } from "@/i18n";
 export function guestAgentActionAvailable(info: GuestAgentInfo, action: GuestAgentAction) {
   switch (action) {
     case "shutdown": return info.capabilities.shutdown;
@@ -10,8 +11,8 @@ export function guestAgentActionAvailable(info: GuestAgentInfo, action: GuestAge
 }
 
 export function guestAgentActionUnavailableReason(info: GuestAgentInfo, action: GuestAgentAction) {
-  if (info.state !== "connected") return "QEMU Guest Agent 未连接";
-  if (!guestAgentActionAvailable(info, action)) return "当前代理版本不支持该能力";
+  if (info.state !== "connected") return i18nT("guest-agent.m-5af1644e");
+  if (!guestAgentActionAvailable(info, action)) return i18nT("guest-agent.m-bdaa12c0");
   return "";
 }
 

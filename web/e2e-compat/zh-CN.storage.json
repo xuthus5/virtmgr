@@ -1,0 +1,11 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://[::1]:18082",
+      "localStorage": [
+        { "name": "virtmgr-language", "value": "zh-CN" }
+      ]
+    }
+  ]
+}

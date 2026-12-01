@@ -1,5 +1,6 @@
 import type { Role, VMState } from "@/api/types";
 
+import { i18nT } from "@/i18n";
 const backupNamePattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/;
 const targetPoolPattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{1,63}$/;
 
@@ -25,10 +26,10 @@ export function validateVMBackupDraft(name: string, targetPool: string) {
   const cleanName = name.trim();
   const cleanPool = targetPool.trim();
   if (!backupNamePattern.test(cleanName)) {
-    return "备份名称需以字母或数字开头，仅允许字母、数字、点、下划线和短横线，最长 64 个字符。";
+    return i18nT("vms.m-147e0002");
   }
   if (!targetPoolPattern.test(cleanPool)) {
-    return "请选择有效的目标存储池。";
+    return i18nT("vms.m-6a500145");
   }
   return "";
 }

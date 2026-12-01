@@ -7,6 +7,7 @@ import type { ConsoleConnectionState } from "@/features/console/console-model";
 import { consoleWebSocketURL } from "@/features/console/console-model";
 import { consoleSocketOverallTimeoutMs, consoleSocketOverallTimeoutSeconds } from "@/features/console/console-socket";
 
+import { i18nT } from "@/i18n";
 export function useSerialSession({
   uuid,
   device,
@@ -92,7 +93,7 @@ export function useSerialSession({
         const timeout = window.setTimeout(() => {
           if (disposed || opened) return;
           setState("error");
-          setError(`串口控制台 WebSocket 连接超时（等待 ${consoleSocketOverallTimeoutSeconds} 秒）。公网代理或 Cloudflare Tunnel 链路可能短暂抖动，请稍后重试。`);
+          setError(i18nT("console.m-1b7325a1", { p0: (consoleSocketOverallTimeoutSeconds) }));
           socket?.close();
         }, consoleSocketOverallTimeoutMs);
         socket.addEventListener("open", () => {
@@ -118,12 +119,12 @@ export function useSerialSession({
           if (disposed) return;
           window.clearTimeout(timeout);
           setState("error");
-          setError("串口控制台 WebSocket 建连失败。请确认浏览器信任当前 HTTPS 证书、网络或反向代理允许 WebSocket，设备也可能正被其他会话占用。");
+          setError(i18nT("console.m-4d2cac06"));
         });
       } catch (cause) {
         if (disposed) return;
         setState("error");
-        setError(cause instanceof ApiError ? cause.message : cause instanceof Error ? cause.message : "无法建立串口连接。");
+        setError(cause instanceof ApiError ? cause.message : cause instanceof Error ? cause.message : i18nT("console.m-7a70190d"));
       }
     }
 

@@ -33,6 +33,8 @@ import { useStoragePoolsQuery, useStorageVolumesQuery } from "@/features/storage
 import { useTaskQuery } from "@/features/tasks/use-tasks-query";
 import { queryKeys } from "@/lib/query-keys";
 
+import { i18nT, i18nTN } from "@/i18n";
+import { localizeServerText } from "@/i18n/server-text";
 export function VMDisksCard({ vm, role, readOnly }: {
   vm: VM;
   role: Role | undefined;
@@ -87,22 +89,22 @@ export function VMDisksCard({ vm, role, readOnly }: {
   const migrationPools = (migrationPoolsQuery.data?.items ?? []).filter((item) => item.state === "active");
   const selectedMigratePool = migrationPools.some((item) => item.name === migratePool) ? migratePool : migrationPools[0]?.name || "";
   const isoDisabledReason = readOnly
-    ? "系统当前处于只读模式"
+    ? i18nT("common.m-c3efee76")
     : !role || role === "viewer"
-      ? "当前账号没有虚拟机操作权限"
+      ? i18nT("vms.m-8707807b")
       : !vm.persistent
-        ? "临时虚拟机不能挂载 ISO"
+        ? i18nT("vms.m-177852af")
         : vm.state !== "shutoff" && vm.state !== "crashed"
-          ? "请先关闭虚拟机再挂载 ISO"
+          ? i18nT("vms.m-381d3c6d")
           : "";
   const migrateDisabledReason = readOnly
-    ? "系统当前处于只读模式"
+    ? i18nT("common.m-c3efee76")
     : !role || role === "viewer"
-      ? "当前账号没有虚拟机操作权限"
+      ? i18nT("vms.m-8707807b")
       : !vm.persistent
-        ? "临时虚拟机不能迁移磁盘"
+        ? i18nT("vms.m-f4ff816a")
         : vm.state !== "shutoff" && vm.state !== "crashed"
-          ? "请先关闭虚拟机再迁移磁盘"
+          ? i18nT("vms.m-e816cdeb")
           : "";
 
   useEffect(() => {
@@ -111,7 +113,7 @@ export function VMDisksCard({ vm, role, readOnly }: {
     setMigrateTaskID(null);
     if (task.status === "succeeded") {
       setMigrateDisk(null);
-      setNotice({ tone: "success", text: "磁盘已迁移并切换虚拟机引用；旧卷保留在源存储池。" });
+      setNotice({ tone: "success", text: i18nT("vms.m-fe992622") });
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).root });
       void queryClient.invalidateQueries({ queryKey: queryKeys.vms.root });
       void queryClient.invalidateQueries({ queryKey: overviewQueryKey });
@@ -119,7 +121,7 @@ export function VMDisksCard({ vm, role, readOnly }: {
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).configVersions });
       void queryClient.invalidateQueries({ queryKey: queryKeys.storage.pools });
     } else {
-      setMigrateError(task.error || "磁盘跨池迁移失败。");
+      setMigrateError(task.error || i18nT("vms.m-b5b8e893"));
     }
   }, [migrateTaskQuery.data, queryClient, vm.uuid]);
 
@@ -132,10 +134,10 @@ export function VMDisksCard({ vm, role, readOnly }: {
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).xmlRoot });
       setSelected(null);
       setFormError("");
-      setNotice({ tone: "success", text: `${input.target} 已扩容至 ${formatBytes(input.capacityBytes)}。请在客户机内继续扩展分区和文件系统。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-0fd96718", { p0: (input.target), p1: (formatBytes(input.capacityBytes)) }) });
     },
     onError: (error) => {
-      setFormError(error instanceof ApiError ? error.message : "磁盘扩容失败，请稍后重试。");
+      setFormError(error instanceof ApiError ? error.message : i18nT("vms.m-86f4116b"));
     },
   });
 
@@ -150,9 +152,9 @@ export function VMDisksCard({ vm, role, readOnly }: {
       setVolume("");
       setTarget("");
       setAttachError("");
-      setNotice({ tone: "success", text: `已从 ${selectedPool}/${selectedVolume} 附加磁盘。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-0ac4e9ec", { p0: (selectedPool), p1: (selectedVolume) }) });
     },
-    onError: (cause) => setAttachError(cause instanceof ApiError ? cause.message : "附加磁盘失败，请稍后重试。"),
+    onError: (cause) => setAttachError(cause instanceof ApiError ? cause.message : i18nT("vms.m-46ae835a")),
   });
 
   const attachISOMutation = useMutation({
@@ -165,9 +167,9 @@ export function VMDisksCard({ vm, role, readOnly }: {
       setIsoOpen(false);
       setIsoVolume("");
       setIsoError("");
-      setNotice({ tone: "success", text: `安装 ISO ${selectedISOVolume} 已挂载，并切换为光盘优先启动。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-68704e06", { p0: (selectedISOVolume) }) });
     },
-    onError: (cause) => setIsoError(cause instanceof ApiError ? cause.message : "挂载 ISO 失败，请稍后重试。"),
+    onError: (cause) => setIsoError(cause instanceof ApiError ? cause.message : i18nT("vms.m-7b951f0f")),
   });
 
   const detachMutation = useMutation({
@@ -178,9 +180,9 @@ export function VMDisksCard({ vm, role, readOnly }: {
       void queryClient.invalidateQueries({ queryKey: overviewQueryKey });
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).xmlRoot });
       setDetachTarget(null);
-      setNotice({ tone: "success", text: `磁盘 ${diskTarget} 已移除。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-3666e3c3", { p0: (diskTarget) }) });
     },
-    onError: (cause) => setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : "移除磁盘失败，请稍后重试。" }),
+    onError: (cause) => setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : i18nT("vms.m-f5f41d92") }),
   });
 
   const ejectISOMutation = useMutation({
@@ -192,11 +194,11 @@ export function VMDisksCard({ vm, role, readOnly }: {
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).xmlRoot });
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).configVersions });
       setEjectTarget(null);
-      setNotice({ tone: "success", text: "安装 ISO 已弹出，主磁盘已设为第一启动设备。" });
+      setNotice({ tone: "success", text: i18nT("vms.m-6a786081") });
     },
     onError: (cause) => {
       setEjectTarget(null);
-      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : "弹出 ISO 失败，请稍后重试。" });
+      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : i18nT("vms.m-a41e91d8") });
     },
   });
 
@@ -208,9 +210,9 @@ export function VMDisksCard({ vm, role, readOnly }: {
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).xmlRoot });
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).configVersions });
       setQosDisk(null);
-      setNotice({ tone: "success", text: `${variables.target} 的磁盘 I/O 限制已更新。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-60959add", { p0: (variables.target) }) });
     },
-    onError: (cause) => setQosError(cause instanceof ApiError ? cause.message : "更新磁盘 I/O 限制失败，请稍后重试。"),
+    onError: (cause) => setQosError(cause instanceof ApiError ? cause.message : i18nT("vms.m-1a6b8b65")),
   });
 
   const migrateMutation = useMutation({
@@ -219,7 +221,7 @@ export function VMDisksCard({ vm, role, readOnly }: {
       setMigrateError("");
       setMigrateTaskID(task.id);
     },
-    onError: (cause) => setMigrateError(cause instanceof ApiError ? cause.message : "提交磁盘迁移任务失败，请稍后重试。"),
+    onError: (cause) => setMigrateError(cause instanceof ApiError ? cause.message : i18nT("vms.m-50ef19d6")),
   });
 
   function openResize(disk: Disk) {
@@ -233,7 +235,7 @@ export function VMDisksCard({ vm, role, readOnly }: {
     if (!selected) return;
     const result = validateDiskCapacity(selected, capacityGiB);
     if (!result.input) {
-      setFormError(result.error ?? "请检查输入。");
+      setFormError(result.error ?? i18nT("common.m-d9e18710"));
       return;
     }
     setFormError("");
@@ -253,11 +255,11 @@ export function VMDisksCard({ vm, role, readOnly }: {
 
   function submitMigrate() {
     if (!migrateDisk || !selectedMigratePool || !migrateName.trim()) {
-      setMigrateError("请选择目标存储池并填写目标卷名称。");
+      setMigrateError(i18nT("common.m-b7538fda"));
       return;
     }
     if (!migrateName.trim().toLowerCase().endsWith(`.${migrateFormat}`)) {
-      setMigrateError(`目标卷名称必须以 .${migrateFormat} 结尾。`);
+      setMigrateError(i18nT("vms.m-fcf8fc7c", { p0: (migrateFormat) }));
       return;
     }
     setMigrateError("");
@@ -288,7 +290,7 @@ export function VMDisksCard({ vm, role, readOnly }: {
     const readIops = parseQoSIops(qosReadIOPS);
     const writeIops = parseQoSIops(qosWriteIOPS);
     if ([total, read, write, totalIops, readIops, writeIops].some((value) => value === null)) {
-      setQosError("请输入非负数值；带宽单位为 MiB/s，IOPS 必须为整数。全部留空或为 0 可清除限制。");
+      setQosError(i18nT("vms.m-f80e809d"));
       return;
     }
     setQosError("");
@@ -300,17 +302,15 @@ export function VMDisksCard({ vm, role, readOnly }: {
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <CardTitle className="flex items-center gap-2"><HardDrive className="h-4 w-4 text-primary" />磁盘设备</CardTitle>
-            <CardDescription>磁盘目标、总线、格式、容量和 libvirt 数据源。</CardDescription>
+            <CardTitle className="flex items-center gap-2"><HardDrive className="h-4 w-4 text-primary" />{i18nT("vms.m-e3b854f6")}</CardTitle>
+            <CardDescription>{i18nT("vms.m-ca26c467")}</CardDescription>
           </div>
           <div className="flex items-center gap-2">
-            <Badge variant="outline">支持热插拔</Badge>
-            <Button size="sm" variant="outline" data-testid="vm-iso-attach-open" disabled={Boolean(isoDisabledReason) || attachISOMutation.isPending} title={isoDisabledReason || "从活跃存储池挂载或替换安装 ISO"} onClick={() => { setIsoError(""); setNotice(null); setIsoOpen(true); }}>
-              <Disc3 className="h-4 w-4" />挂载 ISO
-            </Button>
-            <Button size="sm" variant="outline" data-testid="vm-disk-attach-open" disabled={!role || role === "viewer" || readOnly} title={readOnly ? "系统当前处于只读模式" : role === "viewer" ? "当前账号没有磁盘操作权限" : "附加存储卷"} onClick={() => { setAttachError(""); setNotice(null); setAttachOpen(true); }}>
-              <Plus className="h-4 w-4" />附加磁盘
-            </Button>
+            <Badge variant="outline">{i18nT("vms.m-804811cc")}</Badge>
+            <Button size="sm" variant="outline" data-testid="vm-iso-attach-open" disabled={Boolean(isoDisabledReason) || attachISOMutation.isPending} title={isoDisabledReason || i18nT("vms.m-249dcf7e")} onClick={() => { setIsoError(""); setNotice(null); setIsoOpen(true); }}>
+              <Disc3 className="h-4 w-4" />{i18nT("vms.m-3580d8ac")} </Button>
+            <Button size="sm" variant="outline" data-testid="vm-disk-attach-open" disabled={!role || role === "viewer" || readOnly} title={readOnly ? i18nT("common.m-c3efee76") : role === "viewer" ? i18nT("vms.m-80044def") : i18nT("vms.m-15f5cc84")} onClick={() => { setAttachError(""); setNotice(null); setAttachOpen(true); }}>
+              <Plus className="h-4 w-4" />{i18nT("vms.m-7489d6cf")} </Button>
           </div>
         </div>
       </CardHeader>
@@ -319,15 +319,15 @@ export function VMDisksCard({ vm, role, readOnly }: {
           <Table className="min-w-[1080px]">
             <TableHeader>
               <TableRow>
-                <TableHead>目标</TableHead>
-                <TableHead>设备</TableHead>
-                <TableHead>总线</TableHead>
-                <TableHead>格式</TableHead>
-                <TableHead>容量</TableHead>
-                <TableHead>已分配</TableHead>
-                <TableHead className="min-w-[22rem]">数据源</TableHead>
-                <TableHead>访问</TableHead>
-                <TableHead className="text-right">操作</TableHead>
+                <TableHead>{i18nT("common.m-941f0831")}</TableHead>
+                <TableHead>{i18nT("common.m-01f2c16c")}</TableHead>
+                <TableHead>{i18nT("vms.m-0e473d93")}</TableHead>
+                <TableHead>{i18nT("common.m-9d2601c8")}</TableHead>
+                <TableHead>{i18nT("common.m-5ca390fc")}</TableHead>
+                <TableHead>{i18nT("common.m-e2d4d60f")}</TableHead>
+                <TableHead className="min-w-[22rem]">{i18nT("common.m-a3ccf702")}</TableHead>
+                <TableHead>{i18nT("vms.m-7f5641f6")}</TableHead>
+                <TableHead className="text-right">{i18nT("common.m-f3ea6d34")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -337,13 +337,13 @@ export function VMDisksCard({ vm, role, readOnly }: {
                 const detachDisabledReason = vmDiskDetachDisabledReason(role, readOnly, vm, disk);
                 const installerISO = disk.device === "cdrom" && /\.iso$/i.test(disk.source || "") && !/-cidata\.iso$/i.test(disk.source || "");
                 const ejectDisabledReason = readOnly
-                  ? "系统当前处于只读模式"
+                  ? i18nT("common.m-c3efee76")
                   : !role || role === "viewer"
-                    ? "当前账号没有虚拟机操作权限"
+                    ? i18nT("vms.m-8707807b")
                     : !vm.persistent
-                      ? "临时虚拟机不能弹出 ISO"
+                      ? i18nT("vms.m-3b6f1871")
                       : vm.state !== "shutoff" && vm.state !== "crashed"
-                        ? "请先关闭虚拟机再弹出 ISO"
+                        ? i18nT("vms.m-861ac749")
                         : "";
                 return (
                   <TableRow key={`${disk.target}-${index}`} data-testid={`vm-disk-row-${disk.target || index}`}>
@@ -366,7 +366,7 @@ export function VMDisksCard({ vm, role, readOnly }: {
                         {disk.source || "-"}
                       </span>
                     </TableCell>
-                    <TableCell><Badge variant={disk.readOnly ? "secondary" : "outline"}>{disk.readOnly ? "只读" : "读写"}</Badge></TableCell>
+                    <TableCell><Badge variant={disk.readOnly ? "secondary" : "outline"}>{disk.readOnly ? i18nT("common.m-ffc1d065") : i18nT("vms.m-9400a0af")}</Badge></TableCell>
                     <TableCell className="text-right">
                       {installerISO ? (
                         <Button
@@ -374,11 +374,10 @@ export function VMDisksCard({ vm, role, readOnly }: {
                           size="sm"
                           data-testid={`vm-iso-eject-${disk.target || index}`}
                           disabled={Boolean(ejectDisabledReason) || ejectISOMutation.isPending}
-                          title={ejectDisabledReason || "移除安装 ISO，并切换为硬盘优先启动"}
+                          title={ejectDisabledReason || i18nT("vms.m-e50aa82b")}
                           onClick={() => { setNotice(null); setEjectTarget(disk); }}
                         >
-                          {ejectISOMutation.isPending ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Disc3 className="h-3.5 w-3.5" />}弹出 ISO
-                        </Button>
+                          {i18nTN("vms.m-31168f4f", { p0: (ejectISOMutation.isPending ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <Disc3 className="h-3.5 w-3.5" />) })} </Button>
                       ) : disk.device === "disk" ? (
                         <div className="flex justify-end gap-1">
                           <Button
@@ -386,38 +385,35 @@ export function VMDisksCard({ vm, role, readOnly }: {
                             size="sm"
                             data-testid={`vm-disk-migrate-${disk.target}`}
                             disabled={Boolean(migrateDisabledReason) || migrateMutation.isPending}
-                            title={migrateDisabledReason || `将磁盘 ${disk.target} 复制到其他存储池并切换虚拟机引用`}
+                            title={migrateDisabledReason || i18nT("vms.m-abc0b047", { p0: (disk.target) })}
                             onClick={() => openMigrate(disk)}
                           >
-                            <MoveRight className="h-3.5 w-3.5" />迁移
-                          </Button>
+                            <MoveRight className="h-3.5 w-3.5" />{i18nT("vms.m-bdf1cab1")} </Button>
                           <Button
                             variant="outline"
                             size="sm"
                             data-testid={`vm-disk-resize-${disk.target}`}
                             disabled={Boolean(resizeDisabledReason) || mutation.isPending}
-                            title={resizeDisabledReason || `扩容磁盘 ${disk.target}`}
+                            title={resizeDisabledReason || i18nT("vms.m-e57be9f8", { p0: (disk.target) })}
                             onClick={() => openResize(disk)}
                           >
-                            <Maximize2 className="h-3.5 w-3.5" />扩容
-                          </Button>
+                            <Maximize2 className="h-3.5 w-3.5" />{i18nT("vms.m-9978b543")} </Button>
                           <Button
                             variant={disk.qos ? "outline" : "ghost"}
                             size="sm"
                             data-testid={`vm-disk-qos-${disk.target}`}
                             disabled={Boolean(qosDisabledReason) || qosMutation.isPending}
-                            title={qosDisabledReason || `配置磁盘 ${disk.target} 的吞吐与 IOPS 限制`}
+                            title={qosDisabledReason || i18nT("vms.m-9ad82f0c", { p0: (disk.target) })}
                             onClick={() => openQoS(disk)}
                           >
-                            <Gauge className="h-3.5 w-3.5" />限速
-                          </Button>
+                            <Gauge className="h-3.5 w-3.5" />{i18nT("vms.m-f84dd4ac")} </Button>
                           <Button
                             variant="ghost"
                             size="icon-sm"
                             data-testid={`vm-disk-detach-${disk.target}`}
                             disabled={Boolean(detachDisabledReason) || detachMutation.isPending || disk.target === rootTarget}
-                            title={disk.target === rootTarget ? "不能移除主系统磁盘" : detachDisabledReason || "移除磁盘"}
-                            aria-label={`移除磁盘 ${disk.target}`}
+                            title={disk.target === rootTarget ? i18nT("vms.m-7317d8dc") : detachDisabledReason || i18nT("vms.m-3de72179")}
+                            aria-label={i18nT("vms.m-3db1cd6a", { p0: (disk.target) })}
                             onClick={() => { setNotice(null); setDetachTarget(disk.target); }}
                           >
                             <Unplug className="h-4 w-4" />
@@ -430,11 +426,11 @@ export function VMDisksCard({ vm, role, readOnly }: {
               })}
             </TableBody>
           </Table>
-        ) : <p className="p-5 text-sm text-muted-foreground">当前虚拟机没有磁盘设备。</p>}
+        ) : <p className="p-5 text-sm text-muted-foreground">{i18nT("vms.m-34c55d8d")}</p>}
 
         <div className="mx-4 mb-4 flex items-start gap-2 rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning" data-testid="vm-disk-resize-hint">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          <p>扩容会调整宿主机侧 qcow2/raw 卷；运行中的虚拟机会同步扩展块设备。之后仍须在客户机内扩展分区和文件系统（Linux 使用 growpart 与 resize2fs/xfs_growfs，Windows 使用磁盘管理）。不支持缩容。</p>
+          <p>{i18nT("vms.m-64a84440")}</p>
         </div>
 
         {notice ? (
@@ -454,14 +450,13 @@ export function VMDisksCard({ vm, role, readOnly }: {
       <AlertDialog open={selected !== null} onOpenChange={(open) => { if (!open && !mutation.isPending) { setSelected(null); setFormError(""); } }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>扩容磁盘 {selected?.target}？</AlertDialogTitle>
+            <AlertDialogTitle>{i18nT("vms.m-5cc457d0", { p0: (selected?.target) })}</AlertDialogTitle>
             <AlertDialogDescription>
-              libvirt 存储卷将从 {selected ? formatBytes(selected.capacityBytes) : "-"} 扩容。本操作只增大容量，不能撤销。
-              {vm.state === "running" || vm.state === "paused" || vm.state === "blocked" || vm.state === "suspended" ? " 虚拟机运行中会同步扩展块设备。" : " 虚拟机当前未运行，将在下次启动时使用新容量。"}
+              {i18nT("vms.m-cc6b3f10", { p0: (selected ? formatBytes(selected.capacityBytes) : "-") })} {vm.state === "running" || vm.state === "paused" || vm.state === "blocked" || vm.state === "suspended" ? i18nT("vms.m-166fd97a") : i18nT("vms.m-25088de1")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="space-y-2">
-            <Label htmlFor="vm-disk-resize-capacity">新容量 (GiB)</Label>
+            <Label htmlFor="vm-disk-resize-capacity">{i18nT("vms.m-965bec6e")}</Label>
             <Input
               id="vm-disk-resize-capacity"
               data-testid="vm-disk-resize-input"
@@ -473,63 +468,63 @@ export function VMDisksCard({ vm, role, readOnly }: {
               disabled={mutation.isPending}
               autoFocus
             />
-            {selected ? <p className="text-xs text-muted-foreground">当前容量 {formatBytes(selected.capacityBytes)}，已分配 {formatBytes(selected.allocationBytes)}。qcow2 扩容后仍按需分配宿主机空间。</p> : null}
+            {selected ? <p className="text-xs text-muted-foreground">{i18nT("vms.m-ce35d860", { p0: (formatBytes(selected.capacityBytes)), p1: (formatBytes(selected.allocationBytes)) })}</p> : null}
           </div>
           {formError ? <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive" role="alert" data-testid="vm-disk-resize-error">{formError}</p> : null}
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={mutation.isPending}>取消</AlertDialogCancel>
+            <AlertDialogCancel disabled={mutation.isPending}>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
             <Button data-testid="vm-disk-resize-submit" disabled={mutation.isPending || !capacityGiB.trim()} onClick={submitResize}>
               {mutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Maximize2 className="h-4 w-4" />}
-              {mutation.isPending ? "正在扩容..." : "确认扩容"}
+              {mutation.isPending ? i18nT("common.m-6add9387") : i18nT("vms.m-a31f9f5a")}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
-      <Modal open={qosDisk !== null} onClose={() => { if (!qosMutation.isPending) setQosDisk(null); }} title={`磁盘 I/O 限制 · ${qosDisk?.target || ""}`} description="通过 libvirt iotune 限制磁盘总吞吐、读写吞吐和 IOPS。带宽输入单位为 MiB/s；全部清零可移除限制。" testId="vm-disk-qos-modal" footer={<><Button variant="ghost" disabled={qosMutation.isPending} onClick={() => setQosDisk(null)}>取消</Button><Button data-testid="vm-disk-qos-submit" disabled={qosMutation.isPending} onClick={submitQoS}>{qosMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Gauge className="h-4 w-4" />}{qosMutation.isPending ? "正在保存..." : "保存限制"}</Button></>}>
+      <Modal open={qosDisk !== null} onClose={() => { if (!qosMutation.isPending) setQosDisk(null); }} title={i18nT("vms.m-4e2b7c30", { p0: (qosDisk?.target || "") })} description={i18nT("vms.m-42c9f586")} testId="vm-disk-qos-modal" footer={<><Button variant="ghost" disabled={qosMutation.isPending} onClick={() => setQosDisk(null)}>{i18nT("common.m-4d0b4688")}</Button><Button data-testid="vm-disk-qos-submit" disabled={qosMutation.isPending} onClick={submitQoS}>{qosMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Gauge className="h-4 w-4" />}{qosMutation.isPending ? i18nT("vms.m-d8d9e214") : i18nT("vms.m-33f8ffea")}</Button></>}>
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-2"><Label htmlFor="vm-disk-qos-total">总带宽 (MiB/s)</Label><Input id="vm-disk-qos-total" data-testid="vm-disk-qos-total" type="number" min={0} step="any" value={qosTotal} onChange={(event) => setQosTotal(event.target.value)} disabled={qosMutation.isPending} /></div>
-            <div className="space-y-2"><Label htmlFor="vm-disk-qos-read">读带宽 (MiB/s)</Label><Input id="vm-disk-qos-read" data-testid="vm-disk-qos-read" type="number" min={0} step="any" value={qosRead} onChange={(event) => setQosRead(event.target.value)} disabled={qosMutation.isPending} /></div>
-            <div className="space-y-2"><Label htmlFor="vm-disk-qos-write">写带宽 (MiB/s)</Label><Input id="vm-disk-qos-write" data-testid="vm-disk-qos-write" type="number" min={0} step="any" value={qosWrite} onChange={(event) => setQosWrite(event.target.value)} disabled={qosMutation.isPending} /></div>
-            <div className="space-y-2"><Label htmlFor="vm-disk-qos-total-iops">总 IOPS</Label><Input id="vm-disk-qos-total-iops" data-testid="vm-disk-qos-total-iops" type="number" min={0} step={1} value={qosTotalIOPS} onChange={(event) => setQosTotalIOPS(event.target.value)} disabled={qosMutation.isPending} /></div>
-            <div className="space-y-2"><Label htmlFor="vm-disk-qos-read-iops">读 IOPS</Label><Input id="vm-disk-qos-read-iops" data-testid="vm-disk-qos-read-iops" type="number" min={0} step={1} value={qosReadIOPS} onChange={(event) => setQosReadIOPS(event.target.value)} disabled={qosMutation.isPending} /></div>
-            <div className="space-y-2"><Label htmlFor="vm-disk-qos-write-iops">写 IOPS</Label><Input id="vm-disk-qos-write-iops" data-testid="vm-disk-qos-write-iops" type="number" min={0} step={1} value={qosWriteIOPS} onChange={(event) => setQosWriteIOPS(event.target.value)} disabled={qosMutation.isPending} /></div>
+            <div className="space-y-2"><Label htmlFor="vm-disk-qos-total">{i18nT("vms.m-2f195f21")}</Label><Input id="vm-disk-qos-total" data-testid="vm-disk-qos-total" type="number" min={0} step="any" value={qosTotal} onChange={(event) => setQosTotal(event.target.value)} disabled={qosMutation.isPending} /></div>
+            <div className="space-y-2"><Label htmlFor="vm-disk-qos-read">{i18nT("vms.m-84b46323")}</Label><Input id="vm-disk-qos-read" data-testid="vm-disk-qos-read" type="number" min={0} step="any" value={qosRead} onChange={(event) => setQosRead(event.target.value)} disabled={qosMutation.isPending} /></div>
+            <div className="space-y-2"><Label htmlFor="vm-disk-qos-write">{i18nT("vms.m-c7e3f755")}</Label><Input id="vm-disk-qos-write" data-testid="vm-disk-qos-write" type="number" min={0} step="any" value={qosWrite} onChange={(event) => setQosWrite(event.target.value)} disabled={qosMutation.isPending} /></div>
+            <div className="space-y-2"><Label htmlFor="vm-disk-qos-total-iops">{i18nT("vms.m-62e8f3b6")}</Label><Input id="vm-disk-qos-total-iops" data-testid="vm-disk-qos-total-iops" type="number" min={0} step={1} value={qosTotalIOPS} onChange={(event) => setQosTotalIOPS(event.target.value)} disabled={qosMutation.isPending} /></div>
+            <div className="space-y-2"><Label htmlFor="vm-disk-qos-read-iops">{i18nT("vms.m-692d9814")}</Label><Input id="vm-disk-qos-read-iops" data-testid="vm-disk-qos-read-iops" type="number" min={0} step={1} value={qosReadIOPS} onChange={(event) => setQosReadIOPS(event.target.value)} disabled={qosMutation.isPending} /></div>
+            <div className="space-y-2"><Label htmlFor="vm-disk-qos-write-iops">{i18nT("vms.m-a6f879da")}</Label><Input id="vm-disk-qos-write-iops" data-testid="vm-disk-qos-write-iops" type="number" min={0} step={1} value={qosWriteIOPS} onChange={(event) => setQosWriteIOPS(event.target.value)} disabled={qosMutation.isPending} /></div>
           </div>
           {qosError ? <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{qosError}</p> : null}
-          <p className="text-xs text-muted-foreground">总限制与读写限制同时存在时，由 QEMU/libvirt 按各自维度共同约束；运行中的虚拟机将同步应用。</p>
+          <p className="text-xs text-muted-foreground">{i18nT("vms.m-65882be7")}</p>
         </div>
       </Modal>
 
       <Modal
         open={migrateDisk !== null}
         onClose={() => { if (!migrateMutation.isPending && !migrateTaskID) setMigrateDisk(null); }}
-        title={`跨池迁移磁盘 · ${migrateDisk?.target || ""}`}
-        description="仅支持关机或异常停止的持久虚拟机。系统先完整复制磁盘，再原子切换持久域引用；旧卷保留在源存储池。"
+        title={i18nT("vms.m-c5edf2cc", { p0: (migrateDisk?.target || "") })}
+        description={i18nT("vms.m-7e4fabcb")}
         testId="vm-disk-migrate-modal"
         footer={<>
-          <Button variant="ghost" disabled={migrateMutation.isPending || Boolean(migrateTaskID)} onClick={() => setMigrateDisk(null)}>取消</Button>
+          <Button variant="ghost" disabled={migrateMutation.isPending || Boolean(migrateTaskID)} onClick={() => setMigrateDisk(null)}>{i18nT("common.m-4d0b4688")}</Button>
           <Button data-testid="vm-disk-migrate-submit" disabled={migrateMutation.isPending || Boolean(migrateTaskID) || !selectedMigratePool || !migrateName.trim()} onClick={submitMigrate}>
             {migrateMutation.isPending || migrateTaskID ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <MoveRight className="h-4 w-4" />}
-            {migrateTaskID ? "正在迁移..." : migrateMutation.isPending ? "正在提交..." : "开始迁移"}
+            {migrateTaskID ? i18nT("vms.m-777b126d") : migrateMutation.isPending ? i18nT("common.m-f9a5e64f") : i18nT("vms.m-10d132b0")}
           </Button>
         </>}
       >
         <div className="space-y-4">
           <div className="rounded-md border bg-muted/20 p-3 text-xs">
             <p className="font-medium text-foreground">{migrateDisk?.source || "-"}</p>
-            <p className="mt-1 text-muted-foreground">当前格式 {migrateDisk?.format || "未知"} · {migrateDisk ? formatBytes(migrateDisk.capacityBytes) : "-"}。目标卷创建成功后，虚拟机磁盘引用会切换到新卷。</p>
+            <p className="mt-1 text-muted-foreground">{i18nT("vms.m-fffde53a")} {migrateDisk?.format || i18nT("common.m-d9c32a4c")} {i18nT("vms.m-d3d3aa9f", { p0: (migrateDisk ? formatBytes(migrateDisk.capacityBytes) : "-") })}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="vm-disk-migrate-pool">目标存储池</Label>
+              <Label htmlFor="vm-disk-migrate-pool">{i18nT("common.m-676c5fcf")}</Label>
               <select id="vm-disk-migrate-pool" data-testid="vm-disk-migrate-pool" value={selectedMigratePool} onChange={(event) => setMigratePool(event.target.value)} disabled={Boolean(migrateTaskID)} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
-                {migrationPools.map((item) => <option key={item.name} value={item.name}>{item.name} · {formatBytes(item.availableBytes)} 可用</option>)}
+                {migrationPools.map((item) => <option key={item.name} value={item.name}>{i18nT("vms.m-2ea24a32", { p0: (item.name), p1: (formatBytes(item.availableBytes)) })}</option>)}
               </select>
-              {!migrationPools.length && !migrationPoolsQuery.isLoading ? <p className="text-xs text-destructive">没有可用活跃存储池。</p> : null}
+              {!migrationPools.length && !migrationPoolsQuery.isLoading ? <p className="text-xs text-destructive">{i18nT("vms.m-aa1c991d")}</p> : null}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="vm-disk-migrate-format">目标格式</Label>
+              <Label htmlFor="vm-disk-migrate-format">{i18nT("common.m-2b569a9f")}</Label>
               <select id="vm-disk-migrate-format" data-testid="vm-disk-migrate-format" value={migrateFormat} onChange={(event) => { const format = event.target.value as "qcow2" | "raw"; setMigrateFormat(format); setMigrateName((current) => current.replace(/\.(qcow2|raw)$/i, `.${format}`)); }} disabled={Boolean(migrateTaskID)} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
                 <option value="qcow2">qcow2</option>
                 <option value="raw">raw</option>
@@ -537,54 +532,54 @@ export function VMDisksCard({ vm, role, readOnly }: {
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="vm-disk-migrate-name">目标卷名称</Label>
+            <Label htmlFor="vm-disk-migrate-name">{i18nT("common.m-385fd014")}</Label>
             <Input id="vm-disk-migrate-name" data-testid="vm-disk-migrate-name" value={migrateName} maxLength={127} onChange={(event) => setMigrateName(event.target.value)} disabled={Boolean(migrateTaskID)} />
           </div>
-          {migrateTaskQuery.data ? <p role="status" className="rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-primary">{migrateTaskQuery.data.step} · {migrateTaskQuery.data.progress}%</p> : null}
+          {migrateTaskQuery.data ? <p role="status" className="rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-primary">{localizeServerText(migrateTaskQuery.data.step, i18nT("common.m-539830fd"))} · {migrateTaskQuery.data.progress}%</p> : null}
           {migrateError ? <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{migrateError}</p> : null}
-          <p className="text-xs text-muted-foreground">复制期间不要启动虚拟机。失败时新目标卷会被清理，持久配置保持不变；成功后旧卷不会自动删除。</p>
+          <p className="text-xs text-muted-foreground">{i18nT("vms.m-edae55f5")}</p>
         </div>
       </Modal>
 
-      <Modal open={attachOpen} onClose={() => { if (!attachMutation.isPending) setAttachOpen(false); }} title="附加存储卷" description="从活跃存储池选择 qcow2/raw 卷。运行中的虚拟机使用热插拔，关机虚拟机写入持久配置。" testId="vm-disk-attach-modal" footer={<><Button variant="ghost" disabled={attachMutation.isPending} onClick={() => setAttachOpen(false)}>取消</Button><Button data-testid="vm-disk-attach-submit" disabled={attachMutation.isPending || !selectedPool || !selectedVolume} onClick={() => attachMutation.mutate()}>{attachMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}{attachMutation.isPending ? "正在附加..." : "确认附加"}</Button></>}>
+      <Modal open={attachOpen} onClose={() => { if (!attachMutation.isPending) setAttachOpen(false); }} title={i18nT("vms.m-15f5cc84")} description={i18nT("vms.m-f26e875a")} testId="vm-disk-attach-modal" footer={<><Button variant="ghost" disabled={attachMutation.isPending} onClick={() => setAttachOpen(false)}>{i18nT("common.m-4d0b4688")}</Button><Button data-testid="vm-disk-attach-submit" disabled={attachMutation.isPending || !selectedPool || !selectedVolume} onClick={() => attachMutation.mutate()}>{attachMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}{attachMutation.isPending ? i18nT("vms.m-516a6806") : i18nT("vms.m-a047ec4a")}</Button></>}>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="vm-disk-attach-pool">存储池</Label>
+            <Label htmlFor="vm-disk-attach-pool">{i18nT("common.m-6440c615")}</Label>
             <select id="vm-disk-attach-pool" data-testid="vm-disk-attach-pool" value={selectedPool} onChange={(event) => setPool(event.target.value)} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
-              {activePools.map((item) => <option key={item.name} value={item.name}>{item.name} · {formatBytes(item.availableBytes)} 可用</option>)}
+              {activePools.map((item) => <option key={item.name} value={item.name}>{i18nT("vms.m-2ea24a32", { p0: (item.name), p1: (formatBytes(item.availableBytes)) })}</option>)}
             </select>
-            {!activePools.length && !poolsQuery.isLoading ? <p className="text-xs text-destructive">没有可用活跃存储池。</p> : null}
+            {!activePools.length && !poolsQuery.isLoading ? <p className="text-xs text-destructive">{i18nT("vms.m-aa1c991d")}</p> : null}
           </div>
           <div className="space-y-2">
-            <Label htmlFor="vm-disk-attach-volume">存储卷</Label>
+            <Label htmlFor="vm-disk-attach-volume">{i18nT("common.m-72dfc136")}</Label>
             <select id="vm-disk-attach-volume" data-testid="vm-disk-attach-volume" value={selectedVolume} onChange={(event) => setVolume(event.target.value)} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
               {eligibleVolumes.map((item) => <option key={item.name} value={item.name}>{item.name} · {item.format} · {formatBytes(item.capacityBytes)}</option>)}
             </select>
-            {!eligibleVolumes.length && selectedPool && !volumesQuery.isLoading ? <p className="text-xs text-muted-foreground">该存储池没有 qcow2/raw 卷。</p> : null}
+            {!eligibleVolumes.length && selectedPool && !volumesQuery.isLoading ? <p className="text-xs text-muted-foreground">{i18nT("vms.m-7be77822")}</p> : null}
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-2"><Label htmlFor="vm-disk-attach-bus">磁盘总线</Label><select id="vm-disk-attach-bus" data-testid="vm-disk-attach-bus" value={bus} onChange={(event) => setBus(event.target.value)} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"><option value="virtio">virtio</option><option value="sata">sata</option><option value="scsi">scsi</option></select></div>
-            <div className="space-y-2"><Label htmlFor="vm-disk-attach-target">目标设备（可选）</Label><Input id="vm-disk-attach-target" data-testid="vm-disk-attach-target" value={target} onChange={(event) => setTarget(event.target.value)} placeholder="留空自动分配，例如 vdb" /></div>
+            <div className="space-y-2"><Label htmlFor="vm-disk-attach-bus">{i18nT("vms.m-56faea26")}</Label><select id="vm-disk-attach-bus" data-testid="vm-disk-attach-bus" value={bus} onChange={(event) => setBus(event.target.value)} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"><option value="virtio">virtio</option><option value="sata">sata</option><option value="scsi">scsi</option></select></div>
+            <div className="space-y-2"><Label htmlFor="vm-disk-attach-target">{i18nT("vms.m-81a09071")}</Label><Input id="vm-disk-attach-target" data-testid="vm-disk-attach-target" value={target} onChange={(event) => setTarget(event.target.value)} placeholder={i18nT("vms.m-3a383ee9")} /></div>
           </div>
           {attachError ? <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{attachError}</p> : null}
         </div>
       </Modal>
 
-      <Modal open={isoOpen} onClose={() => { if (!attachISOMutation.isPending) setIsoOpen(false); }} title="挂载安装 ISO" description="仅支持关机或崩溃状态的持久虚拟机。已有安装光盘会被替换，cloud-init 介质保持不变。" testId="vm-iso-attach-modal" footer={<><Button variant="ghost" disabled={attachISOMutation.isPending} onClick={() => setIsoOpen(false)}>取消</Button><Button data-testid="vm-iso-attach-submit" disabled={attachISOMutation.isPending || !selectedISOPool || !selectedISOVolume} onClick={() => attachISOMutation.mutate()}>{attachISOMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Disc3 className="h-4 w-4" />}{attachISOMutation.isPending ? "正在挂载..." : "确认挂载"}</Button></>}>
+      <Modal open={isoOpen} onClose={() => { if (!attachISOMutation.isPending) setIsoOpen(false); }} title={i18nT("vms.m-522f7e09")} description={i18nT("vms.m-679c5ad3")} testId="vm-iso-attach-modal" footer={<><Button variant="ghost" disabled={attachISOMutation.isPending} onClick={() => setIsoOpen(false)}>{i18nT("common.m-4d0b4688")}</Button><Button data-testid="vm-iso-attach-submit" disabled={attachISOMutation.isPending || !selectedISOPool || !selectedISOVolume} onClick={() => attachISOMutation.mutate()}>{attachISOMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Disc3 className="h-4 w-4" />}{attachISOMutation.isPending ? i18nT("vms.m-a5eee18d") : i18nT("vms.m-4024b978")}</Button></>}>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="vm-iso-attach-pool">存储池</Label>
+            <Label htmlFor="vm-iso-attach-pool">{i18nT("common.m-6440c615")}</Label>
             <select id="vm-iso-attach-pool" data-testid="vm-iso-attach-pool" value={selectedISOPool} onChange={(event) => { setIsoPool(event.target.value); setIsoVolume(""); }} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
               {isoActivePools.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
             </select>
-            {!isoActivePools.length && !isoPoolsQuery.isLoading ? <p className="text-xs text-destructive">没有可用活跃存储池。</p> : null}
+            {!isoActivePools.length && !isoPoolsQuery.isLoading ? <p className="text-xs text-destructive">{i18nT("vms.m-aa1c991d")}</p> : null}
           </div>
           <div className="space-y-2">
-            <Label htmlFor="vm-iso-attach-volume">ISO 存储卷</Label>
+            <Label htmlFor="vm-iso-attach-volume">{i18nT("vms.m-dcc8e133")}</Label>
             <select id="vm-iso-attach-volume" data-testid="vm-iso-attach-volume" value={selectedISOVolume} onChange={(event) => setIsoVolume(event.target.value)} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
               {isoVolumes.map((item) => <option key={item.name} value={item.name}>{item.name} · {formatBytes(item.capacityBytes)}</option>)}
             </select>
-            {!isoVolumes.length && selectedISOPool && !isoVolumesQuery.isLoading ? <p className="text-xs text-muted-foreground">该存储池没有可用的 .iso 卷。</p> : null}
+            {!isoVolumes.length && selectedISOPool && !isoVolumesQuery.isLoading ? <p className="text-xs text-muted-foreground">{i18nT("vms.m-0d3022d7")}</p> : null}
           </div>
           {isoError ? <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{isoError}</p> : null}
         </div>
@@ -593,14 +588,13 @@ export function VMDisksCard({ vm, role, readOnly }: {
       <AlertDialog open={detachTarget !== null} onOpenChange={(open) => { if (!open && !detachMutation.isPending) setDetachTarget(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>移除磁盘 {detachTarget}？</AlertDialogTitle>
-            <AlertDialogDescription>将从 <span className="font-medium text-foreground">{vm.name}</span> 移除该磁盘设备。存储卷本身不会被删除；运行中的虚拟机将尝试热拔除。</AlertDialogDescription>
+            <AlertDialogTitle>{i18nT("vms.m-b4d6bad8", { p0: (detachTarget) })}</AlertDialogTitle>
+            <AlertDialogDescription>{i18nT("common.m-822bf46b")} <span className="font-medium text-foreground">{vm.name}</span> {i18nT("vms.m-960cada3")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={detachMutation.isPending}>取消</AlertDialogCancel>
+            <AlertDialogCancel disabled={detachMutation.isPending}>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
             <Button variant="destructive" data-testid="vm-disk-detach-submit" disabled={detachMutation.isPending} onClick={() => { if (detachTarget) detachMutation.mutate(detachTarget); }}>
-              {detachMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Unplug className="h-4 w-4" />}确认移除
-            </Button>
+              {i18nTN("common.m-5f7c1714", { p0: (detachMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Unplug className="h-4 w-4" />) })} </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -608,14 +602,13 @@ export function VMDisksCard({ vm, role, readOnly }: {
       <AlertDialog open={ejectTarget !== null} onOpenChange={(open) => { if (!open && !ejectISOMutation.isPending) setEjectTarget(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>弹出安装 ISO？</AlertDialogTitle>
-            <AlertDialogDescription>将从 <span className="font-medium text-foreground">{vm.name}</span> 的持久配置移除 <span className="font-mono text-xs">{ejectTarget?.source}</span>，并把主磁盘调整为第一启动设备。ISO 文件与 cloud-init 介质不会被删除。</AlertDialogDescription>
+            <AlertDialogTitle>{i18nT("vms.m-ec9860a9")}</AlertDialogTitle>
+            <AlertDialogDescription>{i18nT("common.m-822bf46b")} <span className="font-medium text-foreground">{vm.name}</span> {i18nT("vms.m-4db30880")} <span className="font-mono text-xs">{ejectTarget?.source}</span>{i18nT("vms.m-049033f5")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={ejectISOMutation.isPending}>取消</AlertDialogCancel>
+            <AlertDialogCancel disabled={ejectISOMutation.isPending}>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
             <Button data-testid="vm-iso-eject-submit" disabled={ejectISOMutation.isPending} onClick={() => ejectISOMutation.mutate()}>
-              {ejectISOMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Disc3 className="h-4 w-4" />}确认弹出
-            </Button>
+              {i18nTN("vms.m-9e0b3c38", { p0: (ejectISOMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Disc3 className="h-4 w-4" />) })} </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

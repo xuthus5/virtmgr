@@ -14,6 +14,7 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "off",
+    storageState: "./e2e-writable/zh-CN.storage.json",
   },
   projects: [
     {

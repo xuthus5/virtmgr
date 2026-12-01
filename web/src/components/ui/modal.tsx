@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { trapTabFocus } from "@/lib/focus-trap";
 import { cn } from "@/lib/utils";
 
+import { i18nT } from "@/i18n";
 export function Modal({ open, onClose, title, description, children, footer, className, testId }: {
   open: boolean;
   onClose: () => void;
@@ -63,7 +64,7 @@ export function Modal({ open, onClose, title, description, children, footer, cla
             <h2 id={titleID} className="text-base font-semibold">{title}</h2>
             {description ? <p id={descriptionID} className="mt-1 text-sm text-muted-foreground">{description}</p> : null}
           </div>
-          <Button ref={closeRef} type="button" variant="ghost" size="icon-sm" aria-label="关闭对话框" onClick={onClose}><X className="h-4 w-4" /></Button>
+          <Button ref={closeRef} type="button" variant="ghost" size="icon-sm" aria-label={i18nT("common.m-510a39c3")} onClick={onClose}><X className="h-4 w-4" /></Button>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto p-5">{children}</div>
         {footer ? <footer className="flex flex-wrap items-center justify-end gap-2 border-t bg-muted/20 p-4">{footer}</footer> : null}

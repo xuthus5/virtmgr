@@ -2,6 +2,7 @@ import type { Graphics, SerialConsole, VMState } from "@/api/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { VMConsolePanel } from "@/features/console/vm-console-panel";
 
+import { i18nT } from "@/i18n";
 export function VMConsoleCard({
   uuid,
   graphics,
@@ -20,8 +21,8 @@ export function VMConsoleCard({
   return (
     <Card className="mt-4 overflow-hidden" data-testid="vm-console-card">
       <CardHeader>
-        <CardTitle>控制台</CardTitle>
-        <CardDescription>直接在页面内访问 VNC 图形控制台或 PTY 串口控制台；支持发送组合键、断开、缩放、展开和独立窗口。</CardDescription>
+        <CardTitle>{i18nT("console.m-5bd086d2")}</CardTitle>
+        <CardDescription>{i18nT("console.m-1ababb1b")}</CardDescription>
       </CardHeader>
       <CardContent className="p-0">
         <VMConsolePanel

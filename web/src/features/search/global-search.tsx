@@ -15,6 +15,7 @@ import { trapTabFocus } from "@/lib/focus-trap";
 import { queryKeys } from "@/lib/query-keys";
 import { cn } from "@/lib/utils";
 
+import { i18nT } from "@/i18n";
 function ResultIcon({ kind }: { kind: GlobalSearchItem["kind"] }) {
   if (kind === "vm") return <Server className="h-4 w-4" />;
   if (kind === "network") return <Network className="h-4 w-4" />;
@@ -144,12 +145,12 @@ export function GlobalSearch({ role }: { role: Role }) {
         size="sm"
         className="h-9 gap-2 px-2 text-muted-foreground sm:px-3"
         data-testid="global-search-trigger"
-        aria-label="全局搜索"
+        aria-label={i18nT("search.m-a38e3cbf")}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
         <Search className="h-4 w-4" />
-        <span className="hidden sm:inline">搜索</span>
+        <span className="hidden sm:inline">{i18nT("search.m-f0409080")}</span>
         <kbd className="hidden items-center gap-0.5 rounded border bg-muted/50 px-1.5 py-0.5 font-mono text-[10px] md:inline-flex"><Command className="h-2.5 w-2.5" />K</kbd>
       </Button>
 
@@ -162,7 +163,7 @@ export function GlobalSearch({ role }: { role: Role }) {
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label="全局搜索"
+            aria-label={i18nT("search.m-a38e3cbf")}
             data-testid="global-search-dialog"
             className="w-full max-w-2xl overflow-hidden rounded-xl border bg-card shadow-2xl"
             onKeyDown={onDialogKeyDown}
@@ -172,23 +173,23 @@ export function GlobalSearch({ role }: { role: Role }) {
               <input
                 autoFocus
                 data-testid="global-search-input"
-                aria-label="搜索虚拟机、存储卷、镜像、模板、任务或页面"
+                aria-label={i18nT("search.m-95e80338")}
                 value={query}
                 onChange={(event) => { setQuery(event.target.value); setActiveIndex(0); }}
-                placeholder="搜索虚拟机、存储卷、镜像、模板、任务或页面..."
+                placeholder={i18nT("search.m-71d44ecd")}
                 className="h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
               />
               {loading ? <LoaderCircle className="h-4 w-4 animate-spin text-muted-foreground" /> : null}
-              <button type="button" aria-label="关闭全局搜索" onClick={close} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"><X className="h-4 w-4" /></button>
+              <button type="button" aria-label={i18nT("search.m-52ca4058")} onClick={close} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"><X className="h-4 w-4" /></button>
             </div>
 
             <div className="max-h-[min(58vh,520px)] overflow-y-auto p-2" data-testid="global-search-results">
-              {loading && results.length === 0 ? <p className="px-4 py-10 text-center text-sm text-muted-foreground">正在读取可搜索资源...</p> : null}
+              {loading && results.length === 0 ? <p className="px-4 py-10 text-center text-sm text-muted-foreground">{i18nT("search.m-a074b69d")}</p> : null}
               {!loading && deferredQuery.trim() && results.length === 0 ? (
                 <div className="px-4 py-12 text-center" data-testid="global-search-empty">
                   <Search className="mx-auto h-6 w-6 text-muted-foreground" />
-                  <p className="mt-3 text-sm font-medium">没有匹配结果</p>
-                  <p className="mt-1 text-xs text-muted-foreground">尝试虚拟机名称、存储卷、镜像、模板、任务或页面关键词。</p>
+                  <p className="mt-3 text-sm font-medium">{i18nT("search.m-a5c9672e")}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{i18nT("search.m-32d9ce9e")}</p>
                 </div>
               ) : null}
               {results.map((item, index) => {
@@ -217,10 +218,10 @@ export function GlobalSearch({ role }: { role: Role }) {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 border-t bg-muted/20 px-4 py-2 text-[11px] text-muted-foreground">
-              <span><kbd className="mr-1 rounded border bg-card px-1.5 py-0.5 font-mono">↑</kbd><kbd className="rounded border bg-card px-1.5 py-0.5 font-mono">↓</kbd> 选择</span>
-              <span><kbd className="mr-1 rounded border bg-card px-1.5 py-0.5 font-mono">Enter</kbd> 打开</span>
-              <span><kbd className="mr-1 rounded border bg-card px-1.5 py-0.5 font-mono">Esc</kbd> 关闭</span>
-              {sourceError ? <span className="ml-auto text-warning">部分资源加载失败</span> : null}
+              <span><kbd className="mr-1 rounded border bg-card px-1.5 py-0.5 font-mono">↑</kbd><kbd className="rounded border bg-card px-1.5 py-0.5 font-mono">↓</kbd> {i18nT("search.m-70b20820")}</span>
+              <span><kbd className="mr-1 rounded border bg-card px-1.5 py-0.5 font-mono">Enter</kbd> {i18nT("search.m-65fc81e1")}</span>
+              <span><kbd className="mr-1 rounded border bg-card px-1.5 py-0.5 font-mono">Esc</kbd> {i18nT("common.m-6c14bd7f")}</span>
+              {sourceError ? <span className="ml-auto text-warning">{i18nT("search.m-7994b97a")}</span> : null}
             </div>
           </div>
         </div>

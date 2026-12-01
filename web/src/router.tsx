@@ -3,6 +3,7 @@ import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AppShell } from "@/components/layout/app-shell";
 
+import { i18nT } from "@/i18n";
 function RootComponent() {
   return <Outlet />;
 }
@@ -12,21 +13,20 @@ function RoutePendingComponent() {
     <div className="grid min-h-64 place-items-center px-6 py-12" role="status" aria-live="polite">
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <LoaderCircle className="h-4 w-4 animate-spin" />
-        正在加载页面…
-      </div>
+        {i18nT("common.m-302d75e6")} </div>
     </div>
   );
 }
 
 function RouteErrorComponent({ error }: ErrorComponentProps) {
-  const message = error instanceof Error && error.message ? error.message : "页面资源加载失败";
+  const message = error instanceof Error && error.message ? error.message : i18nT("common.m-e7bf812a");
   return (
     <div className="grid min-h-64 place-items-center px-6 py-12" role="alert">
       <div className="w-full max-w-lg rounded-xl border border-destructive/30 bg-card p-6 shadow-panel">
-        <h1 className="text-lg font-semibold">页面暂时无法加载</h1>
-        <p className="mt-2 text-sm text-muted-foreground">可能是页面资源更新或网络中断。重新加载后可获取最新资源。</p>
+        <h1 className="text-lg font-semibold">{i18nT("common.m-274c0cac")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{i18nT("common.m-7aff1189")}</p>
         <p className="mt-3 break-words rounded-md bg-muted/40 px-3 py-2 font-mono text-xs text-muted-foreground">{message}</p>
-        <Button className="mt-5" onClick={() => window.location.reload()}>重新加载</Button>
+        <Button className="mt-5" onClick={() => window.location.reload()}>{i18nT("common.m-5982c44c")}</Button>
       </div>
     </div>
   );
@@ -61,9 +61,9 @@ const rootRoute = createRootRoute({
     <div className="grid min-h-screen place-items-center bg-background p-6">
       <div className="w-full max-w-md rounded-xl border bg-card p-8 text-center shadow-panel">
         <p className="text-5xl font-semibold tracking-tight text-primary">404</p>
-        <h1 className="mt-4 text-lg font-semibold">页面不存在</h1>
-        <p className="mt-2 text-sm text-muted-foreground">请求的页面可能已移动，或地址输入有误。</p>
-        <Button asChild className="mt-6"><Link to="/">返回总览</Link></Button>
+        <h1 className="mt-4 text-lg font-semibold">{i18nT("common.m-55c9e106")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{i18nT("common.m-e5f1f748")}</p>
+        <Button asChild className="mt-6"><Link to="/">{i18nT("common.m-2172d350")}</Link></Button>
       </div>
     </div>
   ),

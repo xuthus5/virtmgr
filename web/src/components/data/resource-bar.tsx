@@ -1,6 +1,7 @@
 import { Progress } from "@/components/ui/progress";
 import { cn, percent } from "@/lib/utils";
 
+import { i18nT } from "@/i18n";
 export function ResourceBar({ label, used, total, displayUsed, displayTotal, className }: {
   label: string;
   used: number;
@@ -16,7 +17,7 @@ export function ResourceBar({ label, used, total, displayUsed, displayTotal, cla
         <span className="text-muted-foreground">{label}</span>
         <span className="font-medium tabular-nums">{displayUsed} / {displayTotal}</span>
       </div>
-      <Progress value={value} className="h-1.5" aria-label={`${label}使用率`} />
+      <Progress value={value} className="h-1.5" aria-label={i18nT("common.m-4349cd7a", { p0: (label) })} />
     </div>
   );
 }

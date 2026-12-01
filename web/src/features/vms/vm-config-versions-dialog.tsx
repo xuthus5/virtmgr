@@ -36,13 +36,14 @@ import {
 import { queryKeys } from "@/lib/query-keys";
 import { formatBytes } from "@/lib/utils";
 
+import { currentLocale, i18nT, i18nTN } from "@/i18n";
 const XMLCodeEditor = lazy(() =>
   import("@/components/code/xml-code-editor").then((module) => ({ default: module.XMLCodeEditor })),
 );
 
 const RETAINED_CONFIG_VERSIONS = 100;
 
-const timeFormatter = new Intl.DateTimeFormat("zh-CN", {
+const timeFormatter = new Intl.DateTimeFormat(currentLocale(), {
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
@@ -102,12 +103,12 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
     mutationFn: (version: VMConfigVersion) =>
       api.protectVMConfigVersion(uuid, version.versionNo, { protected: !version.protected }),
     onSuccess: (updated) => {
-      setNotice({ tone: "success", text: `版本 v${updated.versionNo} 已${updated.protected ? "固定" : "取消固定"}。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-394580c7", { p0: (updated.versionNo), p1: (updated.protected ? i18nT("backups.m-f34fcf6d") : i18nT("common.m-09250f2c")) }) });
       void queryClient.invalidateQueries({ queryKey: vmConfigVersionsQueryKey(uuid) });
       void queryClient.invalidateQueries({ queryKey: vmConfigVersionQueryKey(uuid, updated.versionNo) });
     },
     onError: (error) => {
-      setNotice({ tone: "error", text: error instanceof ApiError ? error.message : "更新版本保护状态失败。" });
+      setNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("vms.m-a655dbfb") });
     },
   });
 
@@ -120,7 +121,7 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
     onSuccess: async (result) => {
       setRollbackOpen(false);
       setRollbackNote("");
-      setNotice({ tone: "success", text: `已回滚到 v${result.sourceVersion ?? "?"}，并自动创建版本 v${result.versionNo}。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-2092baa2", { p0: (result.sourceVersion ?? "?"), p1: (result.versionNo) }) });
       queryClient.setQueryData(vmXMLQueryKey(uuid, "config"), { uuid, name: vmName, format: "config", xml: result.xml });
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: vmConfigVersionsQueryKey(uuid) }),
@@ -134,11 +135,11 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
     onError: (error) => {
       setRollbackOpen(false);
       if (error instanceof ApiError && error.status === 409) {
-        setNotice({ tone: "error", text: "当前持久配置已被其他操作修改。请关闭历史窗口并刷新后重新选择版本。" });
+        setNotice({ tone: "error", text: i18nT("vms.m-0b067f33") });
         void versionsQuery.refetch();
         return;
       }
-      setNotice({ tone: "error", text: error instanceof ApiError ? error.message : "回滚域 XML 失败。" });
+      setNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("vms.m-c2c5db42") });
     },
   });
 
@@ -164,24 +165,24 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
 
   const rollbackReason = selected
     ? configVersionRollbackReason({ role, readOnly, isCurrent: selected.isCurrent })
-    : "请选择一个版本";
+    : i18nT("vms.m-2d9db6ca");
 
   return (
     <>
       <Modal
         open={open}
         onClose={() => onOpenChange(false)}
-        title="域 XML 版本历史"
-        description="仅归档持久域定义，不包含磁盘、内存或快照数据。回滚后需重启运行中的虚拟机才会生效。"
+        title={i18nT("vms.m-e31ff1d7")}
+        description={i18nT("vms.m-0533dcc3")}
         testId="vm-config-versions-dialog"
         className="max-w-6xl"
-        footer={<Button variant="outline" onClick={() => onOpenChange(false)}>关闭</Button>}
+        footer={<Button variant="outline" onClick={() => onOpenChange(false)}>{i18nT("common.m-6c14bd7f")}</Button>}
       >
         <div className="space-y-4">
           <div className="rounded-lg border border-warning/35 bg-warning/10 px-4 py-3 text-xs text-warning">
             <div className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-              <p>版本回滚只恢复 libvirt 持久配置 XML，不会恢复磁盘内容、网络、直通设备或快照。系统会保留每台虚拟机最近 {RETAINED_CONFIG_VERSIONS} 个未固定版本。</p>
+              <p>{i18nT("vms.m-8653ebd0", { p0: (RETAINED_CONFIG_VERSIONS) })}</p>
             </div>
           </div>
 
@@ -195,18 +196,18 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
             </p>
           ) : null}
 
-          {versionsQuery.isLoading ? <LoadingState label="正在读取配置版本" /> : null}
+          {versionsQuery.isLoading ? <LoadingState label={i18nT("vms.m-58f21d9a")} /> : null}
           {versionsQuery.isError ? (
             <ErrorState
-              message={versionsQuery.error instanceof Error ? versionsQuery.error.message : "无法读取配置版本"}
+              message={versionsQuery.error instanceof Error ? versionsQuery.error.message : i18nT("vms.m-1e0b815a")}
               onRetry={() => void versionsQuery.refetch()}
             />
           ) : null}
           {!versionsQuery.isLoading && !versionsQuery.isError && versions.length === 0 ? (
             <div className="rounded-lg border border-dashed px-5 py-12 text-center" data-testid="vm-config-versions-empty">
               <History className="mx-auto h-6 w-6 text-muted-foreground" />
-              <p className="mt-3 text-sm font-medium">还没有配置版本</p>
-              <p className="mt-1 text-xs text-muted-foreground">下一次配置变更或外部 XML 修改会被自动归档。</p>
+              <p className="mt-3 text-sm font-medium">{i18nT("vms.m-6254d36c")}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{i18nT("vms.m-9ff6cf9f")}</p>
             </div>
           ) : null}
 
@@ -224,11 +225,11 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-sm font-semibold">v{version.versionNo}</span>
                       <div className="flex items-center gap-1">
-                        {version.protected ? <Badge variant="outline"><Pin className="h-3 w-3" />已固定</Badge> : null}
-                        {version.isCurrent ? <Badge variant="success">当前</Badge> : null}
+                        {version.protected ? <Badge variant="outline"><Pin className="h-3 w-3" />{i18nT("vms.m-6301fb5e")}</Badge> : null}
+                        {version.isCurrent ? <Badge variant="success">{i18nT("vms.m-25e74dce")}</Badge> : null}
                       </div>
                     </div>
-                    <p className="mt-1.5 text-xs font-medium">{configVersionSourceLabel(version.source)}{version.sourceVersion ? ` · 自 v${version.sourceVersion}` : ""}</p>
+                    <p className="mt-1.5 text-xs font-medium">{configVersionSourceLabel(version.source)}{version.sourceVersion ? i18nT("vms.m-f9b771b0", { p0: (version.sourceVersion) }) : ""}</p>
                     <p className="mt-1 truncate text-[11px] text-muted-foreground">{timeFormatter.format(new Date(version.createdAt))}</p>
                     <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
                       <span className="truncate">{version.actor || "system"}</span>
@@ -241,13 +242,12 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
               <div className="min-w-0 space-y-3">
                 {!versionsQuery.data?.currentCaptured ? (
                   <div className="rounded-md border border-warning/35 bg-warning/10 px-3 py-2 text-xs text-warning" data-testid="vm-config-version-unarchived">
-                    当前持久 XML 尚未出现在历史中，可能刚被外部工具修改。回滚前系统仍会自动存档当前配置。
-                  </div>
+                    {i18nT("vms.m-dc8ef28a")} </div>
                 ) : null}
-                {detailQuery.isLoading ? <LoadingState label="正在读取版本 XML" /> : null}
+                {detailQuery.isLoading ? <LoadingState label={i18nT("vms.m-1542403f")} /> : null}
                 {detailQuery.isError ? (
                   <ErrorState
-                    message={detailQuery.error instanceof Error ? detailQuery.error.message : "无法读取该版本 XML"}
+                    message={detailQuery.error instanceof Error ? detailQuery.error.message : i18nT("vms.m-4c5d7d5a")}
                     onRetry={() => void detailQuery.refetch()}
                   />
                 ) : null}
@@ -258,7 +258,7 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge variant={selected.isCurrent ? "success" : "outline"}>v{selected.versionNo}</Badge>
                           <span className="text-xs font-medium">{configVersionSourceLabel(selected.source)}</span>
-                          {selected.protected ? <Badge variant="default"><Pin className="h-3 w-3" />已固定</Badge> : null}
+                          {selected.protected ? <Badge variant="default"><Pin className="h-3 w-3" />{i18nT("vms.m-6301fb5e")}</Badge> : null}
                         </div>
                         <p className="mt-1 text-[11px] text-muted-foreground">
                           {selected.actor || "system"} · {timeFormatter.format(new Date(selected.createdAt))} · {formatBytes(selected.sizeBytes)} · SHA-256 <span className="font-mono">{shortConfigVersionSHA(selected.xmlSha256)}</span>
@@ -267,11 +267,9 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         <Button variant="outline" size="sm" data-testid="vm-config-version-copy" onClick={() => void copySelectedXML()}>
-                          {copyNotice === "copied" ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />}复制
-                        </Button>
+                          {i18nTN("common.m-a4f91f18", { p0: (copyNotice === "copied" ? <Check className="h-3.5 w-3.5" /> : <Clipboard className="h-3.5 w-3.5" />) })} </Button>
                         <Button variant="outline" size="sm" data-testid="vm-config-version-download" onClick={downloadSelectedXML}>
-                          <Download className="h-3.5 w-3.5" />下载
-                        </Button>
+                          <Download className="h-3.5 w-3.5" />{i18nT("vms.m-2b9d0131")} </Button>
                         {role === "admin" && !readOnly ? (
                           <Button
                             variant="outline"
@@ -281,7 +279,7 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
                             onClick={() => pinMutation.mutate(selected)}
                           >
                             {selected.protected ? <PinOff className="h-3.5 w-3.5" /> : <Pin className="h-3.5 w-3.5" />}
-                            {selected.protected ? "取消固定" : "固定版本"}
+                            {selected.protected ? i18nT("common.m-09250f2c") : i18nT("vms.m-f30eed23")}
                           </Button>
                         ) : null}
                         <Button
@@ -289,30 +287,29 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
                           variant={selected.isCurrent ? "outline" : "destructive"}
                           data-testid="vm-config-version-rollback"
                           disabled={Boolean(rollbackReason) || rollbackMutation.isPending}
-                          title={rollbackReason || `将持久配置回滚到 v${selected.versionNo}`}
+                          title={rollbackReason || i18nT("vms.m-6bad7c52", { p0: (selected.versionNo) })}
                           onClick={() => { setNotice(null); setRollbackOpen(true); }}
                         >
-                          {rollbackMutation.isPending ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <RotateCcw className="h-3.5 w-3.5" />}回滚到此版本
-                        </Button>
+                          {i18nTN("vms.m-0877ff8e", { p0: (rollbackMutation.isPending ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <RotateCcw className="h-3.5 w-3.5" />) })} </Button>
                       </div>
                     </div>
-                    {copyNotice === "error" ? <p className="text-xs text-destructive">复制失败，请下载 XML 后手动保存。</p> : null}
+                    {copyNotice === "error" ? <p className="text-xs text-destructive">{i18nT("vms.m-5770227a")}</p> : null}
                     <div className="grid gap-3 xl:grid-cols-2">
                       <section className="overflow-hidden rounded-lg border">
-                        <header className="border-b bg-muted/30 px-3 py-2 text-xs font-medium">当前持久配置</header>
+                        <header className="border-b bg-muted/30 px-3 py-2 text-xs font-medium">{i18nT("vms.m-a5132131")}</header>
                         {currentXml ? (
                           <div className="h-[24rem] overflow-hidden">
-                            <Suspense fallback={<LoadingState label="正在加载 XML 视图" />}>
-                              <XMLCodeEditor value={currentXml} readOnly ariaLabel="当前持久配置 XML" testId="vm-config-version-current-xml" format="config" className="h-full" />
+                            <Suspense fallback={<LoadingState label={i18nT("vms.m-6c566e95")} />}>
+                              <XMLCodeEditor value={currentXml} readOnly ariaLabel={i18nT("vms.m-e3ec435e")} testId="vm-config-version-current-xml" format="config" className="h-full" />
                             </Suspense>
                           </div>
-                        ) : <LoadingState label="正在加载当前持久配置" />}
+                        ) : <LoadingState label={i18nT("vms.m-25e794b8")} />}
                       </section>
                       <section className="overflow-hidden rounded-lg border">
-                        <header className="border-b bg-muted/30 px-3 py-2 text-xs font-medium">历史版本 v{selected.versionNo}</header>
+                        <header className="border-b bg-muted/30 px-3 py-2 text-xs font-medium">{i18nT("vms.m-dca9c73a", { p0: (selected.versionNo) })}</header>
                         <div className="h-[24rem] overflow-hidden">
-                          <Suspense fallback={<LoadingState label="正在加载 XML 视图" />}>
-                            <XMLCodeEditor value={detailQuery.data.xml} readOnly ariaLabel={`历史版本 v${selected.versionNo} XML`} testId="vm-config-version-xml" format="config" className="h-full" />
+                          <Suspense fallback={<LoadingState label={i18nT("vms.m-6c566e95")} />}>
+                            <XMLCodeEditor value={detailQuery.data.xml} readOnly ariaLabel={i18nT("vms.m-a8c2f2e1", { p0: (selected.versionNo) })} testId="vm-config-version-xml" format="config" className="h-full" />
                           </Suspense>
                         </div>
                       </section>
@@ -328,40 +325,38 @@ export function VMConfigVersionsDialog({ uuid, vmName, open, onOpenChange, curre
       <Modal
         open={rollbackOpen}
         onClose={() => { if (!rollbackMutation.isPending) setRollbackOpen(false); }}
-        title={`回滚持久配置到 v${selected?.versionNo ?? "?"}？`}
-        description="回滚会覆盖当前持久域 XML，并先自动归档当前配置。磁盘、快照和运行时内存不会恢复。"
+        title={i18nT("vms.m-24e462da", { p0: (selected?.versionNo ?? "?") })}
+        description={i18nT("vms.m-66ed7c10")}
         testId="vm-config-version-rollback-dialog"
         className="max-w-lg"
         footer={
           <>
-            <Button variant="outline" disabled={rollbackMutation.isPending} onClick={() => setRollbackOpen(false)}>取消</Button>
+            <Button variant="outline" disabled={rollbackMutation.isPending} onClick={() => setRollbackOpen(false)}>{i18nT("common.m-4d0b4688")}</Button>
             <Button
               variant="destructive"
               data-testid="vm-config-version-rollback-confirm"
               disabled={rollbackMutation.isPending || !selected}
               onClick={() => { if (selected) rollbackMutation.mutate(selected); }}
             >
-              {rollbackMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <RotateCcw className="h-4 w-4" />}确认回滚
-            </Button>
+              {i18nTN("vms.m-e57cfc81", { p0: (rollbackMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <RotateCcw className="h-4 w-4" />) })} </Button>
           </>
         }
       >
         <div className="space-y-4">
           <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
-            运行中的虚拟机只会更新持久定义，需重启后生效。回滚不会自动重启虚拟机。
-          </div>
+            {i18nT("vms.m-f34f7a87")} </div>
           <div className="space-y-1.5">
-            <Label htmlFor="vm-config-rollback-note">操作备注（可选）</Label>
+            <Label htmlFor="vm-config-rollback-note">{i18nT("vms.m-368613b7")}</Label>
             <Input
               id="vm-config-rollback-note"
               data-testid="vm-config-version-rollback-note"
               maxLength={1024}
               value={rollbackNote}
               onChange={(event) => setRollbackNote(event.target.value)}
-              placeholder="例如：修复错误的内存配置"
+              placeholder={i18nT("vms.m-1b09cbc2")}
             />
           </div>
-          {rollbackMutation.isError ? <p className="text-xs text-destructive">{rollbackMutation.error instanceof Error ? rollbackMutation.error.message : "回滚失败"}</p> : null}
+          {rollbackMutation.isError ? <p className="text-xs text-destructive">{rollbackMutation.error instanceof Error ? rollbackMutation.error.message : i18nT("vms.m-dcefe0f3")}</p> : null}
         </div>
       </Modal>
     </>

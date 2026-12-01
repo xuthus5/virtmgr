@@ -28,6 +28,7 @@ import {
 } from "@/features/vms/vm-passthrough-model";
 import { queryKeys } from "@/lib/query-keys";
 
+import { i18nT, i18nTN } from "@/i18n";
 export function VMPassthroughCard({ vm, canMutate, disabledReason }: {
   vm: VM;
   canMutate: boolean;
@@ -54,10 +55,10 @@ export function VMPassthroughCard({ vm, canMutate, disabledReason }: {
     onSuccess: (updated, device) => {
       invalidateAfterMutation(updated);
       setSelected("");
-      setNotice({ tone: "success", text: `设备 ${device} 已直通到虚拟机。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-9758f870", { p0: (device) }) });
     },
     onError: (cause) => {
-      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : "直通设备失败，请稍后重试。" });
+      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : i18nT("vms.m-0e0a3dc2") });
     },
   });
 
@@ -66,10 +67,10 @@ export function VMPassthroughCard({ vm, canMutate, disabledReason }: {
     onSuccess: (updated, device) => {
       invalidateAfterMutation(updated);
       setDetachTarget(null);
-      setNotice({ tone: "success", text: `设备 ${device} 已从虚拟机移除。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-be1af53f", { p0: (device) }) });
     },
     onError: (cause) => {
-      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : "移除直通设备失败，请稍后重试。" });
+      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : i18nT("vms.m-9e24c776") });
     },
   });
 
@@ -78,10 +79,10 @@ export function VMPassthroughCard({ vm, canMutate, disabledReason }: {
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <CardTitle className="flex items-center gap-2"><CircuitBoard className="h-4 w-4 text-primary" />PCI / USB 直通</CardTitle>
-            <CardDescription>将宿主机 PCI 或 USB 设备分配给虚拟机。运行中的虚拟机使用 libvirt 热插拔，关机虚拟机写入持久配置。</CardDescription>
+            <CardTitle className="flex items-center gap-2"><CircuitBoard className="h-4 w-4 text-primary" />{i18nT("vms.m-5b1d573d")}</CardTitle>
+            <CardDescription>{i18nT("vms.m-89069ae3")}</CardDescription>
           </div>
-          <Badge variant="outline" data-testid="vm-passthrough-total">{attached.length} 个设备</Badge>
+          <Badge variant="outline" data-testid="vm-passthrough-total">{i18nT("vms.m-19f890d7", { p0: (attached.length) })}</Badge>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -97,7 +98,7 @@ export function VMPassthroughCard({ vm, canMutate, disabledReason }: {
             }}
           >
             <div className="min-w-0 flex-1 space-y-2">
-              <label htmlFor="vm-passthrough-device" className="text-xs font-medium text-muted-foreground">可直通主机设备</label>
+              <label htmlFor="vm-passthrough-device" className="text-xs font-medium text-muted-foreground">{i18nT("vms.m-ee296896")}</label>
               <select
                 id="vm-passthrough-device"
                 data-testid="vm-passthrough-select"
@@ -106,15 +107,15 @@ export function VMPassthroughCard({ vm, canMutate, disabledReason }: {
                 disabled={attachMutation.isPending || devicesQuery.isLoading || available.length === 0}
                 className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <option value="">{devicesQuery.isLoading ? "正在读取主机设备..." : available.length ? "选择 PCI / USB 设备" : "没有可直通设备"}</option>
+                <option value="">{devicesQuery.isLoading ? i18nT("vms.m-5ce517d0") : available.length ? i18nT("vms.m-11b1ed90") : i18nT("vms.m-00ea5f44")}</option>
                 {available.map((device) => <option key={device.name} value={device.name}>{hostDeviceLabel(device)}</option>)}
               </select>
             </div>
-            <Button type="submit" size="sm" data-testid="vm-passthrough-attach" disabled={!selected || attachMutation.isPending} title={!selected ? "请先选择可直通的主机设备" : attachMutation.isPending ? "正在直通设备" : "将所选设备直通到虚拟机"}>
+            <Button type="submit" size="sm" data-testid="vm-passthrough-attach" disabled={!selected || attachMutation.isPending} title={!selected ? i18nT("vms.m-308599ef") : attachMutation.isPending ? i18nT("vms.m-a3e54e05") : i18nT("vms.m-3d4f868b")}>
               {attachMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <CircuitBoard className="h-4 w-4" />}
-              {attachMutation.isPending ? "正在直通..." : "直通设备"}
+              {attachMutation.isPending ? i18nT("vms.m-2f754382") : i18nT("vms.m-ca54154f")}
             </Button>
-            <Button type="button" variant="ghost" size="icon-sm" aria-label="刷新主机设备" title={devicesQuery.isFetching ? "正在刷新主机设备" : "刷新主机设备列表"} data-testid="vm-passthrough-refresh" disabled={devicesQuery.isFetching} onClick={() => void devicesQuery.refetch()}>
+            <Button type="button" variant="ghost" size="icon-sm" aria-label={i18nT("vms.m-ce64286b")} title={devicesQuery.isFetching ? i18nT("vms.m-3dca3d49") : i18nT("vms.m-4dd8f123")} data-testid="vm-passthrough-refresh" disabled={devicesQuery.isFetching} onClick={() => void devicesQuery.refetch()}>
               <RefreshCw className={devicesQuery.isFetching ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
             </Button>
           </form>
@@ -123,7 +124,7 @@ export function VMPassthroughCard({ vm, canMutate, disabledReason }: {
         )}
 
         {devicesQuery.isError ? (
-          <ErrorState message={devicesQuery.error instanceof Error ? devicesQuery.error.message : "无法读取主机设备"} onRetry={() => void devicesQuery.refetch()} />
+          <ErrorState message={devicesQuery.error instanceof Error ? devicesQuery.error.message : i18nT("common.m-7e6eb06d")} onRetry={() => void devicesQuery.refetch()} />
         ) : null}
 
         {notice ? (
@@ -135,7 +136,7 @@ export function VMPassthroughCard({ vm, canMutate, disabledReason }: {
         {attached.length ? (
           <div className="rounded-lg border">
             <Table className="min-w-[880px]">
-              <TableHeader><TableRow><TableHead>类型</TableHead><TableHead>设备</TableHead><TableHead>厂商 / 产品 ID</TableHead><TableHead>地址</TableHead><TableHead>驱动</TableHead><TableHead>操作</TableHead></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>{i18nT("common.m-e4e46c72")}</TableHead><TableHead>{i18nT("common.m-01f2c16c")}</TableHead><TableHead>{i18nT("vms.m-989846d6")}</TableHead><TableHead>{i18nT("common.m-67d2d797")}</TableHead><TableHead>{i18nT("common.m-307ca13f")}</TableHead><TableHead>{i18nT("common.m-f3ea6d34")}</TableHead></TableRow></TableHeader>
               <TableBody>
                 {attached.map((device) => (
                   <TableRow key={device.name} data-testid={`vm-passthrough-row-${device.name}`}>
@@ -151,7 +152,7 @@ export function VMPassthroughCard({ vm, canMutate, disabledReason }: {
                     <TableCell className="font-mono text-xs">{device.address || "-"}</TableCell>
                     <TableCell className="font-mono text-xs">{device.driver || "-"}</TableCell>
                     <TableCell>
-                      <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-passthrough-detach-${device.name}`} aria-label={`移除直通设备 ${device.name}`} disabled={!canMutate || detachMutation.isPending} title={canMutate ? "从虚拟机移除该设备" : disabledReason} onClick={() => { setNotice(null); setDetachTarget(device); }}>
+                      <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-passthrough-detach-${device.name}`} aria-label={i18nT("vms.m-12bd4c80", { p0: (device.name) })} disabled={!canMutate || detachMutation.isPending} title={canMutate ? i18nT("vms.m-f6ec143c") : disabledReason} onClick={() => { setNotice(null); setDetachTarget(device); }}>
                         <Unplug className="h-4 w-4" />
                       </Button>
                     </TableCell>
@@ -160,23 +161,20 @@ export function VMPassthroughCard({ vm, canMutate, disabledReason }: {
               </TableBody>
             </Table>
           </div>
-        ) : <p className="text-sm text-muted-foreground" data-testid="vm-passthrough-empty">当前虚拟机还没有直通 PCI / USB 设备。</p>}
+        ) : <p className="text-sm text-muted-foreground" data-testid="vm-passthrough-empty">{i18nT("vms.m-64dbebb8")}</p>}
       </CardContent>
 
       <AlertDialog open={detachTarget !== null} onOpenChange={(open) => { if (!open) setDetachTarget(null); }}>
         <AlertDialogContent data-testid="vm-passthrough-detach-dialog">
           <AlertDialogHeader>
-            <AlertDialogTitle>移除直通设备？</AlertDialogTitle>
+            <AlertDialogTitle>{i18nT("vms.m-97c0240c")}</AlertDialogTitle>
             <AlertDialogDescription>
-              将从 <span className="font-medium text-foreground">{vm.name}</span> 移除设备 <span className="font-mono text-foreground">{detachTarget?.name}</span>。运行中的虚拟机将尝试热拔除该设备。
-            </AlertDialogDescription>
+              {i18nT("common.m-822bf46b")} <span className="font-medium text-foreground">{vm.name}</span> {i18nT("vms.m-9064c223")} <span className="font-mono text-foreground">{detachTarget?.name}</span>{i18nT("vms.m-5c2238bb")} </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogCancel>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
             <Button variant="destructive" data-testid="vm-passthrough-confirm-detach" disabled={detachMutation.isPending} onClick={() => { if (detachTarget) detachMutation.mutate(detachTarget.name); }}>
-              {detachMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Unplug className="h-4 w-4" />}
-              确认移除
-            </Button>
+              {i18nTN("common.m-5f7c1714", { p0: (detachMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Unplug className="h-4 w-4" />) })} </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

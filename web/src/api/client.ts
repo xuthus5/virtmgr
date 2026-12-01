@@ -1,5 +1,7 @@
 import type { AlertRule, AlertRuleInput, AlertRuleList, APITokenCreateInput, APITokenCreated, APITokenList, AuditEventFilters, AuditEventList, AuditExportFormat, Backup, BackupCreateInput, BackupFilters, BackupList, BackupPinInput, BackupRepository, BackupRepositoryInput, BackupRepositoryList, BackupSchedule, BackupScheduleInput, BackupScheduleList, BackupSummary, CapacityForecastList, ChangePasswordInput, ConsoleTicket, ConsoleTokenInput, DataPlaneOperation, DataPlaneOperationList, DataPlaneOperationResult, DatabaseRestoreStatus, DHCPLeaseList, GuestAgentActionInput, GuestAgentAuthorizedKeys, GuestAgentCloudInit, GuestAgentDiagnostics, GuestAgentFileContent, GuestAgentFileWriteInput, GuestAgentFileWriteResponse, GuestAgentFilesystemResizeInput, GuestAgentFilesystemResizeResponse, GuestAgentHealthHistory, GuestAgentInfo, GuestAgentPackageInventory, GuestAgentPasswordInput, GuestAgentPolicy, GuestAgentPolicyInput, GuestAgentProcessList, GuestAgentProcessSignalInput, GuestAgentServiceList, GuestAgentSSHKeyInput, GuestAgentUserList, GuestFilesystemSampleList, HostBridgeList, HostDetails, HostDeviceList, HostMetrics, MetricHistoryFilters, MetricSampleList, NetworkDHCPHostImportResult, NetworkDHCPHostInput, NetworkDNSHostInput, NetworkDiagnostics, NetworkLeaseReservationInput, Overview, PortForward, PortForwardInput, PortForwardList, SendConsoleKeyInput, Session, Settings, SettingsUpdateInput, SnapshotPolicy, SnapshotPolicyInput, SnapshotPolicyList, SnapshotPolicyRunResult, StoragePool, StoragePoolAction, StoragePoolCreateInput, StoragePoolList, StorageVolume, StorageVolumeConvertInput, StorageVolumeCreateInput, StorageVolumeFlattenInput, StorageVolumeList, SystemInfo, Task, TaskFilters, TaskList, UpdateCheck, User, UserCreateInput, UserList, UserSessionList, UserUpdateInput, VirtualNetwork, VirtualNetworkAction, VirtualNetworkCreateInput, VirtualNetworkList, VirtualNetworkUpdateInput, VMAction, VMAutostartInput, VMBackupInput, VMBatchActionInput, VMBatchActionResult, VMCloneInput, VMConfigVersion, VMConfigVersionDetail, VMConfigVersionList, VMConfigVersionProtectInput, VMConfigVersionRollbackInput, VMBootInput, VMCPUUpdateInput, VMCreateInput, VMDeviceInput, VMDiskAttachInput, VMDiskMigrateInput, VMDiskQoSInput, VMDiskResizeInput, VMExport, VMHardwareInput, VMImage, VMImageInput, VMImageList, VMImportInput, VMISOAttachInput, VMMetadata, VMMetadataInput, VMNetworkAttachInput, VMNetworkModelInput, VMNetworkQoSInput, VMPlacementInput, VMResourceQuota, VMResourcesInput, VMRestoreInput, VM, VMMetrics, VMSnapshot, VMSnapshotCreateInput, VMSnapshotList, VMSummaryList, VMState, VMTemplate, VMTemplateInput, VMTemplateList, VMXML, VMXMLFormat, VMXMLUpdateInput } from "@/api/types";
 
+import { i18nT } from "@/i18n";
+import { apiErrorMessage } from "@/i18n/api-errors";
 let csrfToken = "";
 
 export const openapiUrl = "/api/v1/openapi.json";
@@ -13,7 +15,7 @@ export class ApiError extends Error {
   code: string;
 
   constructor(status: number, code: string, message: string) {
-    super(message);
+    super(apiErrorMessage(code, message));
     this.name = "ApiError";
     this.status = status;
     this.code = code;
@@ -28,7 +30,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, { ...init, headers, credentials: "same-origin" });
   if (!response.ok) {
     let code = "HTTP_ERROR";
-    let message = `请求失败 (${response.status})`;
+    let message = i18nT("common.m-e2a21d7d", { p0: (response.status) });
     try {
       const body = await response.json() as { error?: { code?: string; message?: string } };
       code = body.error?.code ?? code;
@@ -75,7 +77,7 @@ async function download(path: string, init?: RequestInit): Promise<{ blob: Blob;
   const response = await fetch(path, { ...init, headers, credentials: "same-origin" });
   if (!response.ok) {
     let code = "HTTP_ERROR";
-    let message = `请求失败 (${response.status})`;
+    let message = i18nT("common.m-e2a21d7d", { p0: (response.status) });
     try {
       const body = await response.json() as { error?: { code?: string; message?: string } };
       code = body.error?.code ?? code;

@@ -22,6 +22,8 @@ import { APITokensCard } from "@/features/settings/api-tokens-card";
 import { settingsQueryKey, useSettingsQuery } from "@/features/settings/use-settings-query";
 import { queryKeys } from "@/lib/query-keys";
 
+import { currentLocale, i18nT, punctuation, i18nTN } from "@/i18n";
+import { localizeServerText } from "@/i18n/server-text";
 export function SettingsPage() {
   const session = useSessionQuery();
   const settings = useSettingsQuery(Boolean(session.data));
@@ -46,11 +48,11 @@ export function SettingsPage() {
       void queryClient.invalidateQueries({ queryKey: queryKeys.storage.root });
       void queryClient.invalidateQueries({ queryKey: queryKeys.networks.root });
       void queryClient.invalidateQueries({ queryKey: queryKeys.users });
-      setNotice({ tone: "success", text: result.readOnly ? "只读模式已启用，所有写操作现已阻止。" : "只读模式已关闭，Operator 和 Admin 可以执行写操作。" });
+      setNotice({ tone: "success", text: result.readOnly ? i18nT("settings.m-a9d10ee9") : i18nT("settings.m-93ec3670") });
       setConfirmWrite(false);
     },
     onError: (error) => {
-      setNotice({ tone: "error", text: error instanceof ApiError ? error.message : "更新运行模式失败，请稍后重试。" });
+      setNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("settings.m-03c8b169") });
       setConfirmWrite(false);
     },
   });
@@ -64,9 +66,9 @@ export function SettingsPage() {
       anchor.download = filename;
       anchor.click();
       URL.revokeObjectURL(url);
-      setNotice({ tone: "success", text: `数据库在线导出已下载：${filename}` });
+      setNotice({ tone: "success", text: i18nT("settings.m-5087d940", { p0: (filename) }) });
     },
-    onError: (error) => setNotice({ tone: "error", text: error instanceof ApiError ? error.message : "数据库导出失败，请稍后重试。" }),
+    onError: (error) => setNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("settings.m-04d7cbf3") }),
   });
 
   const stageRestoreMutation = useMutation({
@@ -74,35 +76,35 @@ export function SettingsPage() {
     onSuccess: (result) => {
       queryClient.setQueryData(queryKeys.databaseRestore, result);
       setRestoreFile(null);
-      setNotice({ tone: "success", text: `${result.filename ?? "数据库"} 已通过校验，重启 VirtMgr 后完成恢复。` });
+      setNotice({ tone: "success", text: i18nT("settings.m-ebaa69bf", { p0: (result.filename ?? i18nT("common.m-f4dbbc63")) }) });
     },
-    onError: (error) => setNotice({ tone: "error", text: error instanceof ApiError ? error.message : "数据库恢复文件校验失败。" }),
+    onError: (error) => setNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("settings.m-94ff5934") }),
   });
 
   const cancelRestoreMutation = useMutation({
     mutationFn: api.cancelDatabaseRestore,
     onSuccess: (result) => {
       queryClient.setQueryData(queryKeys.databaseRestore, result);
-      setNotice({ tone: "success", text: "待恢复数据库已取消，当前数据库保持不变。" });
+      setNotice({ tone: "success", text: i18nT("settings.m-bada448b") });
     },
-    onError: (error) => setNotice({ tone: "error", text: error instanceof ApiError ? error.message : "取消待恢复数据库失败。" }),
+    onError: (error) => setNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("settings.m-f5404321") }),
   });
 
   const retentionMutation = useMutation({
     mutationFn: (days: number) => api.updateAuditRetention(days),
     onSuccess: (result) => {
       queryClient.setQueryData(settingsQueryKey, { ...settings.data, ...result });
-      setNotice({ tone: "success", text: `审计日志保留期已更新为 ${result.auditRetentionDays} 天。` });
+      setNotice({ tone: "success", text: i18nT("settings.m-b32e99f5", { p0: (result.auditRetentionDays) }) });
     },
-    onError: (error) => setNotice({ tone: "error", text: error instanceof ApiError ? error.message : "更新审计保留期失败，请稍后重试。" }),
+    onError: (error) => setNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("settings.m-5ba1f58b") }),
   });
 
-  if (session.isLoading || settings.isLoading) return <LoadingState label="正在读取系统设置" />;
+  if (session.isLoading || settings.isLoading) return <LoadingState label={i18nT("settings.m-50ea8cd0")} />;
   if (session.data?.user.role !== "admin") {
-    return <ErrorState message="当前账号没有访问系统设置的权限" />;
+    return <ErrorState message={i18nT("settings.m-99b10403")} />;
   }
   if (settings.isError || !settings.data) {
-    return <ErrorState message={settings.error instanceof Error ? settings.error.message : "无法读取系统设置"} onRetry={() => void settings.refetch()} />;
+    return <ErrorState message={settings.error instanceof Error ? settings.error.message : i18nT("settings.m-67a6d403")} onRetry={() => void settings.refetch()} />;
   }
 
   const readOnly = settings.data.readOnly;
@@ -110,36 +112,34 @@ export function SettingsPage() {
 
   return (
     <div data-testid="settings-page">
-      <PageHeader title="系统设置" breadcrumb="管理 / 系统设置" description="管理运行模式、管理面 TLS、数据库备份恢复和 API Token。" />
+      <PageHeader title={i18nT("common.m-e976eab5")} breadcrumb={i18nT("settings.m-4b3c420d")} description={i18nT("settings.m-f18d30df")} />
       <div className="grid gap-4">
         <Card>
           <CardHeader>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <CardTitle>运行模式</CardTitle>
-                <CardDescription>只读模式会阻止虚拟机、存储、网络和用户的所有写操作，但不阻止管理员修改此开关。</CardDescription>
+                <CardTitle>{i18nT("settings.m-340e9a6d")}</CardTitle>
+                <CardDescription>{i18nT("settings.m-491b75a6")}</CardDescription>
               </div>
               <Badge variant={readOnly ? "secondary" : "warning"} data-testid="settings-readonly-status">
-                {readOnly ? "只读模式已启用" : "写操作已启用"}
+                {readOnly ? i18nT("settings.m-15803708") : i18nT("settings.m-02888eca")}
               </Badge>
             </div>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className={readOnly ? "flex items-start gap-3 rounded-lg border border-success/35 bg-success/10 px-4 py-3 text-sm" : "flex items-start gap-3 rounded-lg border border-warning/35 bg-warning/10 px-4 py-3 text-sm text-warning"}>
               {readOnly ? <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" /> : <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />}
-              <p>{readOnly ? "当前处于安全状态。Viewer 可继续查看，所有写请求会返回 READ_ONLY。" : "当前允许 Operator 和 Admin 修改基础设施。请确认只对受信用户开放写权限。"}</p>
+              <p>{readOnly ? i18nT("settings.m-8359f635") : i18nT("settings.m-1a18a84b")}</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               {readOnly ? (
                 <Button data-testid="settings-toggle-readonly" disabled={mutation.isPending} onClick={() => setConfirmWrite(true)}>
-                  {mutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Unlock className="h-4 w-4" />}关闭只读模式
-                </Button>
+                  {i18nTN("settings.m-258c7624", { p0: (mutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Unlock className="h-4 w-4" />) })} </Button>
               ) : (
                 <Button variant="outline" data-testid="settings-toggle-readonly" disabled={mutation.isPending} onClick={() => mutation.mutate(true)}>
-                  {mutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <LockKeyhole className="h-4 w-4" />}启用只读模式
-                </Button>
+                  {i18nTN("settings.m-ecf03f52", { p0: (mutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <LockKeyhole className="h-4 w-4" />) })} </Button>
               )}
-              <span className="text-xs text-muted-foreground">修改操作会写入审计日志：`settings.readonly.update`。</span>
+              <span className="text-xs text-muted-foreground">{i18nT("settings.m-3f9e66bf")}</span>
             </div>
             {notice ? (
               <p role="status" data-testid="settings-success" className={notice.tone === "error" ? "rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive" : "rounded-md border border-success/30 bg-success/5 px-3 py-2 text-sm text-success"}>
@@ -152,62 +152,61 @@ export function SettingsPage() {
 
       <div className="mt-4 grid gap-4 xl:grid-cols-4">
         <Card data-testid="settings-tls">
-          <CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" />管理面 TLS</CardTitle><CardDescription>证书 SAN、到期时间和热重载状态。证书文件变化后新连接会自动使用新证书，无需重启。</CardDescription></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" />{i18nT("common.m-aac017e8")}</CardTitle><CardDescription>{i18nT("settings.m-cfc7afa8")}</CardDescription></CardHeader>
           <CardContent className="space-y-2 text-sm">
-            {systemQuery.isLoading ? <p className="text-muted-foreground">正在读取证书状态…</p> : null}
+            {systemQuery.isLoading ? <p className="text-muted-foreground">{i18nT("settings.m-c5aac112")}</p> : null}
             {systemQuery.data?.tls.enabled ? <>
-              <div className="flex items-center justify-between gap-3 rounded-md border bg-muted/25 px-3 py-2"><span className="text-muted-foreground">当前主机</span><Badge variant={systemQuery.data.tls.requestHostMatched ? "success" : "warning"} data-testid="settings-tls-host-match">{systemQuery.data.tls.requestHostMatched ? "SAN 匹配" : "SAN 不匹配"}</Badge></div>
-              <p className="break-all rounded-md border bg-muted/25 px-3 py-2 text-xs"><span className="text-muted-foreground">主体：</span><span className="font-mono">{systemQuery.data.tls.subject || "-"}</span></p>
-              <p className="break-all rounded-md border bg-muted/25 px-3 py-2 text-xs"><span className="text-muted-foreground">有效期至：</span>{systemQuery.data.tls.notAfter ? new Date(systemQuery.data.tls.notAfter).toLocaleString("zh-CN") : "-"}{typeof systemQuery.data.tls.expiresInDays === "number" ? ` · 剩余 ${systemQuery.data.tls.expiresInDays} 天` : ""}</p>
-              <p className="break-all rounded-md border bg-muted/25 px-3 py-2 text-xs"><span className="text-muted-foreground">私钥权限：</span><span className="font-mono">{systemQuery.data.tls.keyFileMode || "-"}</span></p>
-              <p className="break-all rounded-md border bg-muted/25 px-3 py-2 text-[11px] text-muted-foreground">SAN：{[...(systemQuery.data.tls.dnsNames ?? []), ...(systemQuery.data.tls.ipAddresses ?? [])].join("、") || "-"}</p>
-              {systemQuery.data.tls.reloadError ? <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">热重载失败：{systemQuery.data.tls.reloadError}</p> : null}
+              <div className="flex items-center justify-between gap-3 rounded-md border bg-muted/25 px-3 py-2"><span className="text-muted-foreground">{i18nT("settings.m-db5b39c0")}</span><Badge variant={systemQuery.data.tls.requestHostMatched ? "success" : "warning"} data-testid="settings-tls-host-match">{systemQuery.data.tls.requestHostMatched ? i18nT("settings.m-849038cd") : i18nT("settings.m-94fa5766")}</Badge></div>
+              <p className="break-all rounded-md border bg-muted/25 px-3 py-2 text-xs"><span className="text-muted-foreground">{i18nT("settings.m-ad7e9289")}</span><span className="font-mono">{systemQuery.data.tls.subject || "-"}</span></p>
+              <p className="break-all rounded-md border bg-muted/25 px-3 py-2 text-xs"><span className="text-muted-foreground">{i18nT("settings.m-b2aa10d7")}</span>{systemQuery.data.tls.notAfter ? new Date(systemQuery.data.tls.notAfter).toLocaleString(currentLocale()) : "-"}{typeof systemQuery.data.tls.expiresInDays === "number" ? i18nT("settings.m-dd92046c", { p0: (systemQuery.data.tls.expiresInDays) }) : ""}</p>
+              <p className="break-all rounded-md border bg-muted/25 px-3 py-2 text-xs"><span className="text-muted-foreground">{i18nT("settings.m-aa3484e9")}</span><span className="font-mono">{systemQuery.data.tls.keyFileMode || "-"}</span></p>
+              <p className="break-all rounded-md border bg-muted/25 px-3 py-2 text-[11px] text-muted-foreground">SAN{punctuation("label")}{[...(systemQuery.data.tls.dnsNames ?? []), ...(systemQuery.data.tls.ipAddresses ?? [])].join(punctuation("enum")) || "-"}</p>
+              {systemQuery.data.tls.reloadError ? <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{i18nT("settings.m-a31b4421", { p0: (systemQuery.data.tls.reloadError) })}</p> : null}
               {(systemQuery.data.tls.warnings ?? []).map((warning) => <p key={warning} className="rounded-md border border-warning/35 bg-warning/10 px-3 py-2 text-xs text-warning">{warning}</p>)}
-            </> : <p className="rounded-md border bg-muted/25 px-3 py-2 text-xs text-muted-foreground">未启用原生 TLS。若使用 nginx、Caddy 或 Cloudflare 终止 TLS，请在对应代理配置证书和 SAN。</p>}
+            </> : <p className="rounded-md border bg-muted/25 px-3 py-2 text-xs text-muted-foreground">{i18nT("settings.m-e9e77407")}</p>}
           </CardContent>
         </Card>
         <Card data-testid="settings-database-export">
-          <CardHeader><CardTitle className="flex items-center gap-2"><DatabaseBackup className="h-4 w-4 text-primary" />数据库在线导出</CardTitle><CardDescription>使用 SQLite `VACUUM INTO` 生成一致性快照，无需停止 VirtMgr。导出会写入审计日志。</CardDescription></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><DatabaseBackup className="h-4 w-4 text-primary" />{i18nT("settings.m-9afa6061")}</CardTitle><CardDescription>{i18nT("settings.m-96002a58")}</CardDescription></CardHeader>
           <CardContent className="space-y-3">
-            <p className="text-xs text-muted-foreground">建议在执行升级、迁移或大规模变更前下载并保存数据库副本。</p>
+            <p className="text-xs text-muted-foreground">{i18nT("settings.m-a8ba7d8f")}</p>
             <Button data-testid="settings-database-export-button" disabled={exportMutation.isPending} onClick={() => { setNotice(null); exportMutation.mutate(); }}>
-              {exportMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <DatabaseBackup className="h-4 w-4" />}{exportMutation.isPending ? "正在导出..." : "下载数据库快照"}
+              {exportMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <DatabaseBackup className="h-4 w-4" />}{exportMutation.isPending ? i18nT("settings.m-3d67f269") : i18nT("settings.m-0d409097")}
             </Button>
           </CardContent>
         </Card>
         <Card data-testid="settings-database-restore">
-          <CardHeader><CardTitle className="flex items-center gap-2"><FileUp className="h-4 w-4 text-primary" />数据库恢复向导</CardTitle><CardDescription>上传 VirtMgr 导出的 SQLite 快照。系统会先校验完整性、所需表和 schema 版本，校验通过后仅在服务重启时原子替换数据库。</CardDescription></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><FileUp className="h-4 w-4 text-primary" />{i18nT("settings.m-5d709274")}</CardTitle><CardDescription>{i18nT("settings.m-f5b1af36")}</CardDescription></CardHeader>
           <CardContent className="space-y-3">
-            {restoreQuery.isLoading ? <p className="text-xs text-muted-foreground">正在读取恢复状态…</p> : null}
-            {restoreQuery.isError ? <p className="text-xs text-destructive">{restoreQuery.error instanceof Error ? restoreQuery.error.message : "无法读取恢复状态"}</p> : null}
+            {restoreQuery.isLoading ? <p className="text-xs text-muted-foreground">{i18nT("settings.m-e4665e9c")}</p> : null}
+            {restoreQuery.isError ? <p className="text-xs text-destructive">{restoreQuery.error instanceof Error ? restoreQuery.error.message : i18nT("settings.m-1c7f5946")}</p> : null}
             {restore?.state === "pending_restart" ? (
               <div className="space-y-3 rounded-md border border-warning/35 bg-warning/10 p-3" data-testid="settings-database-restore-pending">
-                <div><Badge variant="warning">等待重启</Badge><p className="mt-2 break-all text-sm font-medium">{restore.filename}</p><p className="mt-1 text-xs text-muted-foreground">Schema v{restore.schemaVersion} · 重启服务后自动应用，当前数据库仍可正常使用。</p></div>
-                <Button size="sm" variant="outline" data-testid="settings-database-restore-cancel" disabled={cancelRestoreMutation.isPending} onClick={() => { setNotice(null); cancelRestoreMutation.mutate(); }}>{cancelRestoreMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <XCircle className="h-4 w-4" />}取消待恢复任务</Button>
+                <div><Badge variant="warning">{i18nT("settings.m-9ef4ab3c")}</Badge><p className="mt-2 break-all text-sm font-medium">{restore.filename}</p><p className="mt-1 text-xs text-muted-foreground">{i18nT("settings.m-20cca2c3", { p0: (restore.schemaVersion) })}</p></div>
+                <Button size="sm" variant="outline" data-testid="settings-database-restore-cancel" disabled={cancelRestoreMutation.isPending} onClick={() => { setNotice(null); cancelRestoreMutation.mutate(); }}>{i18nTN("settings.m-a91f3d85", { p0: (cancelRestoreMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <XCircle className="h-4 w-4" />) })}</Button>
               </div>
             ) : null}
-            {restore?.state === "applied" ? <div className="rounded-md border border-success/30 bg-success/10 p-3 text-xs text-success" data-testid="settings-database-restore-applied"><p className="font-medium">数据库恢复已应用</p><p className="mt-1 break-all">{restore.filename}</p><p className="mt-1 opacity-80">{restore.message}</p></div> : null}
-            {restore?.state === "failed" ? <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive" data-testid="settings-database-restore-failed"><p className="font-medium">最近一次恢复未应用</p><p className="mt-1 break-words">{restore.message}</p></div> : null}
+            {restore?.state === "applied" ? <div className="rounded-md border border-success/30 bg-success/10 p-3 text-xs text-success" data-testid="settings-database-restore-applied"><p className="font-medium">{i18nT("settings.m-0e2a36f5")}</p><p className="mt-1 break-all">{restore.filename}</p><p className="mt-1 opacity-80">{localizeServerText(restore.message, i18nT("common.m-d9c32a4c"))}</p></div> : null}
+            {restore?.state === "failed" ? <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive" data-testid="settings-database-restore-failed"><p className="font-medium">{i18nT("settings.m-d6232c40")}</p><p className="mt-1 break-words">{localizeServerText(restore.message, i18nT("common.m-539830fd"))}</p></div> : null}
             {restore?.state !== "pending_restart" ? (
               <div className="space-y-2">
-                <label htmlFor="database-restore-file" className="block text-xs font-medium">选择 SQLite 数据库文件（最大 1 GiB）</label>
+                <label htmlFor="database-restore-file" className="block text-xs font-medium">{i18nT("settings.m-d835b593")}</label>
                 <input id="database-restore-file" data-testid="settings-database-restore-file" type="file" accept=".db,application/vnd.sqlite3,application/octet-stream" onChange={(event) => setRestoreFile(event.target.files?.[0] ?? null)} className="block w-full text-xs text-muted-foreground file:mr-3 file:rounded-md file:border file:border-input file:bg-card file:px-3 file:py-2 file:text-xs file:font-medium file:text-foreground" />
-                {restoreFile ? <p className="break-all text-[11px] text-muted-foreground">已选择 {restoreFile.name} · {(restoreFile.size / 1024 / 1024).toFixed(1)} MiB</p> : null}
-                <Button size="sm" data-testid="settings-database-restore-upload" disabled={!restoreFile || stageRestoreMutation.isPending || (restoreFile?.size ?? 0) > 1024 * 1024 * 1024} onClick={() => { if (restoreFile) { setNotice(null); stageRestoreMutation.mutate(restoreFile); } }}>{stageRestoreMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <FileUp className="h-4 w-4" />}{stageRestoreMutation.isPending ? "正在校验..." : "上传并校验"}</Button>
-                <p className="text-[11px] leading-relaxed text-muted-foreground">校验过程不会修改当前数据库。上传成功后需要从宿主机重启 VirtMgr；原数据库会保留带时间戳的备份。</p>
+                {restoreFile ? <p className="break-all text-[11px] text-muted-foreground">{i18nT("settings.m-becffa5f", { p0: (restoreFile.name), p1: ((restoreFile.size / 1024 / 1024).toFixed(1)) })}</p> : null}
+                <Button size="sm" data-testid="settings-database-restore-upload" disabled={!restoreFile || stageRestoreMutation.isPending || (restoreFile?.size ?? 0) > 1024 * 1024 * 1024} onClick={() => { if (restoreFile) { setNotice(null); stageRestoreMutation.mutate(restoreFile); } }}>{stageRestoreMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <FileUp className="h-4 w-4" />}{stageRestoreMutation.isPending ? i18nT("common.m-3f7d2fb8") : i18nT("settings.m-6bbd6fd7")}</Button>
+                <p className="text-[11px] leading-relaxed text-muted-foreground">{i18nT("settings.m-cae17487")}</p>
               </div>
             ) : null}
           </CardContent>
         </Card>
         <Card data-testid="settings-audit-retention">
-          <CardHeader><CardTitle className="flex items-center gap-2"><Archive className="h-4 w-4 text-primary" />审计日志保留</CardTitle><CardDescription>服务启动后和每 6 小时清理超过保留期的审计记录。</CardDescription></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2"><Archive className="h-4 w-4 text-primary" />{i18nT("settings.m-2dcfc64c")}</CardTitle><CardDescription>{i18nT("settings.m-deeb9d1d")}</CardDescription></CardHeader>
           <CardContent className="space-y-3">
-            <select aria-label="审计日志保留期" value={retentionDays} onChange={(event) => setRetentionDays(Number(event.target.value))} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
-              {[7, 30, 90, 180, 365].map((days) => <option key={days} value={days}>{days} 天</option>)}
+            <select aria-label={i18nT("settings.m-790a6c9a")} value={retentionDays} onChange={(event) => setRetentionDays(Number(event.target.value))} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
+              {[7, 30, 90, 180, 365].map((days) => <option key={days} value={days}>{i18nT("settings.m-76d67322", { p0: (days) })}</option>)}
             </select>
             <Button size="sm" disabled={retentionMutation.isPending || retentionDays === settings.data.auditRetentionDays} onClick={() => { setNotice(null); retentionMutation.mutate(retentionDays); }}>
-              {retentionMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Archive className="h-4 w-4" />}保存保留期
-            </Button>
+              {i18nTN("settings.m-5cde21f1", { p0: (retentionMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Archive className="h-4 w-4" />) })} </Button>
           </CardContent>
         </Card>
       </div>
@@ -219,12 +218,12 @@ export function SettingsPage() {
       <AlertDialog open={confirmWrite} onOpenChange={setConfirmWrite}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>关闭只读模式？</AlertDialogTitle>
-            <AlertDialogDescription>关闭后，所有具备权限的 Operator 和 Admin 都可以立即执行虚拟机生命周期、存储、网络和用户写操作。请确认当前环境允许写入 libvirt 和本地账号数据。</AlertDialogDescription>
+            <AlertDialogTitle>{i18nT("settings.m-bfb304a8")}</AlertDialogTitle>
+            <AlertDialogDescription>{i18nT("settings.m-7915726e")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>保持只读</AlertDialogCancel>
-            <AlertDialogAction data-testid="settings-confirm-write-enable" onClick={() => mutation.mutate(false)}>确认关闭只读</AlertDialogAction>
+            <AlertDialogCancel>{i18nT("settings.m-1cb36865")}</AlertDialogCancel>
+            <AlertDialogAction data-testid="settings-confirm-write-enable" onClick={() => mutation.mutate(false)}>{i18nT("settings.m-e4d8cb60")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

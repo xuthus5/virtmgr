@@ -68,7 +68,7 @@ All screenshots use the built-in demo backend, not production host data.
 | Observability | SSE events and task state, backup retry, seven-day host/running-VM history, Prometheus `/metrics`, CPU/memory threshold Webhook alerts, structured logs, and health endpoints |
 | Security | Local accounts, Argon2id passwords, self-service password change, admin password reset and session revocation, scoped and revocable Bearer API tokens, OpenAPI 3.1, HttpOnly/SameSite cookies, CSRF protection, role-based access, global read-only mode, filterable/exportable/retention-managed audit trail, CSP and security headers |
 | System management | Version/commit/build time, project and stable-release update checks, online SQLite export/restore, audit retention, and global read-only settings |
-| User experience | Responsive layout, fixed and collapsible navigation, light/dark themes, keyboard-friendly global search, locally persisted list filters and favorites, accessible dialogs, and explicit confirmation for destructive actions |
+| User experience | English and Simplified Chinese UI with an English default, responsive layout, fixed and collapsible navigation, light/dark themes, keyboard-friendly global search, locally persisted list filters and favorites, accessible dialogs, and explicit confirmation for destructive actions |
 | Templates | Reusable VM specifications, optional image binding, firmware/network defaults, and interactive Cloud-init defaults (packages, commands, locale, sudo/SSH user) without instance names or disk paths |
 
 ## Architecture
@@ -159,6 +159,10 @@ npm run dev
 ```
 
 Vite serves the UI on <http://127.0.0.1:5173> and proxies `/api`, `/healthz`, and `/readyz` to the Go server on port `8443`.
+
+### Interface language
+
+The UI defaults to English. Use the language button in the header, sign-in page, or password recovery page to switch to Simplified Chinese. The choice is stored in browser `localStorage` and applies immediately after a page reload. See [docs/i18n/README.md](docs/i18n/README.md) for the extraction inventory, message catalog layout, and maintenance workflow.
 
 ## Deploy as a systemd service
 

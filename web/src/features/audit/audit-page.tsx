@@ -11,120 +11,121 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useSessionQuery } from "@/features/auth/use-session";
 import { useAuditEventsQuery } from "@/features/audit/use-audit-events-query";
 
+import { currentLocale, i18nT } from "@/i18n";
 const pageSize = 20;
 
 const actions = [
-  { value: "vm.create", label: "创建虚拟机" },
-  { value: "vm.clone", label: "克隆虚拟机" },
-  { value: "vm.import", label: "导入虚拟机" },
-  { value: "vm.backup", label: "备份虚拟机" },
-  { value: "backup.create", label: "创建备份" },
-  { value: "backup.verify", label: "校验备份" },
-  { value: "backup.restore", label: "恢复备份" },
-  { value: "backup.delete", label: "删除备份" },
-  { value: "backup.pin", label: "更新备份保留" },
-  { value: "backup.schedule.create", label: "创建备份计划" },
-  { value: "backup.schedule.update", label: "更新备份计划" },
-  { value: "backup.schedule.delete", label: "删除备份计划" },
-  { value: "backup.schedule", label: "执行备份计划" },
-  { value: "backup.schedule.run", label: "立即执行备份计划" },
-  { value: "backup.repository.create", label: "添加备份存储库" },
-  { value: "backup.repository.update", label: "更新备份存储库" },
-  { value: "backup.repository.delete", label: "删除备份存储库" },
-  { value: "vm.delete", label: "删除虚拟机" },
-  { value: "vm.export", label: "导出虚拟机配置" },
-  { value: "vm.xml.update", label: "更新虚拟机 XML" },
-  { value: "vm.iso.eject", label: "弹出虚拟机 ISO" },
-  { value: "vm.config.version.create", label: "归档配置版本" },
-  { value: "vm.config.version.pin", label: "更新版本保护" },
-  { value: "vm.config.rollback", label: "回滚域 XML 版本" },
-  { value: "vm.autostart", label: "更新开机自启动" },
-  { value: "vm.resources.update", label: "调整虚拟机资源" },
-  { value: "vm.disk.resize", label: "扩容虚拟机磁盘" },
-  { value: "vm.disk.migrate", label: "跨池迁移虚拟机磁盘" },
-  { value: "vm.disk.qos.update", label: "更新磁盘限速" },
-  { value: "vm.network.qos.update", label: "更新网卡限速" },
-  { value: "vm.boot.update", label: "更新启动顺序" },
-  { value: "vm.cpu.update", label: "更新 CPU 配置" },
-  { value: "vm.guest_agent.diagnostics", label: "Guest Agent 启动诊断" },
-  { value: "vm.guest_agent.filesystem.grow", label: "扩容客户机文件系统" },
-  { value: "vm.start", label: "启动虚拟机" },
-  { value: "vm.shutdown", label: "关闭虚拟机" },
-  { value: "vm.reboot", label: "重启虚拟机" },
-  { value: "vm.reset", label: "强制重启" },
-  { value: "vm.pause", label: "暂停虚拟机" },
-  { value: "vm.resume", label: "恢复虚拟机" },
-  { value: "vm.destroy", label: "强制下电" },
-  { value: "vm.snapshot.create", label: "创建快照" },
-  { value: "vm.snapshot.revert", label: "回滚快照" },
-  { value: "vm.snapshot.delete", label: "删除快照" },
-  { value: "vm.snapshot_policy.create", label: "创建快照策略" },
-  { value: "vm.snapshot_policy.update", label: "更新快照策略" },
-  { value: "vm.snapshot_policy.delete", label: "删除快照策略" },
-  { value: "vm.snapshot.schedule", label: "执行快照策略" },
-  { value: "vm.device.attach", label: "直通主机设备" },
-  { value: "vm.device.detach", label: "移除直通设备" },
-  { value: "vm_template.create", label: "创建虚拟机模板" },
-  { value: "vm_template.update", label: "更新虚拟机模板" },
-  { value: "vm_template.delete", label: "删除虚拟机模板" },
-  { value: "storage.volume.create", label: "创建存储卷" },
-  { value: "storage.volume.upload", label: "上传镜像/ISO" },
-  { value: "storage.volume.convert", label: "转换/复制存储卷" },
-  { value: "storage.volume.flatten", label: "展平链接克隆卷" },
-  { value: "storage.volume.delete", label: "删除存储卷" },
-  { value: "storage.pool.create", label: "创建存储池" },
-  { value: "storage.pool.start", label: "启动存储池" },
-  { value: "storage.pool.stop", label: "停止存储池" },
-  { value: "storage.pool.refresh", label: "刷新存储池" },
-  { value: "storage.pool.delete", label: "删除存储池" },
-  { value: "network.create", label: "创建虚拟网络" },
-  { value: "network.update", label: "编辑虚拟网络" },
-  { value: "network.dhcp.host.add", label: "添加静态主机" },
-  { value: "network.dhcp.host.delete", label: "删除静态主机" },
-  { value: "network.dns.host.add", label: "添加静态 DNS 记录" },
-  { value: "network.dns.host.delete", label: "删除静态 DNS 记录" },
-  { value: "network.start", label: "启动虚拟网络" },
-  { value: "network.stop", label: "停止虚拟网络" },
-  { value: "network.delete", label: "删除虚拟网络" },
-  { value: "user.create", label: "创建用户" },
-  { value: "user.update", label: "更新用户" },
-  { value: "user.password.change", label: "修改密码" },
-  { value: "user.password.reset", label: "重置用户密码" },
-  { value: "user.session.revoke", label: "撤销用户会话" },
-  { value: "api_token.create", label: "创建 API Token" },
-  { value: "api_token.revoke", label: "撤销 API Token" },
-  { value: "image.register", label: "登记镜像" },
-  { value: "image.refresh", label: "刷新镜像校验值" },
-  { value: "image.unregister", label: "移除镜像条目" },
-  { value: "task.cancel", label: "取消任务" },
-  { value: "audit.export", label: "导出审计日志" },
-  { value: "settings.readonly.update", label: "更新只读模式" },
+  { value: "vm.create", label: i18nT("common.m-c89b297b") },
+  { value: "vm.clone", label: i18nT("common.m-c450d275") },
+  { value: "vm.import", label: i18nT("common.m-4db5eeac") },
+  { value: "vm.backup", label: i18nT("common.m-7ea9ecfe") },
+  { value: "backup.create", label: i18nT("common.m-f4587bf8") },
+  { value: "backup.verify", label: i18nT("common.m-2fbace59") },
+  { value: "backup.restore", label: i18nT("audit.m-35a251c9") },
+  { value: "backup.delete", label: i18nT("common.m-749438d2") },
+  { value: "backup.pin", label: i18nT("audit.m-85d9fb06") },
+  { value: "backup.schedule.create", label: i18nT("audit.m-1a81d3b9") },
+  { value: "backup.schedule.update", label: i18nT("audit.m-b795ee77") },
+  { value: "backup.schedule.delete", label: i18nT("audit.m-133af232") },
+  { value: "backup.schedule", label: i18nT("audit.m-ede98287") },
+  { value: "backup.schedule.run", label: i18nT("audit.m-c4f17e0c") },
+  { value: "backup.repository.create", label: i18nT("common.m-490f427b") },
+  { value: "backup.repository.update", label: i18nT("audit.m-b25c8468") },
+  { value: "backup.repository.delete", label: i18nT("common.m-de4fddb8") },
+  { value: "vm.delete", label: i18nT("common.m-69c51cf2") },
+  { value: "vm.export", label: i18nT("common.m-a0c3b4c7") },
+  { value: "vm.xml.update", label: i18nT("audit.m-7ee0f766") },
+  { value: "vm.iso.eject", label: i18nT("audit.m-018355f4") },
+  { value: "vm.config.version.create", label: i18nT("audit.m-55ccfbc5") },
+  { value: "vm.config.version.pin", label: i18nT("audit.m-54f7e1f0") },
+  { value: "vm.config.rollback", label: i18nT("audit.m-bd28ef55") },
+  { value: "vm.autostart", label: i18nT("audit.m-57340c84") },
+  { value: "vm.resources.update", label: i18nT("audit.m-fa82bb75") },
+  { value: "vm.disk.resize", label: i18nT("audit.m-58e48de9") },
+  { value: "vm.disk.migrate", label: i18nT("common.m-150154f2") },
+  { value: "vm.disk.qos.update", label: i18nT("audit.m-5a709c5e") },
+  { value: "vm.network.qos.update", label: i18nT("audit.m-2d2851f1") },
+  { value: "vm.boot.update", label: i18nT("audit.m-d460fbf4") },
+  { value: "vm.cpu.update", label: i18nT("audit.m-7108dc80") },
+  { value: "vm.guest_agent.diagnostics", label: i18nT("audit.m-701de4e9") },
+  { value: "vm.guest_agent.filesystem.grow", label: i18nT("audit.m-68bf7881") },
+  { value: "vm.start", label: i18nT("audit.m-1c0029aa") },
+  { value: "vm.shutdown", label: i18nT("audit.m-7a7ddcfa") },
+  { value: "vm.reboot", label: i18nT("audit.m-8f8348ca") },
+  { value: "vm.reset", label: i18nT("common.m-cae00a80") },
+  { value: "vm.pause", label: i18nT("audit.m-630475c2") },
+  { value: "vm.resume", label: i18nT("common.m-7c9225db") },
+  { value: "vm.destroy", label: i18nT("common.m-e740bf94") },
+  { value: "vm.snapshot.create", label: i18nT("common.m-82f545bd") },
+  { value: "vm.snapshot.revert", label: i18nT("common.m-2234ac2d") },
+  { value: "vm.snapshot.delete", label: i18nT("common.m-5b62e0a8") },
+  { value: "vm.snapshot_policy.create", label: i18nT("audit.m-791d1153") },
+  { value: "vm.snapshot_policy.update", label: i18nT("audit.m-5e839ca0") },
+  { value: "vm.snapshot_policy.delete", label: i18nT("audit.m-0cc4c93b") },
+  { value: "vm.snapshot.schedule", label: i18nT("audit.m-782eb385") },
+  { value: "vm.device.attach", label: i18nT("audit.m-1f47abdb") },
+  { value: "vm.device.detach", label: i18nT("audit.m-a2f037f5") },
+  { value: "vm_template.create", label: i18nT("audit.m-47c09002") },
+  { value: "vm_template.update", label: i18nT("audit.m-70abccfa") },
+  { value: "vm_template.delete", label: i18nT("audit.m-583751b9") },
+  { value: "storage.volume.create", label: i18nT("common.m-19f07aad") },
+  { value: "storage.volume.upload", label: i18nT("common.m-012f4869") },
+  { value: "storage.volume.convert", label: i18nT("audit.m-9fb2d60f") },
+  { value: "storage.volume.flatten", label: i18nT("common.m-391d88ea") },
+  { value: "storage.volume.delete", label: i18nT("common.m-c4cf59f7") },
+  { value: "storage.pool.create", label: i18nT("common.m-42a7ecb2") },
+  { value: "storage.pool.start", label: i18nT("audit.m-32908094") },
+  { value: "storage.pool.stop", label: i18nT("audit.m-0f750783") },
+  { value: "storage.pool.refresh", label: i18nT("audit.m-15d81211") },
+  { value: "storage.pool.delete", label: i18nT("audit.m-efa37c60") },
+  { value: "network.create", label: i18nT("common.m-719abd9a") },
+  { value: "network.update", label: i18nT("audit.m-5eca506a") },
+  { value: "network.dhcp.host.add", label: i18nT("audit.m-5085e802") },
+  { value: "network.dhcp.host.delete", label: i18nT("common.m-08034bc7") },
+  { value: "network.dns.host.add", label: i18nT("audit.m-43f93469") },
+  { value: "network.dns.host.delete", label: i18nT("audit.m-53bcfa02") },
+  { value: "network.start", label: i18nT("common.m-ff3a10da") },
+  { value: "network.stop", label: i18nT("common.m-ceeac839") },
+  { value: "network.delete", label: i18nT("common.m-8fb33fce") },
+  { value: "user.create", label: i18nT("audit.m-315315d6") },
+  { value: "user.update", label: i18nT("audit.m-817e4a85") },
+  { value: "user.password.change", label: i18nT("audit.m-0ae20ac3") },
+  { value: "user.password.reset", label: i18nT("audit.m-7f7bb191") },
+  { value: "user.session.revoke", label: i18nT("audit.m-539df9bc") },
+  { value: "api_token.create", label: i18nT("audit.m-61af91d2") },
+  { value: "api_token.revoke", label: i18nT("audit.m-abad098d") },
+  { value: "image.register", label: i18nT("common.m-8883f8b1") },
+  { value: "image.refresh", label: i18nT("audit.m-89cf62c2") },
+  { value: "image.unregister", label: i18nT("audit.m-0e8fce05") },
+  { value: "task.cancel", label: i18nT("audit.m-d258a63c") },
+  { value: "audit.export", label: i18nT("audit.m-5dceb021") },
+  { value: "settings.readonly.update", label: i18nT("audit.m-faf42f12") },
 ];
 
 const actionLabels = new Map(actions.map((action) => [action.value, action.label]));
 
 const roleLabels: Record<Role, string> = {
-  viewer: "只读用户",
-  operator: "运维人员",
-  admin: "管理员",
+  viewer: i18nT("common.m-0c993301"),
+  operator: i18nT("common.m-a2e1d2bc"),
+  admin: i18nT("common.m-ef84e765"),
 };
 
 const targetKindLabels: Record<string, string> = {
-  vm: "虚拟机",
-  backup: "备份",
-  backup_schedule: "备份计划",
-  backup_repository: "备份存储库",
-  vm_snapshot: "快照",
-  vm_template: "虚拟机模板",
-  storage_pool: "存储池",
-  storage_volume: "存储卷",
-  network: "虚拟网络",
-  user: "用户",
-  audit: "审计日志",
-  settings: "系统设置",
+  vm: i18nT("common.m-5aeca041"),
+  backup: i18nT("common.m-2aadd3e0"),
+  backup_schedule: i18nT("audit.m-96cb4224"),
+  backup_repository: i18nT("common.m-5fcc0b13"),
+  vm_snapshot: i18nT("common.m-83caf1ba"),
+  vm_template: i18nT("common.m-c0092fd8"),
+  storage_pool: i18nT("common.m-6440c615"),
+  storage_volume: i18nT("common.m-72dfc136"),
+  network: i18nT("common.m-e462953b"),
+  user: i18nT("common.m-9ba763ea"),
+  audit: i18nT("common.m-7666cd43"),
+  settings: i18nT("common.m-e976eab5"),
 };
 
-const timeFormatter = new Intl.DateTimeFormat("zh-CN", {
+const timeFormatter = new Intl.DateTimeFormat(currentLocale(), {
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
@@ -173,7 +174,7 @@ function AuditRow({ event }: { event: AuditEvent }) {
       <TableCell>
         <Badge variant={success ? "success" : "destructive"} className="whitespace-nowrap">
           {success ? <CheckCircle2 className="h-3 w-3" /> : <XCircle className="h-3 w-3" />}
-          {success ? "成功" : "失败"}
+          {success ? i18nT("audit.m-51991a5d") : i18nT("common.m-3e3c8068")}
         </Badge>
       </TableCell>
       <TableCell><span className="font-mono text-xs">{event.sourceIp}</span></TableCell>
@@ -204,16 +205,16 @@ export function AuditPage() {
   };
   const query = useAuditEventsQuery(filters, isAdmin);
 
-  if (!session.data) return <LoadingState label="正在确认访问权限" />;
+  if (!session.data) return <LoadingState label={i18nT("common.m-29b47d24")} />;
   if (!isAdmin) {
     return (
       <>
-        <PageHeader title="审计日志" breadcrumb="总览 / 审计日志" description="审计记录包含全部写操作的执行主体、资源与结果。" />
+        <PageHeader title={i18nT("common.m-7666cd43")} breadcrumb={i18nT("audit.m-d1897b86")} description={i18nT("audit.m-8356a56e")} />
         <Card>
           <CardContent className="flex flex-col items-center py-14 text-center">
             <ShieldAlert className="h-8 w-8 text-warning" />
-            <p className="mt-4 font-medium">当前账号无权查看审计日志</p>
-            <p className="mt-1 text-sm text-muted-foreground">审计日志仅对管理员开放。</p>
+            <p className="mt-4 font-medium">{i18nT("audit.m-43c35a4e")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{i18nT("audit.m-577a1e14")}</p>
           </CardContent>
         </Card>
       </>
@@ -228,7 +229,7 @@ export function AuditPage() {
 
   async function exportAudit(format: "json" | "csv") {
     if (from && to && new Date(from) > new Date(to)) {
-      setExportError("开始时间不能晚于结束时间。");
+      setExportError(i18nT("audit.m-c5640d89"));
       return;
     }
     setExportError("");
@@ -244,7 +245,7 @@ export function AuditPage() {
       anchor.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 0);
     } catch (cause) {
-      setExportError(cause instanceof Error ? cause.message : "导出审计日志失败，请稍后重试。");
+      setExportError(cause instanceof Error ? cause.message : i18nT("audit.m-78f78cc7"));
     } finally {
       setExporting("");
     }
@@ -253,57 +254,57 @@ export function AuditPage() {
   return (
     <>
       <PageHeader
-        title="审计日志"
-        breadcrumb="总览 / 审计日志"
-        description="追踪谁在何时对哪个资源执行了什么操作，并核对执行结果。"
-        actions={<Badge variant="outline"><ScrollText className="h-3 w-3" />管理员可见</Badge>}
+        title={i18nT("common.m-7666cd43")}
+        breadcrumb={i18nT("audit.m-d1897b86")}
+        description={i18nT("audit.m-441908c7")}
+        actions={<Badge variant="outline"><ScrollText className="h-3 w-3" />{i18nT("audit.m-90641b2f")}</Badge>}
       />
 
       <Card>
         <CardHeader>
-          <CardTitle>操作记录</CardTitle>
-          <CardDescription>按执行时间倒序排列。审计记录只读，查询不会修改宿主机状态。</CardDescription>
+          <CardTitle>{i18nT("audit.m-6fcdba1f")}</CardTitle>
+          <CardDescription>{i18nT("audit.m-1dc6f9d4")}</CardDescription>
         </CardHeader>
         <CardContent className="p-0">
           <div className="flex flex-col gap-3 border-b p-4 xl:flex-row xl:items-center xl:flex-wrap" data-testid="audit-filters">
             <select
-              aria-label="审计动作筛选"
+              aria-label={i18nT("audit.m-6eb7dcc9")}
               data-testid="audit-action-filter"
               value={action}
               onChange={(event) => { setAction(event.target.value); setPage(1); }}
               className="h-9 rounded-md border border-input bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <option value="">全部动作</option>
+              <option value="">{i18nT("audit.m-81cec5c4")}</option>
               {actions.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
             </select>
             <select
-              aria-label="审计结果筛选"
+              aria-label={i18nT("audit.m-79b8d6bf")}
               data-testid="audit-result-filter"
               value={result}
               onChange={(event) => { setResult(event.target.value as "" | AuditResult); setPage(1); }}
               className="h-9 rounded-md border border-input bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <option value="">全部结果</option>
-              <option value="success">成功</option>
-              <option value="failure">失败</option>
+              <option value="">{i18nT("audit.m-4b70d096")}</option>
+              <option value="success">{i18nT("audit.m-51991a5d")}</option>
+              <option value="failure">{i18nT("common.m-3e3c8068")}</option>
             </select>
             <input
-              aria-label="审计目标 ID 筛选"
+              aria-label={i18nT("audit.m-dec6f439")}
               data-testid="audit-target-filter"
               value={targetId}
               onChange={(event) => { setTargetId(event.target.value); setPage(1); }}
-              placeholder="目标 ID"
+              placeholder={i18nT("audit.m-7c727b3b")}
               className="h-9 rounded-md border border-input bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
             <input
-              aria-label="审计开始时间"
+              aria-label={i18nT("audit.m-8df2b40d")}
               type="datetime-local"
               value={from}
               onChange={(event) => { setFrom(event.target.value); setPage(1); }}
               className="h-9 rounded-md border border-input bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
             <input
-              aria-label="审计结束时间"
+              aria-label={i18nT("audit.m-aa508eba")}
               type="datetime-local"
               value={to}
               onChange={(event) => { setTo(event.target.value); setPage(1); }}
@@ -317,31 +318,31 @@ export function AuditPage() {
                 {exporting === "csv" ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}CSV
               </Button>
             </div>
-            <p className="text-xs text-muted-foreground" data-testid="audit-total">共 {total} 条审计记录</p>
+            <p className="text-xs text-muted-foreground" data-testid="audit-total">{i18nT("audit.m-40ba9bde", { p0: (total) })}</p>
           </div>
 
           {exportError ? <p className="mx-4 mt-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive" role="alert">{exportError}</p> : null}
 
-          {query.isLoading ? <LoadingState label="正在读取审计记录" /> : null}
-          {query.isError ? <ErrorState message={query.error instanceof Error ? query.error.message : "无法读取审计记录"} onRetry={() => void query.refetch()} className="m-4" /> : null}
+          {query.isLoading ? <LoadingState label={i18nT("audit.m-df442fc9")} /> : null}
+          {query.isError ? <ErrorState message={query.error instanceof Error ? query.error.message : i18nT("audit.m-aa11ab4b")} onRetry={() => void query.refetch()} className="m-4" /> : null}
           {!query.isLoading && !query.isError && events.length === 0 ? (
             <div className="px-5 py-16 text-center" data-testid="audit-empty">
               <ScrollText className="mx-auto h-7 w-7 text-muted-foreground" />
-              <p className="mt-3 text-sm font-medium">没有匹配的审计记录</p>
-              <p className="mt-1 text-xs text-muted-foreground">写操作执行后会在这里留下不可变更的记录。</p>
+              <p className="mt-3 text-sm font-medium">{i18nT("audit.m-45dd23a6")}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{i18nT("audit.m-98c073fe")}</p>
             </div>
           ) : null}
           {events.length ? (
             <Table className="min-w-[1080px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead>时间</TableHead>
-                  <TableHead>操作者</TableHead>
-                  <TableHead>动作</TableHead>
-                  <TableHead>资源</TableHead>
-                  <TableHead>结果</TableHead>
-                  <TableHead>来源 IP</TableHead>
-                  <TableHead>详情</TableHead>
+                  <TableHead>{i18nT("common.m-89b4aa63")}</TableHead>
+                  <TableHead>{i18nT("common.m-ffb50d38")}</TableHead>
+                  <TableHead>{i18nT("audit.m-d9d98278")}</TableHead>
+                  <TableHead>{i18nT("common.m-c5ca3950")}</TableHead>
+                  <TableHead>{i18nT("audit.m-0a2c91ce")}</TableHead>
+                  <TableHead>{i18nT("audit.m-864086e8")}</TableHead>
+                  <TableHead>{i18nT("common.m-4f55ee1e")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>{events.map((event) => <AuditRow key={event.id} event={event} />)}</TableBody>
@@ -349,14 +350,13 @@ export function AuditPage() {
           ) : null}
           {query.data ? (
             <div className="flex flex-col gap-3 border-t p-4 sm:flex-row sm:items-center" data-testid="audit-pagination">
-              <p className="text-xs text-muted-foreground">显示 {firstItem}-{lastItem}，共 {total} 条</p>
+              <p className="text-xs text-muted-foreground">{i18nT("common.m-a08c77a9", { p0: (firstItem), p1: (lastItem), p2: (total) })}</p>
               <div className="flex items-center gap-2 sm:ml-auto">
-                <Button variant="outline" size="sm" data-testid="audit-prev" disabled={page <= 1 || query.isFetching} title={query.isFetching ? "正在加载审计记录" : page <= 1 ? "已经是第一页" : "查看上一页审计记录"} onClick={() => setPage((current) => Math.max(1, current - 1))}>
-                  <ChevronLeft className="h-4 w-4" />上一页
-                </Button>
-                <span className="text-xs text-muted-foreground">第 {page} / {totalPages} 页</span>
-                <Button variant="outline" size="sm" data-testid="audit-next" disabled={page >= totalPages || query.isFetching} title={query.isFetching ? "正在加载审计记录" : page >= totalPages ? "已经是最后一页" : "查看下一页审计记录"} onClick={() => setPage((current) => Math.min(totalPages, current + 1))}>
-                  下一页<ChevronRight className="h-4 w-4" />
+                <Button variant="outline" size="sm" data-testid="audit-prev" disabled={page <= 1 || query.isFetching} title={query.isFetching ? i18nT("audit.m-905f1b13") : page <= 1 ? i18nT("common.m-6d9a3f4b") : i18nT("audit.m-744befe1")} onClick={() => setPage((current) => Math.max(1, current - 1))}>
+                  <ChevronLeft className="h-4 w-4" />{i18nT("common.m-b41561d8")} </Button>
+                <span className="text-xs text-muted-foreground">{i18nT("common.m-75ffc023", { p0: (page), p1: (totalPages) })}</span>
+                <Button variant="outline" size="sm" data-testid="audit-next" disabled={page >= totalPages || query.isFetching} title={query.isFetching ? i18nT("audit.m-905f1b13") : page >= totalPages ? i18nT("common.m-2a2de9e1") : i18nT("audit.m-7876ccb3")} onClick={() => setPage((current) => Math.min(totalPages, current + 1))}>
+                  {i18nT("common.m-67a246a3")}<ChevronRight className="h-4 w-4" />
                 </Button>
               </div>
             </div>

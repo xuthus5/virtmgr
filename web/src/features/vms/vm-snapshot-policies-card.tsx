@@ -32,6 +32,7 @@ import {
   vmSnapshotsQueryKey,
 } from "@/features/vms/use-vm-query";
 
+import { i18nT, i18nTN } from "@/i18n";
 type SaveVariables = {
   editing: SnapshotPolicy | null;
   input: SnapshotPolicyInput;
@@ -62,7 +63,7 @@ export function VMSnapshotPoliciesCard({ uuid, canMutate, disabledReason }: {
     onSuccess: (policy, variables) => {
       setNotice({
         tone: "success",
-        text: variables.editing ? `策略 ${policy.name} 已更新。` : `策略 ${policy.name} 已创建。`,
+        text: variables.editing ? i18nT("vms.m-401f2382", { p0: (policy.name) }) : i18nT("vms.m-3a1f8b02", { p0: (policy.name) }),
       });
       setFormError("");
       setFormOpen(false);
@@ -71,7 +72,7 @@ export function VMSnapshotPoliciesCard({ uuid, canMutate, disabledReason }: {
       invalidatePolicies();
     },
     onError: (cause) => {
-      setFormError(cause instanceof ApiError ? cause.message : "保存快照策略失败，请稍后重试。");
+      setFormError(cause instanceof ApiError ? cause.message : i18nT("vms.m-3316d842"));
     },
   });
 
@@ -85,36 +86,36 @@ export function VMSnapshotPoliciesCard({ uuid, canMutate, disabledReason }: {
       enabled: !policy.enabled,
     }),
     onSuccess: (policy) => {
-      setNotice({ tone: "success", text: `策略 ${policy.name} 已${policy.enabled ? "启用" : "禁用"}。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-1e0d7247", { p0: (policy.name), p1: (policy.enabled ? i18nT("common.m-d4e9ca3d") : i18nT("users.m-be70be5a")) }) });
       invalidatePolicies();
     },
     onError: (cause) => {
-      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : "切换策略状态失败，请稍后重试。" });
+      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : i18nT("vms.m-eeaa027b") });
     },
   });
 
   const runMutation = useMutation({
     mutationFn: (policy: SnapshotPolicy) => api.runSnapshotPolicy(policy.id),
     onSuccess: (result) => {
-      const snapshotName = result.snapshot?.name || result.policy.lastSnapshot || "已创建";
-      setNotice({ tone: "success", text: `策略 ${result.policy.name} 已执行，快照 ${snapshotName} 已创建。` });
+      const snapshotName = result.snapshot?.name || result.policy.lastSnapshot || i18nT("vms.m-62cfc535");
+      setNotice({ tone: "success", text: i18nT("vms.m-c0828fd5", { p0: (result.policy.name), p1: (snapshotName) }) });
       invalidatePolicies();
       void queryClient.invalidateQueries({ queryKey: vmSnapshotsQueryKey(uuid) });
     },
     onError: (cause) => {
-      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : "执行快照策略失败，请稍后重试。" });
+      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : i18nT("vms.m-228bb229") });
     },
   });
 
   const deleteMutation = useMutation({
     mutationFn: (policy: SnapshotPolicy) => api.deleteSnapshotPolicy(policy.id),
     onSuccess: (_result, policy) => {
-      setNotice({ tone: "success", text: `策略 ${policy.name} 已删除。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-161e7473", { p0: (policy.name) }) });
       setDeleteTarget(null);
       invalidatePolicies();
     },
     onError: (cause) => {
-      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : "删除快照策略失败，请稍后重试。" });
+      setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : i18nT("vms.m-cc317790") });
     },
   });
 
@@ -155,58 +156,56 @@ export function VMSnapshotPoliciesCard({ uuid, canMutate, disabledReason }: {
         <CardHeader>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <CardTitle className="flex items-center gap-2"><CalendarClock className="h-4 w-4 text-primary" />定时快照策略</CardTitle>
-              <CardDescription>按固定间隔自动创建 libvirt 快照，并按保留数量清理本策略创建的历史快照。</CardDescription>
+              <CardTitle className="flex items-center gap-2"><CalendarClock className="h-4 w-4 text-primary" />{i18nT("vms.m-ca5e9fd9")}</CardTitle>
+              <CardDescription>{i18nT("vms.m-315ede7e")}</CardDescription>
             </div>
             <div className="flex items-center gap-2">
-              <Badge variant="outline" data-testid="vm-snapshot-policy-total">{policies.length} 个策略</Badge>
+              <Badge variant="outline" data-testid="vm-snapshot-policy-total">{i18nT("vms.m-b1b1a01e", { p0: (policies.length) })}</Badge>
               <Button
                 type="button"
                 size="sm"
                 variant="outline"
                 data-testid="vm-snapshot-policy-create-toggle"
                 disabled={!canMutate || saveMutation.isPending}
-                title={canMutate ? "创建定时快照策略" : disabledReason}
+                title={canMutate ? i18nT("vms.m-8632d373") : disabledReason}
                 onClick={startCreate}
               >
-                <Plus className="h-4 w-4" />创建策略
-              </Button>
+                <Plus className="h-4 w-4" />{i18nT("vms.m-606f2a9f")} </Button>
             </div>
           </div>
         </CardHeader>
 
         {canMutate ? null : (
           <div className="border-y bg-muted/20 px-4 py-2 text-xs text-muted-foreground" data-testid="vm-snapshot-policy-readonly">
-            {disabledReason}，快照策略变更已禁用。
-          </div>
+            {i18nT("vms.m-38202dd2", { p0: (disabledReason) })} </div>
         )}
 
         {formOpen && canMutate ? (
           <form onSubmit={submitForm} className="border-y bg-muted/20 p-4" data-testid="vm-snapshot-policy-form">
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
               <div className="space-y-2">
-                <Label htmlFor="vm-snapshot-policy-name">策略名称</Label>
+                <Label htmlFor="vm-snapshot-policy-name">{i18nT("vms.m-235f7a86")}</Label>
                 <Input
                   id="vm-snapshot-policy-name"
                   value={form.name}
                   onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
-                  placeholder="例如 nightly"
+                  placeholder={i18nT("vms.m-65a5d874")}
                   autoComplete="off"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="vm-snapshot-policy-mode">调度方式</Label>
+                <Label htmlFor="vm-snapshot-policy-mode">{i18nT("common.m-067b6d57")}</Label>
                 <select id="vm-snapshot-policy-mode" value={form.scheduleMode} onChange={(event) => setForm((current) => ({ ...current, scheduleMode: event.target.value === "daily" ? "daily" : "interval" }))} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <option value="interval">固定间隔</option>
-                  <option value="daily">每日时刻</option>
+                  <option value="interval">{i18nT("common.m-3118c325")}</option>
+                  <option value="daily">{i18nT("common.m-dff912bb")}</option>
                 </select>
               </div>
               <div className="space-y-2">
                 {form.scheduleMode === "daily" ? <>
-                  <Label htmlFor="vm-snapshot-policy-daily-time">每日执行时间</Label>
+                  <Label htmlFor="vm-snapshot-policy-daily-time">{i18nT("common.m-0fc08140")}</Label>
                   <Input id="vm-snapshot-policy-daily-time" type="time" value={form.dailyTime} onChange={(event) => setForm((current) => ({ ...current, dailyTime: event.target.value }))} />
                 </> : <>
-                  <Label htmlFor="vm-snapshot-policy-interval">间隔（分钟）</Label>
+                  <Label htmlFor="vm-snapshot-policy-interval">{i18nT("vms.m-6c7f21d2")}</Label>
                   <Input
                     id="vm-snapshot-policy-interval"
                     type="number"
@@ -218,7 +217,7 @@ export function VMSnapshotPoliciesCard({ uuid, canMutate, disabledReason }: {
                 </>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="vm-snapshot-policy-retention">保留快照数</Label>
+                <Label htmlFor="vm-snapshot-policy-retention">{i18nT("vms.m-4f8a482e")}</Label>
                 <Input
                   id="vm-snapshot-policy-retention"
                   type="number"
@@ -238,13 +237,12 @@ export function VMSnapshotPoliciesCard({ uuid, canMutate, disabledReason }: {
                   onChange={(event) => setForm((current) => ({ ...current, enabled: event.target.checked }))}
                   className="h-4 w-4 rounded border-input accent-primary"
                 />
-                启用策略
-              </label>
+                {i18nT("vms.m-fc94dc59")} </label>
               <div className="flex items-center gap-2">
-                <Button type="button" variant="ghost" size="sm" onClick={() => { setFormOpen(false); setEditing(null); setFormError(""); }}>取消</Button>
+                <Button type="button" variant="ghost" size="sm" onClick={() => { setFormOpen(false); setEditing(null); setFormError(""); }}>{i18nT("common.m-4d0b4688")}</Button>
                 <Button type="submit" size="sm" data-testid="vm-snapshot-policy-submit" disabled={saveMutation.isPending}>
                   {saveMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <CalendarClock className="h-4 w-4" />}
-                  {saveMutation.isPending ? "保存中..." : editing ? "保存修改" : "创建策略"}
+                  {saveMutation.isPending ? i18nT("vms.m-d70d4250") : editing ? i18nT("common.m-60b4ae90") : i18nT("vms.m-606f2a9f")}
                 </Button>
               </div>
             </div>
@@ -263,14 +261,14 @@ export function VMSnapshotPoliciesCard({ uuid, canMutate, disabledReason }: {
         ) : null}
 
         <CardContent className="p-0">
-          {policiesQuery.isLoading ? <LoadingState label="正在读取快照策略" /> : null}
-          {policiesQuery.isError ? <ErrorState message={policiesQuery.error instanceof Error ? policiesQuery.error.message : "无法读取快照策略"} onRetry={() => void policiesQuery.refetch()} className="m-4" /> : null}
+          {policiesQuery.isLoading ? <LoadingState label={i18nT("vms.m-d80b4bb6")} /> : null}
+          {policiesQuery.isError ? <ErrorState message={policiesQuery.error instanceof Error ? policiesQuery.error.message : i18nT("vms.m-49244427")} onRetry={() => void policiesQuery.refetch()} className="m-4" /> : null}
           {policiesQuery.data && policies.length === 0 ? (
-            <p className="p-5 text-sm text-muted-foreground" data-testid="vm-snapshot-policy-empty">暂无快照策略。创建策略后由服务端每分钟检查到期任务。</p>
+            <p className="p-5 text-sm text-muted-foreground" data-testid="vm-snapshot-policy-empty">{i18nT("vms.m-3ea5a528")}</p>
           ) : null}
           {policies.length ? (
             <Table className="min-w-[960px]">
-              <TableHeader><TableRow><TableHead>策略</TableHead><TableHead>间隔</TableHead><TableHead>保留</TableHead><TableHead>状态</TableHead><TableHead>最近执行</TableHead><TableHead>下次执行</TableHead><TableHead>最近快照</TableHead><TableHead>操作</TableHead></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>{i18nT("vms.m-f3c49831")}</TableHead><TableHead>{i18nT("vms.m-940c8865")}</TableHead><TableHead>{i18nT("common.m-d046ac70")}</TableHead><TableHead>{i18nT("common.m-62e951a6")}</TableHead><TableHead>{i18nT("vms.m-72be511e")}</TableHead><TableHead>{i18nT("common.m-373074f4")}</TableHead><TableHead>{i18nT("vms.m-b11bc129")}</TableHead><TableHead>{i18nT("common.m-f3ea6d34")}</TableHead></TableRow></TableHeader>
               <TableBody>
                 {policies.map((policy) => (
                   <TableRow key={policy.id} data-testid={`vm-snapshot-policy-row-${policy.name}`}>
@@ -278,9 +276,9 @@ export function VMSnapshotPoliciesCard({ uuid, canMutate, disabledReason }: {
                       <p className="font-medium">{policy.name}</p>
                       <p className="font-mono text-[10px] text-muted-foreground">#{policy.id}</p>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-xs">{policy.scheduleMode === "daily" ? `每日 ${policy.dailyTime || "02:00"}` : `${policy.intervalMinutes} 分钟`}</TableCell>
-                    <TableCell className="whitespace-nowrap text-xs">{policy.retention} 份</TableCell>
-                    <TableCell>{policy.enabled ? <Badge variant="success">已启用</Badge> : <Badge variant="secondary">已禁用</Badge>}</TableCell>
+                    <TableCell className="whitespace-nowrap text-xs">{policy.scheduleMode === "daily" ? i18nT("common.m-a876d15e", { p0: (policy.dailyTime || "02:00") }) : i18nT("common.m-e1c93031", { p0: (policy.intervalMinutes) })}</TableCell>
+                    <TableCell className="whitespace-nowrap text-xs">{i18nT("common.m-93d22d94", { p0: (policy.retention) })}</TableCell>
+                    <TableCell>{policy.enabled ? <Badge variant="success">{i18nT("common.m-25d28431")}</Badge> : <Badge variant="secondary">{i18nT("common.m-0fe5a98e")}</Badge>}</TableCell>
                     <TableCell className="whitespace-nowrap text-xs text-muted-foreground">{formatSnapshotPolicyTime(policy.lastRunAt)}</TableCell>
                     <TableCell className="whitespace-nowrap text-xs text-muted-foreground">{formatSnapshotPolicyTime(policy.nextRunAt)}</TableCell>
                     <TableCell className="max-w-56 text-xs">
@@ -289,16 +287,16 @@ export function VMSnapshotPoliciesCard({ uuid, canMutate, disabledReason }: {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-1">
-                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-policy-run-${policy.name}`} aria-label={`立即执行策略 ${policy.name}`} disabled={!canMutate || runMutation.isPending} title={canMutate ? "立即创建一次快照" : disabledReason} onClick={() => { setNotice(null); runMutation.mutate(policy); }}>
+                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-policy-run-${policy.name}`} aria-label={i18nT("vms.m-d68b623d", { p0: (policy.name) })} disabled={!canMutate || runMutation.isPending} title={canMutate ? i18nT("vms.m-834ffea6") : disabledReason} onClick={() => { setNotice(null); runMutation.mutate(policy); }}>
                           {runMutation.isPending && runMutation.variables?.id === policy.id ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
                         </Button>
-                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-policy-toggle-${policy.name}`} aria-label={`${policy.enabled ? "禁用" : "启用"}策略 ${policy.name}`} disabled={!canMutate || toggleMutation.isPending} title={canMutate ? (policy.enabled ? "禁用策略" : "启用策略") : disabledReason} onClick={() => { setNotice(null); toggleMutation.mutate(policy); }}>
+                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-policy-toggle-${policy.name}`} aria-label={i18nT("vms.m-2840f184", { p0: (policy.enabled ? i18nT("users.m-be70be5a") : i18nT("common.m-d4e9ca3d")), p1: (policy.name) })} disabled={!canMutate || toggleMutation.isPending} title={canMutate ? (policy.enabled ? i18nT("vms.m-c83d94ec") : i18nT("vms.m-fc94dc59")) : disabledReason} onClick={() => { setNotice(null); toggleMutation.mutate(policy); }}>
                           {policy.enabled ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                         </Button>
-                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-policy-edit-${policy.name}`} aria-label={`编辑策略 ${policy.name}`} disabled={!canMutate || saveMutation.isPending} title={canMutate ? "编辑策略" : disabledReason} onClick={() => startEdit(policy)}>
+                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-policy-edit-${policy.name}`} aria-label={i18nT("vms.m-6cba9b57", { p0: (policy.name) })} disabled={!canMutate || saveMutation.isPending} title={canMutate ? i18nT("vms.m-7c9a142f") : disabledReason} onClick={() => startEdit(policy)}>
                           <Pencil className="h-4 w-4" />
                         </Button>
-                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-policy-delete-${policy.name}`} aria-label={`删除策略 ${policy.name}`} disabled={!canMutate || deleteMutation.isPending} title={canMutate ? "删除策略" : disabledReason} onClick={() => { setNotice(null); setDeleteTarget(policy); }}>
+                        <Button type="button" variant="ghost" size="icon-sm" data-testid={`vm-snapshot-policy-delete-${policy.name}`} aria-label={i18nT("vms.m-8dbf0028", { p0: (policy.name) })} disabled={!canMutate || deleteMutation.isPending} title={canMutate ? i18nT("vms.m-7b678fc9") : disabledReason} onClick={() => { setNotice(null); setDeleteTarget(policy); }}>
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
@@ -314,17 +312,14 @@ export function VMSnapshotPoliciesCard({ uuid, canMutate, disabledReason }: {
       <AlertDialog open={deleteTarget !== null} onOpenChange={(open) => { if (!open) setDeleteTarget(null); }}>
         <AlertDialogContent data-testid="vm-snapshot-policy-delete-dialog">
           <AlertDialogHeader>
-            <AlertDialogTitle>删除快照策略？</AlertDialogTitle>
+            <AlertDialogTitle>{i18nT("vms.m-e5bc5e48")}</AlertDialogTitle>
             <AlertDialogDescription>
-              将停止策略 <span className="font-medium text-foreground">{deleteTarget?.name}</span> 的后续调度，已创建的快照不会被删除。
-            </AlertDialogDescription>
+              {i18nT("vms.m-009c6e8e")} <span className="font-medium text-foreground">{deleteTarget?.name}</span> {i18nT("vms.m-622ee14c")} </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogCancel>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
             <Button variant="destructive" data-testid="vm-snapshot-policy-confirm-delete" disabled={deleteMutation.isPending} onClick={() => { if (deleteTarget) deleteMutation.mutate(deleteTarget); }}>
-              {deleteMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
-              确认删除
-            </Button>
+              {i18nTN("common.m-d70560b3", { p0: (deleteMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />) })} </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

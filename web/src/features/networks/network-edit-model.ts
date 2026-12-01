@@ -1,6 +1,7 @@
 import type { Role, VirtualNetwork, VirtualNetworkUpdateInput } from "@/api/types";
 import { parseMTU, splitDNSServers } from "@/features/networks/network-ui";
 
+import { i18nT } from "@/i18n";
 export type NetworkEditFormState = {
   mode: VirtualNetworkUpdateInput["mode"];
   subnet: string;
@@ -40,27 +41,27 @@ export function networkEditForm(network: VirtualNetwork): NetworkEditFormState {
 }
 
 export function networkEditDisabledReason(role: Role | undefined, readOnly: boolean, network: VirtualNetwork) {
-  if (readOnly) return "系统当前处于只读模式";
-  if (role !== "operator" && role !== "admin") return "当前账号没有管理网络的权限";
-  if (!network.persistent) return "临时网络不支持修改配置";
+  if (readOnly) return i18nT("common.m-c3efee76");
+  if (role !== "operator" && role !== "admin") return i18nT("networks.m-74c77743");
+  if (!network.persistent) return i18nT("networks.m-541f3ef2");
   if (network.forwardMode && network.forwardMode !== "nat" && network.forwardMode !== "isolated" && network.forwardMode !== "bridge") {
-    return "当前网络类型不支持修改配置";
+    return i18nT("networks.m-f6dd222b");
   }
-  if (network.active) return "请先停止网络再编辑";
+  if (network.active) return i18nT("networks.m-fe1386f4");
   return "";
 }
 
 export function networkActionHint(role: Role | undefined, readOnly: boolean, network: VirtualNetwork) {
-  if (readOnly) return "只读模式：网络变更已禁用，仍可查看 DHCP 租约。";
-  if (role !== "operator" && role !== "admin") return "当前账号没有网络管理权限，仍可查看 DHCP 租约。";
+  if (readOnly) return i18nT("networks.m-387a0c4e");
+  if (role !== "operator" && role !== "admin") return i18nT("networks.m-1bc69582");
   if (network.forwardMode && network.forwardMode !== "nat" && network.forwardMode !== "isolated" && network.forwardMode !== "bridge") {
-    return "当前网络类型不支持编辑配置；仍可启动、停止或删除网络定义。";
+    return i18nT("networks.m-dd6dfd1f");
   }
   if (network.forwardMode === "bridge") {
-    if (network.active) return "外部桥接网络由宿主机网桥提供地址与 DHCP；停止后可修改网桥配置，停止可能中断使用该网络的虚拟机。";
+    if (network.active) return i18nT("networks.m-1339b271");
     return "";
   }
-  if (network.active) return "网络运行中：静态主机条目可实时增删；停止后可修改网络配置或删除网络。停止可能中断使用该网络的虚拟机。";
+  if (network.active) return i18nT("networks.m-7280c1bd");
   return "";
 }
 

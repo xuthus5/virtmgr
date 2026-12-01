@@ -1,5 +1,6 @@
 import { ApiError } from "@/api/client";
 
+import { i18nT, parenthesize, punctuation } from "@/i18n";
 const consoleSocketAttemptTimeoutMs = 45_000;
 export const consoleSocketOverallTimeoutMs = 100_000;
 export const consoleSocketOverallTimeoutSeconds = consoleSocketOverallTimeoutMs / 1_000;
@@ -41,7 +42,7 @@ export function openConsoleSocket(url: string, options: ConsoleSocketOptions = {
   try {
     socket = createSocket(url);
   } catch (cause) {
-    return Promise.reject(new ConsoleSocketError("无法创建控制台 WebSocket 连接。", { cause }));
+    return Promise.reject(new ConsoleSocketError(i18nT("console.m-3ff4cfea"), { cause }));
   }
   return waitForConsoleSocket(socket, options.timeoutMs ?? consoleSocketAttemptTimeoutMs);
 }
@@ -77,24 +78,24 @@ function waitForConsoleSocket(socket: WebSocket, timeoutMs: number): Promise<Web
       resolve(socket);
     };
     const handleError = () => {
-      fail("控制台 WebSocket 建连失败。请确认网络或反向代理允许 WebSocket；若当前地址是 IP 且使用自签名证书，也请改用受信任的 HTTPS 域名。");
+      fail(i18nT("console.m-80e52614"));
     };
     const handleClose = (event: CloseEvent) => {
-      const detail = event.code ? `（code ${event.code}${event.reason ? `，${event.reason}` : ""}）` : "";
-      fail(`控制台 WebSocket 在握手前关闭${detail}，请刷新后重试。`);
+      const detail = event.code ? parenthesize(`code ${event.code}${event.reason ? `${punctuation("list")}${event.reason}` : ""}`) : "";
+      fail(i18nT("console.m-e24d2c15", { p0: (detail) }));
     };
 
     socket.addEventListener("open", handleOpen);
     socket.addEventListener("error", handleError);
     socket.addEventListener("close", handleClose);
     timer = setTimeout(() => {
-      fail(`控制台 WebSocket 连接超时（${timeoutMs / 1_000} 秒内未完成握手）。公网代理或 Cloudflare Tunnel 链路可能短暂抖动，请稍后重试。`);
+      fail(i18nT("console.m-0f3a6bb8", { p0: (timeoutMs / 1_000) }));
     }, timeoutMs);
 
     if (socket.readyState === WebSocket.OPEN) {
       handleOpen();
     } else if (socket.readyState !== WebSocket.CONNECTING) {
-      fail("控制台 WebSocket 已关闭，无法建立连接。请刷新页面后重试。");
+      fail(i18nT("console.m-3f4f510b"));
     }
   });
 }
@@ -115,7 +116,7 @@ export function openRetryingConsoleSocket(
     const random = options.random ?? Math.random;
     const overallTimer = setTimeout(() => {
       fail(new ConsoleSocketError(
-        `控制台 WebSocket 连接超时：${overallTimeoutMs / 1_000} 秒内未能完成 ${total} 次尝试。当前到公网入口的链路不稳定，请切换 Wi-Fi/移动网络或稍后重试。`,
+        i18nT("console.m-1c45c1b1", { p0: (overallTimeoutMs / 1_000), p1: (total) }),
       ));
     }, overallTimeoutMs);
 
@@ -148,12 +149,12 @@ export function openRetryingConsoleSocket(
         }
         currentSocket = null;
       }
-      reject(error instanceof Error ? error : new ConsoleSocketError("无法建立控制台 WebSocket 连接。", { cause: error }));
+      reject(error instanceof Error ? error : new ConsoleSocketError(i18nT("console.m-0812b3ed"), { cause: error }));
     };
 
     const toError = (error: unknown) => error instanceof Error
       ? error
-      : new ConsoleSocketError("无法建立控制台 WebSocket 连接。", { cause: error, retryable: true });
+      : new ConsoleSocketError(i18nT("console.m-0812b3ed"), { cause: error, retryable: true });
 
     const wait = (delayMs: number) => new Promise<void>((done) => {
       retryTimer = setTimeout(() => {
@@ -189,7 +190,7 @@ export function openRetryingConsoleSocket(
             return;
           }
           if (attempt + 1 >= total) {
-            fail(new ConsoleSocketError(`${error.message}（已尝试 ${attempt + 1} 次）`, { cause: error }));
+            fail(new ConsoleSocketError(i18nT("console.m-3e1c3016", { p0: (error.message), p1: (attempt + 1) }), { cause: error }));
             return;
           }
           const delayMs = consoleSocketRetryDelayMs(attempt, retryDelaysMs, random);
@@ -200,7 +201,7 @@ export function openRetryingConsoleSocket(
     }
 
     function handleAbort() {
-      fail(new ConsoleSocketError("控制台连接已取消。"));
+      fail(new ConsoleSocketError(i18nT("console.m-d081c9f4")));
     }
 
     if (options.signal?.aborted) {

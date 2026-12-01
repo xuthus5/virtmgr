@@ -1,5 +1,6 @@
 import type { VM, VMHardwareInput, VMWatchdogAction, VMWatchdogModel } from "@/api/types";
 
+import { i18nT } from "@/i18n";
 export type HardwareFormState = {
   rng: boolean;
   watchdogEnabled: boolean;
@@ -34,5 +35,5 @@ export function hardwareSummary(hardware: VMHardwareInput) {
   const parts: string[] = [];
   if (hardware.rng) parts.push("RNG");
   if (hardware.watchdog) parts.push(`watchdog ${hardware.watchdog.model}/${hardware.watchdog.action}`);
-  return parts.length ? parts.join(" · ") : "未启用";
+  return parts.length ? parts.join(" · ") : i18nT("common.m-8bb38ef0");
 }

@@ -6,6 +6,7 @@ import { MetricHistoryCard } from "@/features/metrics/metric-history-card";
 import { ResourceTrendCard } from "@/features/metrics/resource-trend-card";
 import { formatBytes } from "@/lib/utils";
 
+import { i18nT } from "@/i18n";
 export function VMDetailOverviewTab({ vm, uuid, canMutate, consoleReason, metrics, metricsLoading, metricsError }: {
   vm: VM;
   uuid: string;
@@ -19,18 +20,18 @@ export function VMDetailOverviewTab({ vm, uuid, canMutate, consoleReason, metric
     <VMConsoleCard uuid={uuid} graphics={vm.graphics} serials={vm.serials} state={vm.state} canConnect={canMutate} disabledReason={consoleReason} />
 
     <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <MetricCard label="vCPU" value={vm.vcpus} hint={`上限 ${vm.maxVcpus || vm.vcpus} vCPU`} icon={Cpu} tone="primary" testId="vm-detail-vcpus" />
-      <MetricCard label="内存" value={formatBytes(vm.memoryBytes)} hint={`最大 ${formatBytes(vm.maxMemoryBytes)}`} icon={MemoryStick} tone="success" testId="vm-detail-memory" />
-      <MetricCard label="磁盘" value={vm.disks.length} hint="已连接块设备" icon={HardDrive} tone="neutral" testId="vm-detail-disks" />
-      <MetricCard label="网络接口" value={vm.interfaces.length} hint="虚拟网卡" icon={Network} tone="neutral" testId="vm-detail-interfaces" />
+      <MetricCard label="vCPU" value={vm.vcpus} hint={i18nT("vms.m-d789e83d", { p0: (vm.maxVcpus || vm.vcpus) })} icon={Cpu} tone="primary" testId="vm-detail-vcpus" />
+      <MetricCard label={i18nT("common.m-d014ab77")} value={formatBytes(vm.memoryBytes)} hint={i18nT("vms.m-3a0b7dd3", { p0: (formatBytes(vm.maxMemoryBytes)) })} icon={MemoryStick} tone="success" testId="vm-detail-memory" />
+      <MetricCard label={i18nT("common.m-79a16854")} value={vm.disks.length} hint={i18nT("vms.m-0364d221")} icon={HardDrive} tone="neutral" testId="vm-detail-disks" />
+      <MetricCard label={i18nT("common.m-481ce9b7")} value={vm.interfaces.length} hint={i18nT("vms.m-ca18a97d")} icon={Network} tone="neutral" testId="vm-detail-interfaces" />
     </div>
 
     <div className="mt-4">
-      <ResourceTrendCard title="资源趋势" description="当前虚拟机的 CPU、内存和虚拟网卡采样；运行中或阻塞状态会持续更新。" metrics={metrics} isLoading={metricsLoading} error={metricsError} testId="vm-metrics" historyKey={uuid} showDiskIO />
+      <ResourceTrendCard title={i18nT("vms.m-acb51823")} description={i18nT("vms.m-a5321771")} metrics={metrics} isLoading={metricsLoading} error={metricsError} testId="vm-metrics" historyKey={uuid} showDiskIO />
     </div>
 
     <div className="mt-4">
-      <MetricHistoryCard scope="vm" targetId={uuid} title="虚拟机历史趋势" description="虚拟机运行期间的 CPU、内存、磁盘和网络分钟级采样。" testId="vm-metric-history" />
+      <MetricHistoryCard scope="vm" targetId={uuid} title={i18nT("vms.m-3f5fc001")} description={i18nT("vms.m-34e3c51b")} testId="vm-metric-history" />
     </div>
   </div>;
 }

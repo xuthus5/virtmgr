@@ -1,5 +1,6 @@
 import type { VMPlacement, VMPlacementInput } from "@/api/types";
 
+import { i18nT } from "@/i18n";
 export type NUMACellForm = { id: string; cpuset: string; memoryMiB: string };
 export type VCPUPinForm = { vcpu: string; cpuset: string };
 
@@ -63,7 +64,7 @@ export function buildPlacement(form: PlacementFormState, vcpus: number, memoryMi
   try {
     return buildPlacementUnchecked(form, vcpus, memoryMiB);
   } catch (cause) {
-    return { error: cause instanceof Error ? cause.message : "性能拓扑配置无效。" };
+    return { error: cause instanceof Error ? cause.message : i18nT("vms.m-babae64f") };
   }
 }
 
@@ -71,21 +72,21 @@ function buildPlacementUnchecked(form: PlacementFormState, vcpus: number, memory
   const hugePageSize = form.hugePageSize.trim();
   if (hugePageSize) {
     const bytes = hugePageBytes(hugePageSize);
-    if (bytes === null) return { error: "HugePage 大小必须使用 KiB、MiB 或 GiB，例如 2MiB。" };
-    if ((memoryMiB * 1024 * 1024) % bytes !== 0) return { error: "HugePage 大小必须能够整除虚拟机内存。" };
+    if (bytes === null) return { error: i18nT("vms.m-faae7d6b") };
+    if ((memoryMiB * 1024 * 1024) % bytes !== 0) return { error: i18nT("vms.m-43d24f33") };
   }
   const emulatorPin = form.emulatorPin.trim();
-  if (emulatorPin && !parseCPUSet(emulatorPin)) return { error: "模拟器绑定的 CPU 集合格式无效。" };
+  if (emulatorPin && !parseCPUSet(emulatorPin)) return { error: i18nT("vms.m-9f36466f") };
 
   const pinRows = form.vcpuPins.filter((pin) => pin.vcpu.trim() || pin.cpuset.trim());
   const seenVCPU = new Set<number>();
   const vcpuPins = pinRows.map((pin) => {
-    if (!/^\d+$/.test(pin.vcpu.trim())) throw new Error("vCPU 绑定索引必须是整数。");
+    if (!/^\d+$/.test(pin.vcpu.trim())) throw new Error(i18nT("vms.m-8d3d42e9"));
     const vcpu = Number(pin.vcpu.trim());
-    if (!Number.isSafeInteger(vcpu) || vcpu < 0 || vcpu >= vcpus) throw new Error(`vCPU 绑定索引必须在 0 到 ${Math.max(0, vcpus - 1)} 之间。`);
-    if (seenVCPU.has(vcpu)) throw new Error("同一个 vCPU 不能重复绑定。");
+    if (!Number.isSafeInteger(vcpu) || vcpu < 0 || vcpu >= vcpus) throw new Error(i18nT("vms.m-031a400c", { p0: (Math.max(0, vcpus - 1)) }));
+    if (seenVCPU.has(vcpu)) throw new Error(i18nT("vms.m-69f24fed"));
     seenVCPU.add(vcpu);
-    if (!parseCPUSet(pin.cpuset)) throw new Error(`vCPU ${vcpu} 的 CPU 集合格式无效。`);
+    if (!parseCPUSet(pin.cpuset)) throw new Error(i18nT("vms.m-fb8b1c0c", { p0: (vcpu) }));
     return { vcpu, cpuset: pin.cpuset.trim() };
   });
 
@@ -95,32 +96,32 @@ function buildPlacementUnchecked(form: PlacementFormState, vcpus: number, memory
   let assignedCPUCount = 0;
   let assignedMemory = 0;
   const numaCells = cellRows.map((cell) => {
-    if (!/^\d+$/.test(cell.id.trim()) || !/^\d+$/.test(cell.memoryMiB.trim())) throw new Error("NUMA cell ID 和内存必须是正整数。");
+    if (!/^\d+$/.test(cell.id.trim()) || !/^\d+$/.test(cell.memoryMiB.trim())) throw new Error(i18nT("vms.m-51eca421"));
     const id = Number(cell.id.trim());
     const cellMemory = Number(cell.memoryMiB.trim());
-    if (seenCell.has(id)) throw new Error("NUMA cell ID 不能重复。");
-    if (cellMemory < 1) throw new Error("NUMA cell 内存必须大于 0。");
+    if (seenCell.has(id)) throw new Error(i18nT("vms.m-1d37ec93"));
+    if (cellMemory < 1) throw new Error(i18nT("vms.m-6c1a37ef"));
     seenCell.add(id);
     const cpus = parseCPUSet(cell.cpuset);
-    if (!cpus) throw new Error(`NUMA cell ${id} 的 CPU 集合格式无效。`);
+    if (!cpus) throw new Error(i18nT("vms.m-f32383fa", { p0: (id) }));
     for (const cpu of cpus) {
-      if (seenCPU.has(cpu)) throw new Error("NUMA cell 的 CPU 集合不能重叠。");
+      if (seenCPU.has(cpu)) throw new Error(i18nT("vms.m-23d9a1c3"));
       seenCPU.add(cpu);
     }
     assignedCPUCount += cpus.length;
     assignedMemory += cellMemory;
     return { id, cpuset: cell.cpuset.trim(), memoryMiB: cellMemory };
   });
-  if (numaCells.length && assignedCPUCount !== vcpus) return { error: `NUMA cell 的 CPU 总数必须等于 ${vcpus} 个 vCPU。` };
-  if (numaCells.length && assignedMemory !== memoryMiB) return { error: `NUMA cell 的内存总和必须等于 ${memoryMiB} MiB。` };
+  if (numaCells.length && assignedCPUCount !== vcpus) return { error: i18nT("vms.m-71881ad3", { p0: (vcpus) }) };
+  if (numaCells.length && assignedMemory !== memoryMiB) return { error: i18nT("vms.m-1893ee7d", { p0: (memoryMiB) }) };
   return { input: { hugePageSize, emulatorPin, numaCells, vcpuPins } };
 }
 
 export function placementSummary(form: PlacementFormState) {
   const parts: string[] = [];
   if (form.hugePageSize.trim()) parts.push(`HugePages ${form.hugePageSize.trim()}`);
-  if (form.numaCells.length) parts.push(`${form.numaCells.length} 个 NUMA cell`);
-  if (form.vcpuPins.length) parts.push(`${form.vcpuPins.length} 条 vCPU 绑定`);
-  if (form.emulatorPin.trim()) parts.push(`模拟器绑定 ${form.emulatorPin.trim()}`);
+  if (form.numaCells.length) parts.push(i18nT("vms.m-44f0acfd", { p0: (form.numaCells.length) }));
+  if (form.vcpuPins.length) parts.push(i18nT("vms.m-7d8c8e1c", { p0: (form.vcpuPins.length) }));
+  if (form.emulatorPin.trim()) parts.push(i18nT("vms.m-ea48377f", { p0: (form.emulatorPin.trim()) }));
   return parts.join(" · ");
 }

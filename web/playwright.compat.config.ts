@@ -36,6 +36,7 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "off",
+    storageState: "./e2e-compat/zh-CN.storage.json",
   },
   projects,
   ...webServer,

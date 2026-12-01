@@ -1,6 +1,7 @@
 import { ApiError } from "@/api/client";
 import type { DHCPLease, NetworkAddress, NetworkDHCPHost, NetworkDNSHost, VirtualNetwork, VirtualNetworkCreateInput } from "@/api/types";
 
+import { currentLocale, i18nT } from "@/i18n";
 export type CreateFormState = {
   name: string;
   mode: VirtualNetworkCreateInput["mode"];
@@ -128,9 +129,9 @@ export function mtuInputError(value: string, hasIPv6: boolean): string {
   const trimmed = value.trim();
   if (!trimmed) return "";
   const parsed = parseMTU(trimmed);
-  if (parsed === undefined) return "MTU 必须是整数。";
-  if (parsed !== 0 && (parsed < 576 || parsed > 9000)) return "MTU 必须为 0（默认）或 576-9000。";
-  if (hasIPv6 && parsed !== 0 && parsed < 1280) return "启用 IPv6 时，MTU 不能小于 1280。";
+  if (parsed === undefined) return i18nT("networks.m-7fa91cea");
+  if (parsed !== 0 && (parsed < 576 || parsed > 9000)) return i18nT("networks.m-b4b10ba0");
+  if (hasIPv6 && parsed !== 0 && parsed < 1280) return i18nT("networks.m-545ad2e1");
   return "";
 }
 
@@ -142,7 +143,7 @@ export function networkHasIPv4(network?: VirtualNetwork): boolean {
   return Boolean(network?.addresses.some((address) => !address.family || address.family === "ipv4"));
 }
 
-const leaseTimeFormatter = new Intl.DateTimeFormat("zh-CN", {
+const leaseTimeFormatter = new Intl.DateTimeFormat(currentLocale(), {
   year: "numeric", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
 });
@@ -162,9 +163,9 @@ export function leaseIsExpired(lease: DHCPLease, now = Date.now()) {
 export function leaseReservationIssue(lease: DHCPLease): string {
   const ipv6 = lease.family === "ipv6" || lease.ipAddress.includes(":");
   if (ipv6) {
-    if (!lease.clientId?.trim() && !lease.hostname?.trim()) return "该租约缺少 DUID/Client ID 和主机名，无法生成 DHCPv6 静态保留。";
+    if (!lease.clientId?.trim() && !lease.hostname?.trim()) return i18nT("networks.m-40677982");
     return "";
   }
-  if (!lease.mac?.trim()) return "该租约缺少 MAC 地址，无法生成 IPv4 静态保留。";
+  if (!lease.mac?.trim()) return i18nT("networks.m-dd6d3074");
   return "";
 }

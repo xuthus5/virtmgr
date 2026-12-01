@@ -1,0 +1,737 @@
+text	count	files	first_location
+虚拟机	34	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/navigation.spec.ts	web/e2e-writable/lifecycle.spec.ts:56
+审计日志	28	e2e,search	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/navigation.spec.ts,web/src/features/search/search-model.test.ts	web/e2e-writable/lifecycle.spec.ts:193
+成功	18	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:197
+共 1 条审计记录	17	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:541
+用户名	15	e2e	web/e2e-compat/ipv6.spec.ts,web/e2e-writable/app.spec.ts,web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts,web/e2e/app.spec.ts,web/e2e/mobile.spec.ts,web/e2e/navigation.spec.ts,web/e2e/new-capabilities.spec.ts,web/e2e/quality.spec.ts,web/e2e/redundancy.spec.ts	web/e2e-compat/ipv6.spec.ts:8
+只读模式	14	e2e,networks,vms	web/e2e/app.spec.ts,web/src/features/networks/network-edit-model.test.ts,web/src/features/vms/vm-disk-resize-model.test.ts,web/src/features/vms/vm-resources-model.test.ts	web/e2e/app.spec.ts:61
+存储	13	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/navigation.spec.ts	web/e2e-writable/lifecycle.spec.ts:458
+密码	12	e2e	web/e2e-compat/ipv6.spec.ts,web/e2e-writable/app.spec.ts,web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts,web/e2e/app.spec.ts,web/e2e/mobile.spec.ts,web/e2e/navigation.spec.ts,web/e2e/new-capabilities.spec.ts,web/e2e/quality.spec.ts,web/e2e/redundancy.spec.ts	web/e2e-compat/ipv6.spec.ts:9
+总览	12	e2e,search	web/e2e-compat/ipv6.spec.ts,web/e2e-writable/app.spec.ts,web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts,web/e2e/app.spec.ts,web/e2e/mobile.spec.ts,web/e2e/navigation.spec.ts,web/e2e/new-capabilities.spec.ts,web/e2e/quality.spec.ts,web/e2e/redundancy.spec.ts,web/src/features/search/search-model.test.ts	web/e2e-compat/ipv6.spec.ts:11
+登录	12	e2e	web/e2e-compat/ipv6.spec.ts,web/e2e-writable/app.spec.ts,web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts,web/e2e/app.spec.ts,web/e2e/mobile.spec.ts,web/e2e/navigation.spec.ts,web/e2e/new-capabilities.spec.ts,web/e2e/quality.spec.ts,web/e2e/redundancy.spec.ts	web/e2e-compat/ipv6.spec.ts:10
+用户管理	11	e2e,search	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/navigation.spec.ts,web/e2e/redundancy.spec.ts,web/src/features/search/search-model.test.ts	web/e2e-writable/lifecycle.spec.ts:881
+物理主机	10	e2e,search	web/e2e/app.spec.ts,web/e2e/navigation.spec.ts,web/src/features/search/search-model.test.ts	web/e2e/app.spec.ts:91
+虚拟机模板	10	e2e,search	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/navigation.spec.ts,web/src/features/search/search-model.test.ts	web/e2e-writable/lifecycle.spec.ts:1324
+任务中心	9	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/navigation.spec.ts	web/e2e-writable/lifecycle.spec.ts:657
+关闭对话框	9	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts,web/e2e/app.spec.ts,web/e2e/mobile.spec.ts,web/e2e/quality.spec.ts	web/e2e-writable/lifecycle.spec.ts:84
+已启用	9	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:376
+已完成	9	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:661
+名称	8	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/lifecycle.spec.ts:348
+已连接	8	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e-writable/lifecycle.spec.ts:93
+网络	8	e2e	web/e2e-compat/ipv6.spec.ts,web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/navigation.spec.ts	web/e2e-compat/ipv6.spec.ts:18
+内存 (MiB)	7	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:350
+创建虚拟机	7	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:369
+启用 vTPM 2.0	7	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/mobile.spec.ts	web/e2e-writable/lifecycle.spec.ts:353
+共 1 台虚拟机	6	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:147
+备份中心	6	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/navigation.spec.ts,web/e2e/quality.spec.ts	web/e2e-writable/lifecycle.spec.ts:1544
+新建虚拟机	6	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:345
+系统设置	6	e2e,search	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/navigation.spec.ts,web/src/features/search/search-model.test.ts	web/e2e-writable/lifecycle.spec.ts:1273
+固件	5	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:351
+宿主机网桥	5	e2e,networks	web/e2e-writable/lifecycle.spec.ts,web/src/features/networks/network-edit-model.test.ts	web/e2e-writable/lifecycle.spec.ts:1174
+导入虚拟机	5	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:2068
+未激活	5	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:684
+活跃	5	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:565
+网络名称	5	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:941
+输入虚拟机名称确认	5	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:386
+运行中	5	e2e,search	web/e2e-writable/lifecycle.spec.ts,web/src/features/search/search-model.test.ts	web/e2e-writable/lifecycle.spec.ts:63
+退出登录	5	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:903
+镜像库	5	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/mobile.spec.ts,web/e2e/navigation.spec.ts	web/e2e-writable/lifecycle.spec.ts:1905
+事件	4	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/navigation.spec.ts	web/e2e-writable/lifecycle.spec.ts:1304
+共 4 个卷	4	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:489
+关于	4	e2e,search	web/e2e/app.spec.ts,web/e2e/navigation.spec.ts,web/src/features/search/search-model.test.ts	web/e2e/app.spec.ts:1033
+刷新	4	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:694
+卷格式	4	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:468
+机型	4	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:808
+架构	4	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:807
+用户名或密码错误	4	api,e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/src/api/client.test.ts	web/e2e-writable/lifecycle.spec.ts:908
+网络模式	4	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:942
+输入存储卷名称确认	4	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:486
+验收业务	4	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1143
+${...}px: 页面不应横向溢出	3	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:552
+0 个策略	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:1426
+E2E/生产/Web	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1142
+Guest Agent 已连接	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e-writable/lifecycle.spec.ts:102
+NAT66 已启用	3	e2e	web/e2e-compat/ipv6.spec.ts,web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-compat/ipv6.spec.ts:24
+XML 类型	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:1493
+不支持	3	guest-agent,networks	web/src/features/guest-agent/guest-agent-model.test.ts,web/src/features/networks/network-edit-model.test.ts	web/src/features/guest-agent/guest-agent-model.test.ts:43
+克隆虚拟机	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:755
+共 2 个卷	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:626
+共 2 条审计记录	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:872
+共 4 台虚拟机	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:204
+创建备份已完成。	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/lifecycle.spec.ts:1554
+创建存储卷	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:470
+删除	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:686
+卷名称	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:467
+启动	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:685
+启用 Cloud-init	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:355
+失败	3	e2e,search	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/src/features/search/search-model.test.ts	web/e2e-writable/lifecycle.spec.ts:619
+存储卷	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:365
+存储池	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:364
+安全启动 (Secure Boot)	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:352
+已关机	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:70
+已暂停	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:219
+已禁用	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:901
+开始备份	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/lifecycle.spec.ts:1553
+当前	3	e2e,vms	web/e2e-writable/lifecycle.spec.ts,web/src/features/vms/vm-config-version-model.test.ts	web/e2e-writable/lifecycle.spec.ts:788
+打开导航	3	e2e	web/e2e/app.spec.ts,web/e2e/navigation.spec.ts	web/e2e/app.spec.ts:436
+数据面运维	3	e2e	web/e2e/app.spec.ts,web/e2e/navigation.spec.ts	web/e2e/app.spec.ts:634
+有效	3	e2e,vms	web/e2e/app.spec.ts,web/src/features/vms/vm-import-model.test.ts	web/e2e/app.spec.ts:1007
+未计算	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:1920
+来源卷不会被修改或删除	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e-writable/lifecycle.spec.ts:2076
+模板名称	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1330
+没有虚拟机操作权限	3	vms	web/src/features/vms/vm-disk-resize-model.test.ts,web/src/features/vms/vm-resources-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:50
+状态筛选	3	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:152
+目标存储池	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2019
+磁盘格式	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:367
+策略名称	3	e2e,vms	web/e2e-writable/lifecycle.spec.ts,web/src/features/vms/vm-snapshot-policy-model.test.ts	web/e2e-writable/lifecycle.spec.ts:1431
+虚拟机已暂停	3	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:369
+输入网络名称确认	3	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1040
+链接克隆	3	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:2194
+${...}px 配额输入框应位于视口内	2	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:211
+${...}px 高级配置弹窗应位于视口内	2	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:209
+${...}px: body 不应横向溢出	2	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:553
+${...}px: IPv6 选择器应留在视口内	2	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:84
+${...}px: 标题和说明应保留可读宽度	2	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:554
+${...}px: 模式切换器应位于标题区下方	2	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:556
+${...}px: 模式切换器应占满内容宽度	2	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:555
+${...}px: 网络来源卡片应留在视口内	2	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:82
+1 个设备	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:832
+1 到 16384	2	vms	web/src/features/vms/vm-import-model.test.ts	web/src/features/vms/vm-import-model.test.ts:27
+2.0 已启用	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:377
+Cloud-init 编辑器在移动端保持可读且不产生横向溢出	2	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:522
+DHCP 起始地址（可选）	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:971
+DHCPv6 运行	2	e2e	web/e2e-compat/ipv6.spec.ts,web/e2e/app.spec.ts	web/e2e-compat/ipv6.spec.ts:25
+echo 你好	2	console,e2e	web/e2e-writable/lifecycle.spec.ts,web/src/features/console/console-input.test.ts	web/e2e-writable/lifecycle.spec.ts:297
+IPv4 / IPv6 地址	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:991
+IPv4 子网	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1172
+libvirt 网络处于活跃状态	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1028
+QGA 已连接	2	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:575
+RA 运行	2	e2e	web/e2e-compat/ipv6.spec.ts,web/e2e/app.spec.ts	web/e2e-compat/ipv6.spec.ts:26
+virtio-rng 已启用	2	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:118
+临时域	2	vms	web/src/features/vms/vm-disk-resize-model.test.ts,web/src/features/vms/vm-resources-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:52
+主导航	2	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:487
+主机名（可选）	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:992
+你	2	console	web/src/features/console/console-input.test.ts	web/src/features/console/console-input.test.ts:27
+保留快照数	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1433
+修改 e2e-viewer 的角色	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:896
+修改我的密码	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:2150
+停止	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:695
+共 0 条审计记录	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:614
+共 1 个任务	2	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:405
+共 5 个卷	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:473
+关于 VirtMgr	2	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:1035
+关闭	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:524
+写操作已启用	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1275
+切换浅色主题	2	e2e	web/e2e/app.spec.ts,web/e2e/quality.spec.ts	web/e2e/app.spec.ts:420
+切换深色主题	2	e2e	web/e2e/app.spec.ts,web/e2e/quality.spec.ts	web/e2e/app.spec.ts:418
+创建后立即启动	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:678
+创建虚拟网络	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1047
+初始密码	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:887
+发现新版本	2	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:1063
+发现新版本，可前往发布页查看说明并安排升级。	2	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:1058
+取消	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:481
+取消收藏 demo-legacy-01	2	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:167
+只读	2	networks,vms	web/src/features/networks/network-edit-model.test.ts,web/src/features/vms/vm-config-version-model.test.ts	web/src/features/networks/network-edit-model.test.ts:102
+只读模式下不能打开可交互控制台	2	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:601
+只读模式已启用	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1278
+启动指令已提交，状态已刷新。	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:62
+启用策略	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1434
+在线备份	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/mobile.spec.ts	web/e2e-writable/lifecycle.spec.ts:1689
+实时连接	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:1305
+容量 (GiB)	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:469
+导入任务已创建	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2079
+已固定	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1877
+已撤销	2	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1014
+已设置	2	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:108
+已配置	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:378
+底层磁盘卷未被删除	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1930
+当前容量	2	vms	web/src/features/vms/vm-disk-resize-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:55
+当前状态	2	vms	web/src/features/vms/vm-disk-resize-model.test.ts,web/src/features/vms/vm-resources-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:53
+当前虚拟机还没有直通 PCI / USB 设备	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:821
+必须大于当前容量	2	vms	web/src/features/vms/vm-disk-resize-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:61
+描述	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1331
+搜索事件	2	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:372
+搜索虚拟机	2	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:146
+撤销	2	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1010
+整数	2	networks	web/src/features/networks/network-ui.test.ts	web/src/features/networks/network-ui.test.ts:68
+文件夹筛选	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1153
+暂无快照	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:777
+暂无快照策略	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:1427
+未校验	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/lifecycle.spec.ts:1558
+未连接	2	e2e,guest-agent	web/e2e-writable/lifecycle.spec.ts,web/src/features/guest-agent/guest-agent-model.test.ts	web/e2e-writable/lifecycle.spec.ts:79
+未配置通道	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:74
+来源存储池	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2070
+来源磁盘或 ISO	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2071
+核心业务	2	vms	web/src/features/vms/vm-list-preferences.test.ts	web/src/features/vms/vm-list-preferences.test.ts:6
+没有控制台权限	2	console	web/src/features/console/console-socket.test.ts	web/src/features/console/console-socket.test.ts:117
+满足受支持基线	2	e2e	web/e2e-compat/ipv6.spec.ts,web/e2e/app.spec.ts	web/e2e-compat/ipv6.spec.ts:27
+生产/数据库	2	vms	web/src/features/vms/vm-list-preferences.test.ts	web/src/features/vms/vm-list-preferences.test.ts:6
+由上游网桥分配	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:1197
+登录 VirtMgr	2	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:29
+磁盘路径	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/lifecycle.spec.ts:366
+移除	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1926
+管理员	2	e2e,vms	web/e2e-writable/lifecycle.spec.ts,web/src/features/vms/vm-config-version-model.test.ts	web/e2e-writable/lifecycle.spec.ts:605
+系统当前处于只读模式	2	e2e	web/e2e/app.spec.ts,web/e2e/new-capabilities.spec.ts	web/e2e/app.spec.ts:1026
+编辑	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1141
+虚拟网络	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:368
+角色	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:888
+账号安全	2	e2e	web/e2e/app.spec.ts,web/e2e/mobile.spec.ts	web/e2e/app.spec.ts:51
+输入存储池名称确认	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:592
+输入模板名称确认	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1406
+还没有备份集	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:1545
+还没有定时计划	2	e2e	web/e2e-writable/lifecycle.spec.ts,web/e2e/app.spec.ts	web/e2e-writable/lifecycle.spec.ts:1583
+间隔	2	vms	web/src/features/vms/vm-snapshot-policy-model.test.ts	web/src/features/vms/vm-snapshot-policy-model.test.ts:28
+间隔（分钟）	2	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1432
+/ 已扩展至 82 GiB	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:176
+## 更新内容 - 新增关于页面 - 完善更新检查	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1053
+${...} 已删除	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:535
+${...}px DNS 卡片应适应视口	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:136
+${...}px Guest Agent 诊断 body 不应横向溢出	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:187
+${...}px Guest Agent 诊断不应横向溢出	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:186
+${...}px Guest Agent 详情 body 不应横向溢出	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:147
+${...}px Guest Agent 详情不应横向溢出	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:146
+${...}px ISO 弹窗 body 不应横向溢出	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:422
+${...}px ISO 弹窗不应横向溢出	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:421
+${...}px ISO 操作按钮应适应视口	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:248
+${...}px 关于页面 body overflow	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:293
+${...}px 关于页面 document overflow	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:292
+${...}px 新增能力页面 body 不应横向溢出	1	e2e	web/e2e/new-capabilities.spec.ts	web/e2e/new-capabilities.spec.ts:69
+${...}px 新增能力页面不应横向溢出	1	e2e	web/e2e/new-capabilities.spec.ts	web/e2e/new-capabilities.spec.ts:68
+${...}px 服务行应适应视口	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:151
+${...}px 桥接网络表单 body 不应横向溢出	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1185
+${...}px 桥接网络表单不应横向溢出	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1184
+${...}px 网络 DNS 页面 body overflow	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:134
+${...}px 网络 DNS 页面 document overflow	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:133
+${...}px 网络诊断 body 不应横向溢出	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:328
+${...}px 网络诊断不应横向溢出	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:327
+${...}px 虚拟机详情 body overflow	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:242
+${...}px 虚拟机详情 document overflow	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:241
+${...}px 诊断区域应适应视口	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:189
+${...}px 诊断卡片应适应视口	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:330
+${...}px 高级配置 body overflow	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:208
+${...}px 高级配置 body 不应横向溢出	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1816
+${...}px 高级配置 document overflow	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:207
+${...}px 高级配置不应横向溢出	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1815
+0 个 OOM 事件	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:165
+0 个设备	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:777
+0 到 3	1	vms	web/src/features/vms/vm-placement-model.test.ts	web/src/features/vms/vm-placement-model.test.ts:50
+1 个安全更新	1	e2e	web/e2e/new-capabilities.spec.ts	web/e2e/new-capabilities.spec.ts:37
+1 个服务失败	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:164
+1 个策略	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1437
+1 份	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1458
+1 到 255	1	vms	web/src/features/vms/vm-resources-model.test.ts	web/src/features/vms/vm-resources-model.test.ts:59
+1 到 65535	1	networks	web/src/features/networks/network-port-forward-model.test.ts	web/src/features/networks/network-port-forward-model.test.ts:44
+120 分钟	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1457
+2 个设备	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:841
+2 份	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1440
+2 到 64	1	networks	web/src/features/networks/network-port-forward-model.test.ts	web/src/features/networks/network-port-forward-model.test.ts:42
+320px 客户机密码弹窗应适应视口	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:230
+5 秒内未能完成 2 次尝试	1	console	web/src/features/console/console-socket.test.ts	web/src/features/console/console-socket.test.ts:165
+60 分钟	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1439
+7 天线性回归	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:191
+Cloud-init IPv6 网络配置在移动端可读且不产生横向溢出	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:52
+Cloud-init 状态已读取：done	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:135
+Cloudflare Tunnel 链路可能短暂抖动	1	console	web/src/features/console/console-socket.test.ts	web/src/features/console/console-socket.test.ts:53
+CPU 与内存已更新为 10 vCPU / 18 GiB	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1708
+CPU 与内存配额已更新	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:107
+CPU 型号与拓扑已更新，共 ${...} 个 vCPU	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1749
+CPU 总数	1	vms	web/src/features/vms/vm-placement-model.test.ts	web/src/features/vms/vm-placement-model.test.ts:49
+CPU 拓扑乘积必须等于当前 ${...} 个 vCPU	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1746
+DHCP 租约 · default	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:267
+DHCP 租约 · lab-isolated	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:280
+DHCP 结束地址（可选）	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:972
+DNS 地址格式无效	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:216
+DNS 有响应	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:309
+DNS 记录 fd00:99::60 已删除	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1023
+DNS 记录已添加	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1015
+e2e-convert-01.qcow2 已转换为 raw	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:523
+e2e-upload.iso 已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:648
+e2e-volume-01.qcow2 已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:488
+E2E/生产	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1153
+Guest Agent 未连接	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:82
+Guest Agent 静默	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1674
+IPv6 / 转发诊断 · e2e-v6-only	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1101
+IPv6 / 转发诊断 · lab-isolated	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:317
+IPv6 masquerade 规则	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:314
+IPv6 MTU 与静态 DNS 记录卡片在移动端可读且不产生页面级溢出	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:114
+ISO 绝对路径（可选）	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:402
+LVM logical 池仅支持 .raw 块卷	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:582
+MAC 地址	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:990
+MTU 不能小于 1280	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:217
+NAT 网络	1	e2e	web/e2e/new-capabilities.spec.ts	web/e2e/new-capabilities.spec.ts:26
+network-config YAML 语法错误	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:219
+network-config 必须是 Netplan v2，并包含 ethernets 映射。	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:218
+OS 名称	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1913
+runcmd 中的复杂命令	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:102
+SHA-256 已刷新	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1922
+USB 设备	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:353
+vda 已扩容至 100 GiB	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1846
+vda 的磁盘 I/O 限制已更新	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1773
+VNC 输入板支持逐字键入和远端剪贴板	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:281
+vTPM、磁盘迁移和在线备份控件在移动端保持可读且无横向溢出	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:181
+WebSocket 建连失败	1	console	web/src/features/console/console-socket.test.ts	web/src/features/console/console-socket.test.ts:63
+XML 版本回滚	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1888
+上传存储卷	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:660
+下一个安全检查点停止	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2057
+下载 e2e-package-backup 备份包	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:33
+不会删除存储池中的卷	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1928
+不在虚拟网络	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:214
+不支持启动、停止、重启或修改服务	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:132
+不支持编辑	1	networks	web/src/features/networks/network-edit-model.test.ts	web/src/features/networks/network-edit-model.test.ts:132
+不能为空	1	vms	web/src/features/vms/vm-xml-edit-model.test.ts	web/src/features/vms/vm-xml-edit-model.test.ts:14
+不能低于	1	vms	web/src/features/vms/vm-quota-model.test.ts	web/src/features/vms/vm-quota-model.test.ts:24
+不能超过硬限制	1	vms	web/src/features/vms/vm-quota-model.test.ts	web/src/features/vms/vm-quota-model.test.ts:26
+主题切换持久化到页面状态	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:416
+事件页实时接收虚拟机生命周期事件	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1302
+事件页展示实时事件流并支持搜索和级别筛选	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:360
+仅支持	1	vms	web/src/features/vms/vm-import-model.test.ts	web/src/features/vms/vm-import-model.test.ts:17
+任务中心展示持久化任务并支持状态筛选	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:387
+任务取消确认交互在安全检查点生效	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2038
+任务已取消	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2045
+你 (U+4F60)	1	console	web/src/features/console/console-input.test.ts	web/src/features/console/console-input.test.ts:33
+你好	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:113
+使用 RA/SLAAC	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1103
+使用中	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:210
+保存修改	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1631
+保存持久配置 XML？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1509
+保存规则	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1262
+保留数量	1	vms	web/src/features/vms/vm-snapshot-policy-model.test.ts	web/src/features/vms/vm-snapshot-policy-model.test.ts:30
+停止后	1	networks	web/src/features/networks/network-edit-model.test.ts	web/src/features/networks/network-edit-model.test.ts:130
+停止存储池	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:720
+停止网络	1	networks	web/src/features/networks/network-edit-model.test.ts	web/src/features/networks/network-edit-model.test.ts:98
+克隆名称	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:745
+入站端口转发 · default	1	e2e	web/e2e/new-capabilities.spec.ts	web/e2e/new-capabilities.spec.ts:25
+全局搜索在输入关键词前不请求资源接口	1	e2e	web/e2e/quality.spec.ts	web/e2e/quality.spec.ts:57
+全局搜索将 Tab 焦点限制在对话框内	1	e2e	web/e2e/quality.spec.ts	web/e2e/quality.spec.ts:40
+全局搜索支持快捷键、资源查找和页面跳转	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:76
+全局搜索覆盖存储卷、镜像、模板和任务	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:105
+共 3 个卷	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:640
+共 4 个任务	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:392
+共 6 个卷	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:525
+关于 VirtMgr · VirtMgr	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1036
+关于页面和更新结果在移动端无横向溢出	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:257
+关于页面展示项目说明并通过只读接口检查更新	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1031
+关闭只读模式？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1288
+关闭导航	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:488
+关闭输入板	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:303
+内存总和	1	vms	web/src/features/vms/vm-placement-model.test.ts	web/src/features/vms/vm-placement-model.test.ts:47
+内核警告	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:167
+最多支持 4 个 vCPU	1	vms	web/src/features/vms/vm-resources-model.test.ts	web/src/features/vms/vm-resources-model.test.ts:61
+最多支持 4096 MiB	1	vms	web/src/features/vms/vm-resources-model.test.ts	web/src/features/vms/vm-resources-model.test.ts:62
+准备克隆	1	api	web/src/api/client.test.ts	web/src/api/client.test.ts:198
+准备备份	1	api	web/src/api/client.test.ts	web/src/api/client.test.ts:225
+准备迁移	1	api	web/src/api/client.test.ts	web/src/api/client.test.ts:552
+出网 可达	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:312
+分离	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:334
+创建备份	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1642
+创建备份计划	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1645
+创建存储池	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:717
+创建快照	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:807
+创建快照策略	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1476
+创建时启用 RNG	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:153
+创建时启用 watchdog	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:154
+创建计划	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1592
+初始基线	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1870
+删除 e2e-backup-01	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1616
+删除备份	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1649
+删除备份存储库	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1651
+删除备份已完成。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1621
+删除备份计划	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1647
+删除存储卷？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:485
+删除存储池	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:721
+删除存储池？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:708
+删除快照	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:807
+删除快照？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:800
+删除快照策略	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1479
+删除快照策略？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1467
+删除虚拟机？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:385
+删除虚拟机模板？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1405
+删除虚拟网络	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1053
+删除虚拟网络？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1039
+删除规则 e2e-storage-alert	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1266
+删除静态 DNS 记录	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1052
+删除静态 DNS 记录？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1021
+删除静态主机条目？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:999
+刷新存储池	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:719
+前往账号安全	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:922
+加载失败	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:826
+匿名访问重定向到登录页	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:26
+单机精品	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1037
+即将创建 e2e-restored-01	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1574
+取消任务？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2056
+取消固定 e2e-backup-01	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1614
+只显示一次	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:993
+只读模式下可取消任务按钮禁用且任务状态支持已取消筛选	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1020
+只读模式仍可导出虚拟机配置并记录审计	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:879
+只读模式可查看域 XML 版本历史但禁止回滚	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:717
+只读模式展示 PCI / USB 直通状态但禁用变更	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:771
+只读模式展示备份中心并禁用写操作	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:842
+只读模式展示定时快照策略但禁用变更	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:784
+只读模式展示虚拟机模板并支持预填新建表单	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:928
+只读模式已开启	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:741
+只读模式禁用新建和导入虚拟机	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:797
+只读模式禁用用户管理写操作	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:917
+只读模式禁用虚拟机生命周期操作	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:737
+只读磁盘	1	vms	web/src/features/vms/vm-disk-resize-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:75
+可写模式 Guest Agent 服务诊断在桌面和移动端可读	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:122
+可写模式上传 qcow2 镜像并自动登记	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1938
+可写模式上传存储卷并刷新列表	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:622
+可写模式使用 Guest Agent 文件、密码和进程管理	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:87
+可写模式使用 ISO 安装介质导入并创建空白系统盘	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2105
+可写模式修改启动顺序、CPU 拓扑和磁盘网卡限速	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1724
+可写模式克隆虚拟机并跟踪异步任务	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:735
+可写模式切换虚拟机开机自启动	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1225
+可写模式创建 IPv6-only SLAAC 网络并完成诊断	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1066
+可写模式创建 NFS 和 LVM 存储池并约束 LVM 卷	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:547
+可写模式创建、启停和删除虚拟网络	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:927
+可写模式创建、回滚和删除虚拟机快照	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:771
+可写模式创建外部桥接网络并校验网桥切换	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1163
+可写模式创建存储卷并刷新列表	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:456
+可写模式创建存储池使用率告警规则	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1251
+可写模式创建并删除虚拟机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:342
+可写模式可下载并重新导入备份 ZIP 包	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:18
+可写模式可保存关机虚拟机 vCPU 绑定	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:78
+可写模式可修改关机虚拟机的网卡型号	1	e2e	web/e2e-writable/app.spec.ts	web/e2e-writable/app.spec.ts:36
+可写模式可创建 IPv6 入站端口转发并删除	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:53
+可写模式可在创建虚拟机时设置资源配额和 RNG/watchdog	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:140
+可写模式可更新关机虚拟机的 CPU/内存配额与 RNG/watchdog	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:92
+可写模式完成启动和强制下电确认	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:54
+可写模式导入 QCOW2 磁盘并保留来源卷	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2063
+可写模式将 DHCPv6 租约保留为静态主机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1115
+可写模式将空闲链接克隆展平为独立卷	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2162
+可写模式展示审计记录并支持筛选	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:599
+可写模式扩容 qcow2 磁盘并写入审计	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1828
+可写模式批量暂停和恢复虚拟机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:201
+可写模式登记、刷新并移除镜像条目	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1903
+可写模式直通 PCI 和 USB 设备并写入域 XML	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:815
+可写模式管理存储池生命周期	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:666
+可写模式管理定时快照策略并立即执行	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1420
+可写模式管理虚拟机模板并用模板创建虚拟机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1322
+可写模式维护虚拟机文件夹和资源分组并支持列表筛选	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1133
+可写模式调整运行中虚拟机的 CPU 和内存并写入审计	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1693
+可写模式跨池迁移关机虚拟机磁盘并切换持久引用	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2215
+可写模式转换 qcow2 存储卷为 raw 并跟踪任务	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:498
+可写模式通过 Guest Agent 在线扩容文件系统并执行启动诊断	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:156
+可写模式通过一次性凭证打开 VNC 控制台	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:231
+可写模式通过备份中心在线备份运行中虚拟机并展示一致性信息	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1661
+可写模式通过备份中心完成创建、校验、恢复、调度与清理	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1529
+可写模式通过存储池挂载、替换并弹出安装 ISO	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:393
+可视化	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:22
+同存储池 qcow2 镜像可创建链接克隆虚拟机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2013
+后端服务暂不可用	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:229
+启动存储池	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:718
+启动虚拟机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:610
+启动顺序已更新为 网络 → 硬盘	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1736
+启用	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1600
+启用 RNG	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:111
+启用 watchdog	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:112
+启用开机自启动	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:677
+告警规则 e2e-storage-alert 已保存	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1263
+告警规则 e2e-storage-alert 已删除	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1268
+回滚到快照？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:793
+回滚前自动存档	1	vms	web/src/features/vms/vm-config-version-model.test.ts	web/src/features/vms/vm-config-version-model.test.ts:13
+回滚域 XML 版本	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1897
+回滚快照	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:807
+回滚持久配置到 v1	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1882
+固定 e2e-backup-01	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1612
+图形控制台可分离到独立窗口	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:328
+在线	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:352
+在线 · Agent 静默	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1682
+在线扩容	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:590
+域 XML	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:697
+域 XML 版本历史	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:726
+备份中心离开备份集页签后停止列表轮询	1	e2e	web/e2e/quality.spec.ts	web/e2e/quality.spec.ts:77
+备份包已导入为“e2e-package-imported”	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:47
+备份存储库已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1637
+备份存储库已更新。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1632
+复制磁盘	1	search	web/src/features/search/search-model.test.ts	web/src/features/search/search-model.test.ts:75
+外部工具修改	1	vms	web/src/features/vms/vm-config-version-model.test.ts	web/src/features/vms/vm-config-version-model.test.ts:12
+多个用户	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:102
+好	1	console	web/src/features/console/console-input.test.ts	web/src/features/console/console-input.test.ts:27
+存储卷 / iso-store	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2236
+存储卷上传完成	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:663
+存储和网络页面只保留一条只读提示	1	e2e	web/e2e/redundancy.spec.ts	web/e2e/redundancy.spec.ts:34
+存储池 ${...} 已停止	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:589
+存储池 ${...} 已删除	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:594
+存储池 e2e-lvm-pool 已创建	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:574
+存储池 e2e-nfs-pool 已创建	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:562
+存储池 e2e-pool-01 已停止。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:702
+存储池 e2e-pool-01 已创建。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:681
+存储池 e2e-pool-01 已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:711
+存储池 e2e-pool-01 已刷新。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:699
+存储池 e2e-pool-01 已启动。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:691
+存储池使用率（最高活跃池）	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1265
+存储池名称	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:675
+存储页展示存储池和卷	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:194
+存储页支持流式下载空闲存储卷	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:619
+存储页识别链接克隆并展示展平入口	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:822
+安全整数	1	vms	web/src/features/vms/vm-quota-model.test.ts	web/src/features/vms/vm-quota-model.test.ts:27
+安全检查点	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2060
+安装 ISO debian-13-netinst.iso 已挂载	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:427
+安装 ISO virtio-win.iso 已挂载	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:435
+安装 ISO 已弹出，主磁盘已设为第一启动设备。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:444
+定时计划已创建。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1593
+定时计划已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1608
+实时生效	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:285
+客户机	1	networks	web/src/features/networks/network-port-forward-model.test.ts	web/src/features/networks/network-port-forward-model.test.ts:45
+客户机文件系统趋势	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:616
+客户机文件路径	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:95
+密码不会写入审计日志	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:40
+密码修改任务已创建	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:108
+密码已更新，其他设备上的登录会话已撤销。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2156
+密码弹窗关闭后恢复触发按钮焦点	1	e2e	web/e2e/quality.spec.ts	web/e2e/quality.spec.ts:11
+导出虚拟机配置	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:913
+展开侧边栏	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:469
+左右滑动查看完整表格	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:500
+已上传并登记	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1952
+已中断	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:412
+已保留为网络 default 的静态主机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1124
+已写入远端剪贴板	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:301
+已创建	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:995
+已创建端口转发“e2e-ipv6-https”	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:66
+已删除端口转发“e2e-ipv6-https”	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:74
+已发送 Ctrl + Alt + Del	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:271
+已回滚到 v1，并自动创建版本 v	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1886
+已固定保留	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1613
+已复制到剪贴板	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:713
+已导出 demo-db-01	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:908
+已尝试 2 次	1	console	web/src/features/console/console-socket.test.ts	web/src/features/console/console-socket.test.ts:143
+已开始下载	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:629
+已立即生效	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:994
+已补充 QEMU Guest Agent 通道	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:78
+已计算	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1923
+已请求取消任务 task-demo-clone	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2059
+已读取 4 个 systemd 服务	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:129
+已选择 2 台虚拟机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:213
+已键入 14 个字符。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:295
+开始校验	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1564
+开机自动启动	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:973
+开机自启动已启用。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1235
+弹出安装 ISO？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:442
+强制下电指令已提交，状态已刷新。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:69
+当前容量 80 GiB	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1841
+当前密码	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2152
+当前账号改密表单只在账号安全页面展示	1	e2e	web/e2e/redundancy.spec.ts	web/e2e/redundancy.spec.ts:23
+当前运行版本	1	e2e	web/e2e/redundancy.spec.ts	web/e2e/redundancy.spec.ts:20
+必须填写	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:114
+忘记密码？	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:36
+快照 e2e-baseline 已创建。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:785
+快照 e2e-baseline 已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:802
+快照 e2e-baseline 已回滚	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:795
+快照名称	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:781
+性能与拓扑已更新	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:89
+总览 · VirtMgr	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:60
+总计	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:145
+恢复 e2e-backup-01	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1568
+恢复备份	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1644
+恢复虚拟机已完成。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1576
+手动编辑 XML	1	vms	web/src/features/vms/vm-config-version-model.test.ts	web/src/features/vms/vm-config-version-model.test.ts:11
+执行中	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:398
+执行定时备份已完成。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1605
+执行快照策略	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1478
+扩容虚拟机磁盘	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1853
+批量恢复完成：成功 2 台，失败 0 台。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:226
+批量暂停完成：成功 2 台，失败 0 台。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:218
+找回本地账号密码	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:38
+持久配置	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:708
+持久配置 XML 已保存	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1512
+指标	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1260
+控制台连接已取消	1	console	web/src/features/console/console-socket.test.ts	web/src/features/console/console-socket.test.ts:184
+控制台连接已断开	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:275
+描述（可选）	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:782
+撤销 API Token？	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1012
+收藏 demo-legacy-01	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:166
+收起侧边栏	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:462
+数字	1	vms	web/src/features/vms/vm-disk-resize-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:64
+数据库恢复向导可校验、暂存并取消待恢复文件	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:640
+数据源	1	vms	web/src/features/vms/vm-disk-resize-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:77
+数据磁盘	1	vms	web/src/features/vms/vm-disk-resize-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:54
+文件读取完成	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:98
+新增关于页面	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1065
+新增能力入口在桌面端可发现且只读约束正确	1	e2e	web/e2e/new-capabilities.spec.ts	web/e2e/new-capabilities.spec.ts:11
+新增能力在移动端不产生页面级横向溢出	1	e2e	web/e2e/new-capabilities.spec.ts	web/e2e/new-capabilities.spec.ts:50
+新密码	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2153
+新建空白系统盘	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2117
+新建规则	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1256
+是	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:980
+暂停	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1597
+暂无匹配事件	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:380
+更新只读模式	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1299
+更新备份保留	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1648
+更新备份存储库	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1650
+更新开机自启动	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1246
+更新快照策略	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1477
+更新虚拟机 XML	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1524
+服务重启，任务已中断	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:413
+未使用	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1684
+未启用	1	vms	web/src/features/vms/vm-hardware-model.test.ts	web/src/features/vms/vm-hardware-model.test.ts:17
+未配置 IPv6	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:318
+本地管理员登录后展示 libvirt 总览	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:57
+权限	1	networks	web/src/features/networks/network-edit-model.test.ts	web/src/features/networks/network-edit-model.test.ts:101
+查看 e2e-online-backup-01 详情	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1680
+标准 Web 服务模板	1	search	web/src/features/search/search-model.test.ts	web/src/features/search/search-model.test.ts:68
+校验 e2e-backup-01	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1560
+校验备份	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1643
+校验备份已完成。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1565
+校验通过	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1566
+核心能力	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1040
+桌面端侧边栏固定、可折叠并记忆状态	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:442
+桌面端导航按高频能力优先排序	1	e2e	web/e2e/navigation.spec.ts	web/e2e/navigation.spec.ts:34
+检查失败服务的 systemd 日志	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:169
+模板 e2e-image-template 已创建	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1983
+模板 e2e-template 已创建。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1364
+模板 e2e-template 已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1408
+模板 e2e-template 已更新。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1373
+模板启用 Cloud-init	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1338
+模板安全启动	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1337
+模板绑定镜像并从镜像全量克隆创建虚拟机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1971
+正在复制 demo-db-01.qcow2	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:400
+正常关机指令已提交，状态已刷新。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1538
+正整数	1	networks	web/src/features/networks/network-port-forward-model.test.ts	web/src/features/networks/network-port-forward-model.test.ts:43
+每 12 小时	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1595
+没有匹配的任务	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1028
+没有匹配的审计记录	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:874
+没有数据面操作记录	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:637
+没有网络管理权限	1	networks	web/src/features/networks/network-edit-model.test.ts	web/src/features/networks/network-edit-model.test.ts:133
+添加绑定	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:85
+添加静态 DNS 记录	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1051
+演示镜像缺少选项值	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1980
+版本信息只在关于页面展示	1	e2e	web/e2e/redundancy.spec.ts	web/e2e/redundancy.spec.ts:11
+物理主机展示实时资源趋势	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:180
+物理主机页展示资源、存储池、网络和虚拟机分配	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:334
+用户 e2e-viewer 已创建。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:891
+用户 e2e-viewer 已更新。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:897
+用户管理仅对管理员开放	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:921
+电源操作	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:517
+登录 · VirtMgr	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:31
+登录页提供忘记密码入口和本地恢复说明	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:34
+目标路径	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:676
+硬件增强已更新：RNG · watchdog ib700/poweroff	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:117
+硬限制 4096 MiB	1	vms	web/src/features/vms/vm-quota-model.test.ts	web/src/features/vms/vm-quota-model.test.ts:36
+确认删除	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1267
+确认强制下电	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:68
+确认强制下电？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:67
+确认恢复	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1575
+确认执行	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:117
+确认新密码	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2154
+磁盘已迁移并切换虚拟机引用；旧卷保留在源存储池。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2231
+磁盘快照一致性	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1683
+磁盘目标	1	vms	web/src/features/vms/vm-disk-resize-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:76
+移动导航支持 Escape 关闭并恢复焦点	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:482
+移动端 VNC 控制台可连接且头部自适应	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:249
+移动端创建和导入表单展示架构与机型	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:811
+移动端导航可打开并进入虚拟机列表	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:433
+移动端抽屉导航保持相同顺序且无横向溢出	1	e2e	web/e2e/navigation.spec.ts	web/e2e/navigation.spec.ts:39
+移动端虚拟机表格支持横向滚动和首列冻结	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:494
+移动端虚拟机详情保持关键操作可用	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:510
+移动端账号安全入口可访问且无横向溢出	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:140
+移除直通设备？	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:858
+空闲	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:226
+立即执行	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1604
+立即执行备份计划	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1646
+等待重启	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:652
+策略 e2e-nightly 已创建。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1436
+策略 e2e-nightly 已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1469
+策略 e2e-nightly 已启用。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1462
+策略 e2e-nightly 已执行，快照 e2e-nightly-	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1444
+策略 e2e-nightly 已更新。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1456
+管理员创建、调整和禁用用户并验证访问控制	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:879
+管理员可批量导入并导出静态 DHCP 主机	1	e2e	web/e2e-writable/app.spec.ts	web/e2e-writable/app.spec.ts:11
+管理员可查看审计日志并筛选	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:864
+管理员可查看数据面异常操作中心	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:632
+管理员可运行时切换只读模式	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1271
+管理员固定并回滚域 XML 版本且记录审计	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1859
+管理员校验并保存虚拟机持久 XML	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1488
+系统主题变化会同步更新 React 主题状态	1	e2e	web/e2e/quality.spec.ts	web/e2e/quality.spec.ts:29
+系统处于只读模式，账号写操作已禁用。	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:924
+系统当前处于只读模式。	1	e2e	web/e2e/redundancy.spec.ts	web/e2e/redundancy.spec.ts:49
+系统盘容量 (GiB)	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2116
+系统设置可签发和撤销 API Token 且明文只展示一次	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:980
+系统错误	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:168
+编辑虚拟网络	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1050
+网关 可达	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:311
+网关应为	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:215
+网卡 52:54:00:01:00:04 的型号已更新为 e1000。	1	e2e	web/e2e-writable/app.spec.ts	web/e2e-writable/app.spec.ts:47
+网卡 52:54:00:01:00:04 的带宽限制已更新	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1785
+网络 e2e-bridge-01 已停止。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1214
+网络 e2e-bridge-01 已创建。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1191
+网络 e2e-bridge-01 已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1220
+网络 e2e-bridge-01 已启动。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1211
+网络 e2e-bridge-01 配置已更新。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1207
+网络 e2e-net-01 已停止。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1033
+网络 e2e-net-01 已创建。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:951
+网络 e2e-net-01 已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1042
+网络 e2e-net-01 已启动。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:984
+网络 e2e-net-01 配置已更新。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:975
+网络 e2e-v6-only 已停止。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1106
+网络 e2e-v6-only 已创建。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1091
+网络 e2e-v6-only 已删除。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1111
+网络 e2e-v6-only 已启动。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1099
+网络未激活，或未配置 DHCP 地址池	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:281
+网络诊断展示真实检查项并适配移动端	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:298
+网络运行中	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:937
+网络页展示虚拟网络和 DHCP 配置	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:232
+至少	1	vms	web/src/features/vms/vm-disk-resize-model.test.ts	web/src/features/vms/vm-disk-resize-model.test.ts:63
+虚拟机 e2e-clone-01 克隆完成	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:750
+虚拟机列表可进入详情页并展示硬件信息	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:563
+虚拟机列表支持搜索和状态筛选	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:140
+虚拟机导入向导在移动端无页面级横向溢出	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:160
+虚拟机已启动	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1317
+虚拟机筛选与收藏可持久化到本地浏览器	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:157
+虚拟机组织信息已保存。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1145
+虚拟机详情、Guest Agent 状态与 ISO 入口在窄屏保持可读	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:215
+虚拟机详情内嵌串口控制台可连接并收发数据	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:308
+虚拟机详情内嵌控制台支持发送按键、断开和重连	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:262
+虚拟机详情只保留一条只读状态说明	1	e2e	web/e2e/redundancy.spec.ts	web/e2e/redundancy.spec.ts:45
+虚拟机详情展示只读域 XML 并支持切换和复制	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:691
+虚拟机详情展示实时资源趋势	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:606
+虚拟机详情磁盘数据源保持单行且不会纵向撑高表格	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:658
+规则就绪	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:306
+计划已启用。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1601
+计划已暂停。	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1598
+设备 pci_0000_3b_00_0 已从虚拟机移除	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:860
+设备 pci_0000_3b_00_0 已直通到虚拟机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:831
+设备 usb_device_046d_c52b_1_2 已从虚拟机移除	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:866
+设备 usb_device_046d_c52b_1_2 已直通到虚拟机	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:840
+语法错误	1	cloud-init	web/src/features/cloud-init/cloud-init-model.test.ts	web/src/features/cloud-init/cloud-init-model.test.ts:115
+请选择	1	vms	web/src/features/vms/vm-import-model.test.ts	web/src/features/vms/vm-import-model.test.ts:16
+调整虚拟机资源	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1719
+资源分组筛选	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1158
+资源状态已发生变化	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:480
+资源配额与硬件增强在移动端无横向溢出	1	e2e	web/e2e-writable/new-capabilities.spec.ts	web/e2e-writable/new-capabilities.spec.ts:166
+跨池迁移虚拟机磁盘	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2242
+路由分块加载失败时提供重新加载入口	1	e2e	web/e2e/quality.spec.ts	web/e2e/quality.spec.ts:92
+跳到主要内容	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:476
+较长的发布说明用于验证移动端换行和滚动边界。	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:274
+运行中在线备份	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1673
+运行态	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:704
+返回登录	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:41
+返回虚拟机详情	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:244
+进程信号任务	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:118
+连接信息	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:602
+退出登录清除会话并返回登录页	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:424
+逐字键入仅支持 ASCII	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:298
+重叠	1	vms	web/src/features/vms/vm-placement-model.test.ts	web/src/features/vms/vm-placement-model.test.ts:48
+重复	1	vms	web/src/features/vms/vm-placement-model.test.ts	web/src/features/vms/vm-placement-model.test.ts:51
+重新加载	1	e2e	web/e2e/quality.spec.ts	web/e2e/quality.spec.ts:98
+重新连接控制台	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:258
+错误密码显示可理解的登录错误	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:67
+键盘可跳过导航并聚焦主内容	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:473
+镜像 · ubuntu-24.04-cloud-base	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1984
+镜像 e2e-image 已登记	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1916
+镜像库、API Token 和任务中心在窄屏无页面级横向溢出	1	e2e	web/e2e/mobile.spec.ts	web/e2e/mobile.spec.ts:89
+镜像库展示演示镜像并在只读模式禁用写操作	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:963
+静态 DHCP / DHCPv6 主机 · default	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:284
+静态 DHCP / DHCPv6 主机 · e2e-net-01	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:989
+静态 DNS A/AAAA 记录 · default	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:291
+静态 DNS 记录 1 条	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:249
+静态主机 52:54:00:aa:bb:cc 已删除	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1001
+静态主机导入完成：新增 1 条，跳过 1 条。	1	e2e	web/e2e-writable/app.spec.ts	web/e2e-writable/app.spec.ts:27
+静态记录 1	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:310
+静默快照	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:589
+非管理员也可从顶部进入账号安全	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:2134
+页面暂时无法加载	1	e2e	web/e2e/quality.spec.ts	web/e2e/quality.spec.ts:97
+顶部账号安全入口可直接打开修改密码	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:45
+项目说明	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:1039
+预检并恢复	1	e2e	web/e2e-writable/lifecycle.spec.ts	web/e2e-writable/lifecycle.spec.ts:1573
+默认	1	e2e	web/e2e/app.spec.ts	web/e2e/app.spec.ts:861

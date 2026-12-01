@@ -11,23 +11,25 @@ import { useOverviewQuery } from "@/features/overview/use-overview-query";
 import { GlobalSearch } from "@/features/search/global-search";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
+import { LanguageSwitcher } from "@/i18n/language-switcher";
 
+import { i18nT } from "@/i18n";
 const navigation: Array<{ href: string; label: string; icon: LucideIcon; match: (path: string) => boolean; adminOnly?: boolean }> = [
-  { href: "/", label: "总览", icon: LayoutDashboard, match: (path) => path === "/" },
-  { href: "/vms", label: "虚拟机", icon: Server, match: (path) => path.startsWith("/vms") },
-  { href: "/storage", label: "存储", icon: HardDrive, match: (path) => path.startsWith("/storage") },
-  { href: "/networks", label: "网络", icon: NetworkIcon, match: (path) => path.startsWith("/networks") },
-  { href: "/tasks", label: "任务中心", icon: ListChecks, match: (path) => path.startsWith("/tasks") },
-  { href: "/images", label: "镜像库", icon: Layers3, match: (path) => path.startsWith("/images") },
-  { href: "/templates", label: "虚拟机模板", icon: LayoutTemplate, match: (path) => path.startsWith("/templates") },
-  { href: "/backups", label: "备份中心", icon: Archive, match: (path) => path.startsWith("/backups") },
-  { href: "/host", label: "物理主机", icon: Cpu, match: (path) => path.startsWith("/host") },
-  { href: "/events", label: "事件", icon: Activity, match: (path) => path.startsWith("/events") },
-  { href: "/audit", label: "审计日志", icon: ScrollText, match: (path) => path.startsWith("/audit"), adminOnly: true },
-  { href: "/dataplane", label: "数据面运维", icon: ShieldCheck, match: (path) => path.startsWith("/dataplane"), adminOnly: true },
-  { href: "/users", label: "用户管理", icon: Users, match: (path) => path.startsWith("/users"), adminOnly: true },
-  { href: "/settings", label: "系统设置", icon: Settings2, match: (path) => path.startsWith("/settings"), adminOnly: true },
-  { href: "/about", label: "关于", icon: Info, match: (path) => path.startsWith("/about") },
+  { href: "/", label: i18nT("common.m-c122e175"), icon: LayoutDashboard, match: (path) => path === "/" },
+  { href: "/vms", label: i18nT("common.m-5aeca041"), icon: Server, match: (path) => path.startsWith("/vms") },
+  { href: "/storage", label: i18nT("common.m-091ca521"), icon: HardDrive, match: (path) => path.startsWith("/storage") },
+  { href: "/networks", label: i18nT("common.m-0cbda6b5"), icon: NetworkIcon, match: (path) => path.startsWith("/networks") },
+  { href: "/tasks", label: i18nT("common.m-f692ff9e"), icon: ListChecks, match: (path) => path.startsWith("/tasks") },
+  { href: "/images", label: i18nT("common.m-3349c876"), icon: Layers3, match: (path) => path.startsWith("/images") },
+  { href: "/templates", label: i18nT("common.m-c0092fd8"), icon: LayoutTemplate, match: (path) => path.startsWith("/templates") },
+  { href: "/backups", label: i18nT("common.m-b031a149"), icon: Archive, match: (path) => path.startsWith("/backups") },
+  { href: "/host", label: i18nT("common.m-13276aeb"), icon: Cpu, match: (path) => path.startsWith("/host") },
+  { href: "/events", label: i18nT("common.m-550e3280"), icon: Activity, match: (path) => path.startsWith("/events") },
+  { href: "/audit", label: i18nT("common.m-7666cd43"), icon: ScrollText, match: (path) => path.startsWith("/audit"), adminOnly: true },
+  { href: "/dataplane", label: i18nT("common.m-bda757ef"), icon: ShieldCheck, match: (path) => path.startsWith("/dataplane"), adminOnly: true },
+  { href: "/users", label: i18nT("common.m-baf84751"), icon: Users, match: (path) => path.startsWith("/users"), adminOnly: true },
+  { href: "/settings", label: i18nT("common.m-e976eab5"), icon: Settings2, match: (path) => path.startsWith("/settings"), adminOnly: true },
+  { href: "/about", label: i18nT("common.m-bed172ef"), icon: Info, match: (path) => path.startsWith("/about") },
 ];
 
 const SIDEBAR_COLLAPSED_KEY = "virtmgr-sidebar-collapsed";
@@ -126,22 +128,22 @@ export function AppShell() {
     }
   }
 
-  if (session.isLoading) return <LoadingState label="正在验证会话" className="min-h-screen" />;
+  if (session.isLoading) return <LoadingState label={i18nT("common.m-a938cb05")} className="min-h-screen" />;
   if (session.isError) {
     return (
       <div className="grid min-h-screen place-items-center p-6">
         <ErrorState
           className="w-full max-w-md"
-          message={session.error instanceof Error ? session.error.message : "无法验证当前会话"}
+          message={session.error instanceof Error ? session.error.message : i18nT("common.m-a5346657")}
           onRetry={() => void session.refetch()}
         />
       </div>
     );
   }
-  if (!session.data) return <LoadingState label="正在跳转登录" className="min-h-screen" />;
+  if (!session.data) return <LoadingState label={i18nT("common.m-b9758242")} className="min-h-screen" />;
 
   const hostOnline = !overview.isError;
-  const hostName = overview.data?.host.name ?? "libvirt 主机";
+  const hostName = overview.data?.host.name ?? i18nT("common.m-2572ba8a");
   const user = session.data.user;
   const visibleNavigation = navigation.filter((item) => !item.adminOnly || user.role === "admin");
   const drawerHidden = !isDesktop && !mobileOpen;
@@ -158,9 +160,9 @@ export function AppShell() {
           main?.focus();
           main?.scrollIntoView();
         }}
-      >跳到主要内容</a>
+      >{i18nT("common.m-d42c35cd")}</a>
       <header data-testid="app-header" className="fixed inset-x-0 top-0 z-40 flex h-14 w-full items-center border-b bg-card/95 px-4 backdrop-blur md:px-5">
-        <Button ref={menuButtonRef} variant="ghost" size="icon" className="mr-2 lg:hidden" onClick={() => setMobileOpen(true)} aria-label="打开导航" aria-expanded={mobileOpen} aria-controls="app-navigation">
+        <Button ref={menuButtonRef} variant="ghost" size="icon" className="mr-2 lg:hidden" onClick={() => setMobileOpen(true)} aria-label={i18nT("common.m-99aaea15")} aria-expanded={mobileOpen} aria-controls="app-navigation">
           <Menu className="h-5 w-5" />
         </Button>
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
@@ -175,10 +177,10 @@ export function AppShell() {
           size="icon-sm"
           className="ml-2 hidden lg:inline-flex"
           onClick={toggleSidebar}
-          aria-label={compactSidebar ? "展开侧边栏" : "收起侧边栏"}
+          aria-label={compactSidebar ? i18nT("common.m-8ab51920") : i18nT("common.m-364ffce5")}
           aria-expanded={!compactSidebar}
           aria-controls="app-navigation"
-          title={compactSidebar ? "展开侧边栏" : "收起侧边栏"}
+          title={compactSidebar ? i18nT("common.m-8ab51920") : i18nT("common.m-364ffce5")}
           data-testid="sidebar-toggle"
         >
           {compactSidebar ? <ChevronsRight className="h-4 w-4" /> : <ChevronsLeft className="h-4 w-4" />}
@@ -187,12 +189,13 @@ export function AppShell() {
         <div className="hidden min-w-0 items-center gap-2 text-sm lg:flex">
           <span className={cn("h-2 w-2 rounded-full", hostOnline ? "bg-success" : "bg-destructive")} aria-hidden="true" />
           <span className="max-w-52 truncate font-medium">{hostName}</span>
-          <span className="text-muted-foreground">/ {hostOnline ? "libvirt" : "连接异常"}</span>
+          <span className="text-muted-foreground">/ {hostOnline ? "libvirt" : i18nT("common.m-cf539eb8")}</span>
         </div>
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <GlobalSearch role={user.role} />
-          {session.data.readOnly ? <Badge variant="secondary" className="hidden sm:inline-flex">只读模式</Badge> : null}
-          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={theme === "dark" ? "切换浅色主题" : "切换深色主题"}>
+          {session.data.readOnly ? <Badge variant="secondary" className="hidden sm:inline-flex">{i18nT("common.m-a254ce6e")}</Badge> : null}
+          <LanguageSwitcher compact />
+          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={theme === "dark" ? i18nT("common.m-cc1d476e") : i18nT("common.m-6422f491")}>
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
           <div className="hidden items-center gap-2 sm:flex">
@@ -200,12 +203,12 @@ export function AppShell() {
             <span className="max-w-28 truncate text-sm">{user.username}</span>
           </div>
           <Button asChild variant="ghost" size="sm">
-            <Link to="/account" aria-label="账号安全" title="账号安全" data-testid="account-security-link">
-              <KeyRound className="h-4 w-4" /><span className="hidden md:inline">账号安全</span>
+            <Link to="/account" aria-label={i18nT("common.m-17877464")} title={i18nT("common.m-17877464")} data-testid="account-security-link">
+              <KeyRound className="h-4 w-4" /><span className="hidden md:inline">{i18nT("common.m-17877464")}</span>
             </Link>
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => void logout()} aria-label="退出登录">
-            <LogOut className="h-4 w-4" /><span className="hidden sm:inline">退出登录</span>
+          <Button variant="ghost" size="sm" onClick={() => void logout()} aria-label={i18nT("common.m-094774b4")}>
+            <LogOut className="h-4 w-4" /><span className="hidden sm:inline">{i18nT("common.m-094774b4")}</span>
           </Button>
         </div>
       </header>
@@ -214,7 +217,7 @@ export function AppShell() {
         <aside
           ref={sidebarRef}
           id="app-navigation"
-          aria-label="应用导航"
+          aria-label={i18nT("common.m-cf168715")}
           aria-hidden={drawerHidden || undefined}
           inert={drawerHidden || undefined}
           data-testid="app-sidebar"
@@ -226,11 +229,11 @@ export function AppShell() {
           )}
         >
           <div className="flex h-14 shrink-0 items-center justify-between border-b px-4 lg:hidden">
-            <span className="font-semibold">导航</span>
-            <Button ref={closeButtonRef} variant="ghost" size="icon" onClick={() => closeMobileNavigation(true)} aria-label="关闭导航"><X className="h-4 w-4" /></Button>
+            <span className="font-semibold">{i18nT("common.m-c7ed2495")}</span>
+            <Button ref={closeButtonRef} variant="ghost" size="icon" onClick={() => closeMobileNavigation(true)} aria-label={i18nT("common.m-3b25082e")}><X className="h-4 w-4" /></Button>
           </div>
-          <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3" aria-label="主导航">
-            <p className={cn("px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground", compactSidebar && "lg:hidden")}>运行与资源</p>
+          <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3" aria-label={i18nT("common.m-fb1c7dc7")}>
+            <p className={cn("px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground", compactSidebar && "lg:hidden")}>{i18nT("common.m-5c7444e9")}</p>
             {visibleNavigation.map((item) => {
               const Icon = item.icon;
               const active = item.match(pathname);
@@ -255,8 +258,8 @@ export function AppShell() {
             })}
           </nav>
         </aside>
-        {mobileOpen ? <button type="button" tabIndex={-1} aria-label="关闭导航菜单" className="fixed inset-0 z-40 bg-slate-950/30 lg:hidden" onClick={() => closeMobileNavigation(true)} /> : null}
-        <main id="main-content" tabIndex={-1} aria-label="主要内容" className="min-w-0 w-full overflow-x-hidden p-4 outline-none md:p-6">
+        {mobileOpen ? <button type="button" tabIndex={-1} aria-label={i18nT("common.m-7e76d670")} className="fixed inset-0 z-40 bg-slate-950/30 lg:hidden" onClick={() => closeMobileNavigation(true)} /> : null}
+        <main id="main-content" tabIndex={-1} aria-label={i18nT("common.m-458bb1c1")} className="min-w-0 w-full overflow-x-hidden p-4 outline-none md:p-6">
           <div className="mx-auto min-w-0 max-w-[1600px] animate-fade-in"><Outlet /></div>
         </main>
       </div>

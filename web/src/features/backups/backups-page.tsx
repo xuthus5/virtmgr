@@ -33,6 +33,8 @@ import { useVMsQuery } from "@/features/vms/use-vms-query";
 import { queryKeys } from "@/lib/query-keys";
 import { cn } from "@/lib/utils";
 
+import { i18nT, punctuation } from "@/i18n";
+import { localizeServerText } from "@/i18n/server-text";
 export function BackupsPage() {
   const session = useSessionQuery();
   const queryClient = useQueryClient();
@@ -53,7 +55,7 @@ export function BackupsPage() {
   const [importRepositoryID, setImportRepositoryID] = useState("");
   const [notice, setNotice] = useState<BackupNotice | null>(null);
   const [activeTaskID, setActiveTaskID] = useState<string | null>(null);
-  const [taskLabel, setTaskLabel] = useState("任务");
+  const [taskLabel, setTaskLabel] = useState(i18nT("common.m-3172b317"));
 
   const role = session.data?.user.role;
   const readOnly = Boolean(session.data?.readOnly);
@@ -73,11 +75,11 @@ export function BackupsPage() {
       setImportFile(null);
       setImportName("");
       setImportRepositoryID("");
-      setNotice({ tone: "success", text: `备份包已导入为“${backup.name}”，可在备份集列表中选择恢复。` });
+      setNotice({ tone: "success", text: i18nT("backups.m-f250f847", { p0: (backup.name) }) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.backups.root });
       void queryClient.invalidateQueries({ queryKey: queryKeys.storage.pools });
     },
-    onError: (cause) => setNotice({ tone: "error", text: errorText(cause, "导入备份包失败") }),
+    onError: (cause) => setNotice({ tone: "error", text: errorText(cause, i18nT("backups.m-120be971")) }),
   });
   const backups = backupsQuery.data?.items ?? [];
   const repositories = repositoriesQuery.data?.items ?? [];
@@ -90,9 +92,9 @@ export function BackupsPage() {
     if (!task || !["succeeded", "failed", "interrupted"].includes(task.status)) return;
     setActiveTaskID(null);
     if (task.status === "succeeded") {
-      setNotice({ tone: "success", text: `${taskLabel}已完成。` });
+      setNotice({ tone: "success", text: i18nT("backups.m-cb4883c0", { p0: (taskLabel) }) });
     } else {
-      setNotice({ tone: "error", text: `${taskLabel}失败：${task.error || task.step}` });
+      setNotice({ tone: "error", text: i18nT("backups.m-05c9b020", { p0: (taskLabel), p1: (localizeServerText(task.error || task.step, i18nT("common.m-539830fd"))) }) });
     }
     void queryClient.invalidateQueries({ queryKey: queryKeys.backups.root });
     void queryClient.invalidateQueries({ queryKey: queryKeys.storage.pools });
@@ -109,10 +111,10 @@ export function BackupsPage() {
   async function togglePin(backup: Backup) {
     try {
       await pinMutation.mutateAsync({ id: backup.id, pinned: !backup.pinned });
-      setNotice({ tone: "success", text: backup.pinned ? "已取消固定保留。" : "已固定保留，自动清理不会删除该备份。" });
+      setNotice({ tone: "success", text: backup.pinned ? i18nT("backups.m-2fc5b72d") : i18nT("backups.m-7d031ad6") });
       await queryClient.invalidateQueries({ queryKey: queryKeys.backups.root });
     } catch (cause) {
-      setNotice({ tone: "error", text: errorText(cause, "更新固定保留状态失败") });
+      setNotice({ tone: "error", text: errorText(cause, i18nT("backups.m-96672002")) });
     }
   }
 
@@ -121,9 +123,9 @@ export function BackupsPage() {
     try {
       const task = await deleteMutation.mutateAsync(deleteTarget.id);
       setDeleteTarget(null);
-      beginTask(task.id, "删除备份");
+      beginTask(task.id, i18nT("common.m-749438d2"));
     } catch (cause) {
-      setNotice({ tone: "error", text: errorText(cause, "删除备份失败") });
+      setNotice({ tone: "error", text: errorText(cause, i18nT("backups.m-f7872475")) });
     }
   }
 
@@ -137,41 +139,41 @@ export function BackupsPage() {
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
-    setNotice({ tone: "success", text: `已开始下载“${backup.name}”备份包。` });
+    setNotice({ tone: "success", text: i18nT("backups.m-1dda620e", { p0: (backup.name) }) });
     setExportingID(null);
   }
 
   return (
     <>
       <PageHeader
-        title="备份中心"
-        breadcrumb="运行与资源 / 备份中心"
-        description="集中管理虚拟机冷备份、在线一致性备份、完整性校验、恢复为新虚拟机和定时保留策略。"
-        actions={<Button variant="outline" size="sm" disabled={backupsQuery.isFetching} onClick={() => void queryClient.invalidateQueries({ queryKey: queryKeys.backups.root })}><RefreshCw className={cn("h-4 w-4", backupsQuery.isFetching && "animate-spin")} />刷新</Button>}
+        title={i18nT("common.m-b031a149")}
+        breadcrumb={i18nT("backups.m-b118083c")}
+        description={i18nT("backups.m-9910cdf3")}
+        actions={<Button variant="outline" size="sm" disabled={backupsQuery.isFetching} onClick={() => void queryClient.invalidateQueries({ queryKey: queryKeys.backups.root })}><RefreshCw className={cn("h-4 w-4", backupsQuery.isFetching && "animate-spin")} />{i18nT("common.m-38108eaa")}</Button>}
       />
 
       <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard label="备份总数" value={summary?.total ?? 0} hint="所有虚拟机备份集" icon={Archive} testId="backup-total" />
-        <MetricCard label="成功备份" value={summary?.completed ?? 0} hint="可用于恢复的备份" icon={CheckCircle2} tone="success" testId="backup-completed" />
-        <MetricCard label="占用容量" value={formatBytes(summary?.totalBytes ?? 0)} hint="按备份产物记录汇总" icon={HardDrive} tone="neutral" testId="backup-size" />
-        <MetricCard label="异常/执行中" value={`${summary?.failed ?? 0} / ${summary?.running ?? 0}`} hint="失败备份可清理后重试" icon={TriangleAlert} tone="warning" testId="backup-attention" />
+        <MetricCard label={i18nT("backups.m-1186aee6")} value={summary?.total ?? 0} hint={i18nT("backups.m-419a93f7")} icon={Archive} testId="backup-total" />
+        <MetricCard label={i18nT("backups.m-62c328e8")} value={summary?.completed ?? 0} hint={i18nT("backups.m-96f1b4fd")} icon={CheckCircle2} tone="success" testId="backup-completed" />
+        <MetricCard label={i18nT("backups.m-cc533869")} value={formatBytes(summary?.totalBytes ?? 0)} hint={i18nT("backups.m-700c4407")} icon={HardDrive} tone="neutral" testId="backup-size" />
+        <MetricCard label={i18nT("backups.m-9ffcc16d")} value={`${summary?.failed ?? 0} / ${summary?.running ?? 0}`} hint={i18nT("backups.m-971842bf")} icon={TriangleAlert} tone="warning" testId="backup-attention" />
       </div>
 
       {notice ? <p role="status" data-testid="backup-notice" className={cn("mb-4 rounded-md border px-3 py-2 text-sm", notice.tone === "success" ? "border-success/30 bg-success/10 text-success" : "border-destructive/30 bg-destructive/5 text-destructive")}>{notice.text}</p> : null}
-      {activeTaskID ? <p role="status" data-testid="backup-task-progress" className="mb-4 flex items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-sm"><LoaderCircle className="h-4 w-4 animate-spin text-primary" />{taskLabel}：{activeTask.data?.step ?? "正在创建任务"} {activeTask.data ? `${activeTask.data.progress}%` : ""}</p> : null}
+      {activeTaskID ? <p role="status" data-testid="backup-task-progress" className="mb-4 flex items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-sm"><LoaderCircle className="h-4 w-4 animate-spin text-primary" />{taskLabel}{punctuation("label")}{localizeServerText(activeTask.data?.step, i18nT("backups.m-4252d9be"))} {activeTask.data ? `${activeTask.data.progress}%` : ""}</p> : null}
 
-      <div className="mb-4 flex flex-wrap items-center gap-2" role="tablist" aria-label="备份中心视图">
+      <div className="mb-4 flex flex-wrap items-center gap-2" role="tablist" aria-label={i18nT("backups.m-fb5c5d00")}>
         {[
-          { id: "backups" as const, label: "备份集", icon: Archive },
-          { id: "schedules" as const, label: "定时计划", icon: CalendarClock },
-          { id: "repositories" as const, label: "备份存储库", icon: Database },
+          { id: "backups" as const, label: i18nT("backups.m-a3a5fa16"), icon: Archive },
+          { id: "schedules" as const, label: i18nT("backups.m-39901524"), icon: CalendarClock },
+          { id: "repositories" as const, label: i18nT("common.m-5fcc0b13"), icon: Database },
         ].map((item) => {
           const Icon = item.icon;
           return <Button key={item.id} role="tab" aria-selected={tab === item.id} variant={tab === item.id ? "default" : "outline"} size="sm" data-testid={`backup-tab-${item.id}`} onClick={() => setTab(item.id)}><Icon className="h-4 w-4" />{item.label}</Button>;
         })}
         {tab === "backups" ? <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
-          <Button variant="outline" size="sm" data-testid="backup-import-open" disabled={Boolean(actionReason(role, readOnly, "create"))} title={actionReason(role, readOnly, "create") || "从 VirtMgr 备份 ZIP 包导入备份集"} onClick={() => setImportOpen(true)}><Upload className="h-4 w-4" />导入备份包</Button>
-          <Button size="sm" data-testid="backup-create-open" disabled={Boolean(actionReason(role, readOnly, "create"))} title={actionReason(role, readOnly, "create") || "创建虚拟机冷备份或在线一致性备份"} onClick={() => setCreateOpen(true)}><Plus className="h-4 w-4" />创建备份</Button>
+          <Button variant="outline" size="sm" data-testid="backup-import-open" disabled={Boolean(actionReason(role, readOnly, "create"))} title={actionReason(role, readOnly, "create") || i18nT("backups.m-85a625ac")} onClick={() => setImportOpen(true)}><Upload className="h-4 w-4" />{i18nT("backups.m-6db2ecd9")}</Button>
+          <Button size="sm" data-testid="backup-create-open" disabled={Boolean(actionReason(role, readOnly, "create"))} title={actionReason(role, readOnly, "create") || i18nT("backups.m-8f97d100")} onClick={() => setCreateOpen(true)}><Plus className="h-4 w-4" />{i18nT("common.m-f4587bf8")}</Button>
         </div> : null}
       </div>
 
@@ -180,38 +182,38 @@ export function BackupsPage() {
           <CardHeader>
             <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
               <div>
-                <CardTitle>备份集</CardTitle>
-                <CardDescription>备份按虚拟机分组，只有显示“已完成”的备份可用于恢复；校验用于确认产物完整性。</CardDescription>
+                <CardTitle>{i18nT("backups.m-a3a5fa16")}</CardTitle>
+                <CardDescription>{i18nT("backups.m-4d24004b")}</CardDescription>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <select aria-label="备份状态筛选" data-testid="backup-status-filter" value={status} onChange={(event) => { setStatus(event.target.value as BackupStatus | ""); setPage(1); }} className="h-9 rounded-md border border-input bg-card px-3 text-sm shadow-sm">
-                  <option value="">全部状态</option>
-                  <option value="completed">已完成</option>
-                  <option value="running">备份中</option>
-                  <option value="failed">失败</option>
-                  <option value="interrupted">已中断</option>
-                  <option value="delete_failed">删除失败</option>
+                <select aria-label={i18nT("backups.m-2014ea07")} data-testid="backup-status-filter" value={status} onChange={(event) => { setStatus(event.target.value as BackupStatus | ""); setPage(1); }} className="h-9 rounded-md border border-input bg-card px-3 text-sm shadow-sm">
+                  <option value="">{i18nT("common.m-1a4c26d9")}</option>
+                  <option value="completed">{i18nT("common.m-e99b48a2")}</option>
+                  <option value="running">{i18nT("common.m-9581738b")}</option>
+                  <option value="failed">{i18nT("common.m-3e3c8068")}</option>
+                  <option value="interrupted">{i18nT("common.m-8dd5ad76")}</option>
+                  <option value="delete_failed">{i18nT("common.m-72250c59")}</option>
                 </select>
-                <select aria-label="备份存储库筛选" value={repositoryFilter} onChange={(event) => { setRepositoryFilter(event.target.value); setPage(1); }} className="h-9 rounded-md border border-input bg-card px-3 text-sm shadow-sm">
-                  <option value="">全部存储库</option>
+                <select aria-label={i18nT("backups.m-ff4da9c9")} value={repositoryFilter} onChange={(event) => { setRepositoryFilter(event.target.value); setPage(1); }} className="h-9 rounded-md border border-input bg-card px-3 text-sm shadow-sm">
+                  <option value="">{i18nT("backups.m-1c62dc0d")}</option>
                   {repositories.map((repository) => <option key={repository.id} value={repository.id}>{repository.name}</option>)}
                 </select>
               </div>
             </div>
           </CardHeader>
           <CardContent className="p-0">
-            {backupsQuery.isLoading ? <LoadingState label="正在读取备份目录" /> : null}
-            {backupsQuery.isError ? <ErrorState className="m-4" message={errorText(backupsQuery.error, "无法读取备份目录")} onRetry={() => void backupsQuery.refetch()} /> : null}
+            {backupsQuery.isLoading ? <LoadingState label={i18nT("backups.m-fd88560f")} /> : null}
+            {backupsQuery.isError ? <ErrorState className="m-4" message={errorText(backupsQuery.error, i18nT("backups.m-8d101804"))} onRetry={() => void backupsQuery.refetch()} /> : null}
             {!backupsQuery.isLoading && !backupsQuery.isError && backups.length === 0 ? (
               <div className="px-5 py-16 text-center" data-testid="backups-empty">
                 <Archive className="mx-auto h-8 w-8 text-muted-foreground" />
-                <p className="mt-3 font-medium">还没有备份集</p>
-                <p className="mt-1 text-sm text-muted-foreground">关机虚拟机可执行冷备份，运行中虚拟机可执行在线一致性备份；备份不会包含内存状态。</p>
+                <p className="mt-3 font-medium">{i18nT("backups.m-9ca0f48a")}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{i18nT("backups.m-1befdc55")}</p>
               </div>
             ) : null}
             {backups.length ? (
               <Table className="min-w-[1120px]">
-                <TableHeader><TableRow><TableHead>备份 / 虚拟机</TableHead><TableHead>状态</TableHead><TableHead>大小</TableHead><TableHead>存储库</TableHead><TableHead>校验</TableHead><TableHead>创建时间</TableHead><TableHead className="text-right">操作</TableHead></TableRow></TableHeader>
+                <TableHeader><TableRow><TableHead>{i18nT("backups.m-8de695f2")}</TableHead><TableHead>{i18nT("common.m-62e951a6")}</TableHead><TableHead>{i18nT("common.m-fd20702c")}</TableHead><TableHead>{i18nT("backups.m-3f855ef6")}</TableHead><TableHead>{i18nT("common.m-20feecea")}</TableHead><TableHead>{i18nT("common.m-84e3802f")}</TableHead><TableHead className="text-right">{i18nT("common.m-f3ea6d34")}</TableHead></TableRow></TableHeader>
                 <TableBody>{backups.map((backup) => (
                   <TableRow key={backup.id} data-testid={`backup-row-${backup.id}`}>
                     <TableCell>
@@ -219,7 +221,7 @@ export function BackupsPage() {
                       <p className="mt-0.5 text-xs text-muted-foreground">{backup.vmName} · {backup.id.slice(0, 12)}</p>
                     </TableCell>
                     <TableCell><Badge variant={backupStatusMeta[backup.status].tone}>{backupStatusMeta[backup.status].label}</Badge></TableCell>
-                    <TableCell><span className="whitespace-nowrap tabular-nums">{formatBytes(backup.totalBytes)}</span><p className="text-xs text-muted-foreground">{backup.diskCount} 块磁盘</p></TableCell>
+                    <TableCell><span className="whitespace-nowrap tabular-nums">{formatBytes(backup.totalBytes)}</span><p className="text-xs text-muted-foreground">{i18nT("backups.m-56a2f1e8", { p0: (backup.diskCount) })}</p></TableCell>
                     <TableCell><span className="whitespace-nowrap">{backup.repositoryName || backup.targetPool}</span><p className="text-xs text-muted-foreground">{backup.targetPool}</p></TableCell>
                     <TableCell><Badge variant={verifyMeta[backup.verifyStatus].tone}>{verifyMeta[backup.verifyStatus].label}</Badge>{backup.verifiedAt ? <p className="mt-1 text-[10px] text-muted-foreground">{formatTime(backup.verifiedAt)}</p> : null}</TableCell>
                     <TableCell><span className="whitespace-nowrap text-xs">{formatTime(backup.completedAt || backup.createdAt)}</span><p className="text-xs text-muted-foreground">{backup.createdBy}</p></TableCell>
@@ -241,11 +243,11 @@ export function BackupsPage() {
               </Table>
             ) : null}
             {backupsQuery.data ? <div className="flex flex-col gap-2 border-t p-4 sm:flex-row sm:items-center">
-              <p className="text-xs text-muted-foreground">共 {total} 个备份集</p>
+              <p className="text-xs text-muted-foreground">{i18nT("backups.m-1375e616", { p0: (total) })}</p>
               <div className="flex items-center gap-2 sm:ml-auto">
-                <Button variant="outline" size="sm" data-testid="backup-prev" disabled={page <= 1} onClick={() => setPage((current) => Math.max(1, current - 1))}><ChevronLeft className="h-4 w-4" />上一页</Button>
-                <span className="text-xs text-muted-foreground">第 {page} / {totalPages} 页</span>
-                <Button variant="outline" size="sm" data-testid="backup-next" disabled={page >= totalPages} onClick={() => setPage((current) => Math.min(totalPages, current + 1))}>下一页<ChevronRight className="h-4 w-4" /></Button>
+                <Button variant="outline" size="sm" data-testid="backup-prev" disabled={page <= 1} onClick={() => setPage((current) => Math.max(1, current - 1))}><ChevronLeft className="h-4 w-4" />{i18nT("common.m-b41561d8")}</Button>
+                <span className="text-xs text-muted-foreground">{i18nT("common.m-75ffc023", { p0: (page), p1: (totalPages) })}</span>
+                <Button variant="outline" size="sm" data-testid="backup-next" disabled={page >= totalPages} onClick={() => setPage((current) => Math.min(totalPages, current + 1))}>{i18nT("common.m-67a246a3")}<ChevronRight className="h-4 w-4" /></Button>
               </div>
             </div> : null}
           </CardContent>
@@ -260,56 +262,56 @@ export function BackupsPage() {
         onClose={() => setCreateOpen(false)}
         repositories={repositories}
         vms={(vmsQuery.data?.items ?? []).filter((vm) => vm.persistent && (vm.state === "shutoff" || vm.state === "crashed" || vm.state === "running"))}
-        onCreated={(taskID) => { setCreateOpen(false); beginTask(taskID, "创建备份"); }}
+        onCreated={(taskID) => { setCreateOpen(false); beginTask(taskID, i18nT("common.m-f4587bf8")); }}
         onNotice={setNotice}
       />
 
-      <Modal open={Boolean(detail)} onClose={() => setDetail(null)} title={detail?.name ?? "备份详情"} description="备份产物清单与校验信息" testId="backup-detail-modal" className="max-w-3xl" footer={detail ? <>
-        <Button variant="outline" size="sm" disabled={Boolean(actionReason(role, readOnly, "create")) || detail.status !== "completed" || exportingID === detail.id} title={actionReason(role, readOnly, "create") || (detail.status !== "completed" ? "只有已完成的备份可导出" : "下载可移植备份 ZIP 包")} onClick={() => exportBackup(detail)}>{exportingID === detail.id ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}{exportingID === detail.id ? "下载中" : "下载备份包"}</Button>
-        <Button variant="outline" size="sm" disabled={Boolean(actionReason(role, readOnly, "verify"))} title={actionReason(role, readOnly, "verify") || "校验备份完整性"} onClick={() => { setVerifyTarget(detail); setDetail(null); }}><ShieldCheck className="h-4 w-4" />校验</Button>
-        <Button variant="outline" size="sm" disabled={Boolean(actionReason(role, readOnly, "restore")) || detail.status !== "completed"} title={actionReason(role, readOnly, "restore") || (detail.status !== "completed" ? "只有已完成的备份可恢复" : "恢复为新虚拟机")} onClick={() => { setRestoreTarget(detail); setDetail(null); }}><RotateCcw className="h-4 w-4" />恢复为新虚拟机</Button>
+      <Modal open={Boolean(detail)} onClose={() => setDetail(null)} title={detail?.name ?? i18nT("backups.m-1e56e217")} description={i18nT("backups.m-9236ca60")} testId="backup-detail-modal" className="max-w-3xl" footer={detail ? <>
+        <Button variant="outline" size="sm" disabled={Boolean(actionReason(role, readOnly, "create")) || detail.status !== "completed" || exportingID === detail.id} title={actionReason(role, readOnly, "create") || (detail.status !== "completed" ? i18nT("backups.m-c05f97f5") : i18nT("backups.m-45e54eed"))} onClick={() => exportBackup(detail)}>{exportingID === detail.id ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}{exportingID === detail.id ? i18nT("backups.m-327d59b5") : i18nT("backups.m-56043ac3")}</Button>
+        <Button variant="outline" size="sm" disabled={Boolean(actionReason(role, readOnly, "verify"))} title={actionReason(role, readOnly, "verify") || i18nT("backups.m-1427b43c")} onClick={() => { setVerifyTarget(detail); setDetail(null); }}><ShieldCheck className="h-4 w-4" />{i18nT("common.m-20feecea")}</Button>
+        <Button variant="outline" size="sm" disabled={Boolean(actionReason(role, readOnly, "restore")) || detail.status !== "completed"} title={actionReason(role, readOnly, "restore") || (detail.status !== "completed" ? i18nT("backups.m-f4859430") : i18nT("backups.m-588d64b4"))} onClick={() => { setRestoreTarget(detail); setDetail(null); }}><RotateCcw className="h-4 w-4" />{i18nT("backups.m-588d64b4")}</Button>
       </> : null}>
         {detail ? <BackupDetail backup={detail} /> : null}
       </Modal>
 
-      <VerifyBackupModal target={verifyTarget} onClose={() => setVerifyTarget(null)} onStarted={(taskID) => { setVerifyTarget(null); beginTask(taskID, "校验备份"); }} onNotice={setNotice} />
+      <VerifyBackupModal target={verifyTarget} onClose={() => setVerifyTarget(null)} onStarted={(taskID) => { setVerifyTarget(null); beginTask(taskID, i18nT("common.m-2fbace59")); }} onNotice={setNotice} />
 
-      <RestoreBackupModal target={restoreTarget} repositories={repositories} onClose={() => setRestoreTarget(null)} onStarted={(taskID) => { setRestoreTarget(null); beginTask(taskID, "恢复虚拟机"); }} onNotice={setNotice} />
+      <RestoreBackupModal target={restoreTarget} repositories={repositories} onClose={() => setRestoreTarget(null)} onStarted={(taskID) => { setRestoreTarget(null); beginTask(taskID, i18nT("common.m-7c9225db")); }} onNotice={setNotice} />
 
-      <Modal open={importOpen} onClose={() => { if (!importMutation.isPending) setImportOpen(false); }} title="导入备份包" description="上传由 VirtMgr 导出的 .zip 备份包。导入只登记备份集，不会自动创建或覆盖虚拟机。" testId="backup-import-modal" footer={<>
-        <Button variant="ghost" disabled={importMutation.isPending} onClick={() => setImportOpen(false)}>取消</Button>
-        <Button data-testid="backup-import-submit" disabled={!importFile || importMutation.isPending} onClick={() => { if (importFile) importMutation.mutate({ file: importFile, name: importName, repositoryId: importRepositoryID }); }}>{importMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}{importMutation.isPending ? "正在导入..." : "上传并导入"}</Button>
+      <Modal open={importOpen} onClose={() => { if (!importMutation.isPending) setImportOpen(false); }} title={i18nT("backups.m-6db2ecd9")} description={i18nT("backups.m-49e64295")} testId="backup-import-modal" footer={<>
+        <Button variant="ghost" disabled={importMutation.isPending} onClick={() => setImportOpen(false)}>{i18nT("common.m-4d0b4688")}</Button>
+        <Button data-testid="backup-import-submit" disabled={!importFile || importMutation.isPending} onClick={() => { if (importFile) importMutation.mutate({ file: importFile, name: importName, repositoryId: importRepositoryID }); }}>{importMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}{importMutation.isPending ? i18nT("backups.m-f92f854b") : i18nT("backups.m-ec7a58d8")}</Button>
       </>}>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="backup-import-file">备份包文件</Label>
+            <Label htmlFor="backup-import-file">{i18nT("backups.m-96c44074")}</Label>
             <Input id="backup-import-file" data-testid="backup-import-file" type="file" accept=".zip,application/zip" disabled={importMutation.isPending} onChange={(event) => setImportFile(event.target.files?.[0] ?? null)} />
-            {importFile ? <p className="break-all text-xs text-muted-foreground">{importFile.name} · {formatBytes(importFile.size)}</p> : <p className="text-xs text-muted-foreground">文件在服务器端会再次校验 ZIP 结构、路径、条目数量和解压大小。</p>}
+            {importFile ? <p className="break-all text-xs text-muted-foreground">{importFile.name} · {formatBytes(importFile.size)}</p> : <p className="text-xs text-muted-foreground">{i18nT("backups.m-694bf3bd")}</p>}
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="backup-import-name">备份名称（可选）</Label>
-              <Input id="backup-import-name" data-testid="backup-import-name" value={importName} maxLength={64} placeholder="留空沿用包内名称" onChange={(event) => setImportName(event.target.value)} disabled={importMutation.isPending} />
+              <Label htmlFor="backup-import-name">{i18nT("backups.m-b12d7b77")}</Label>
+              <Input id="backup-import-name" data-testid="backup-import-name" value={importName} maxLength={64} placeholder={i18nT("backups.m-6e787b29")} onChange={(event) => setImportName(event.target.value)} disabled={importMutation.isPending} />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="backup-import-repository">备份存储库</Label>
+              <Label htmlFor="backup-import-repository">{i18nT("common.m-5fcc0b13")}</Label>
               <select id="backup-import-repository" data-testid="backup-import-repository" value={importRepositoryID} onChange={(event) => setImportRepositoryID(event.target.value)} disabled={importMutation.isPending} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
-                <option value="">使用默认存储库</option>
-                {repositories.map((repository) => <option key={repository.id} value={repository.id}>{repository.name} · {repository.poolName}{repository.isDefault ? " · 默认" : ""}</option>)}
+                <option value="">{i18nT("backups.m-ca890a69")}</option>
+                {repositories.map((repository) => <option key={repository.id} value={repository.id}>{repository.name} · {repository.poolName}{repository.isDefault ? i18nT("backups.m-6d4f4fa1") : ""}</option>)}
               </select>
             </div>
           </div>
-          <p className="rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning">导入会为备份集生成新的 ID 和产物卷名，不会覆盖已有备份。最大包大小 512 GiB，仅接受 VirtMgr v1 备份包。</p>
+          <p className="rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning">{i18nT("backups.m-25fc4702")}</p>
         </div>
       </Modal>
 
-      <Modal open={Boolean(deleteTarget)} onClose={() => setDeleteTarget(null)} title="删除备份集" description="删除会移除存储池中的配置、清单和全部磁盘副本，无法撤销。" testId="backup-delete-modal" footer={<>
-        <Button variant="ghost" onClick={() => setDeleteTarget(null)}>取消</Button>
-        <Button variant="destructive" data-testid="backup-delete-confirm" disabled={deleteMutation.isPending || !deleteTarget || deleteConfirm !== deleteTarget.name} onClick={() => void deleteBackup()}>{deleteMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}{deleteMutation.isPending ? "删除中..." : "确认删除"}</Button>
+      <Modal open={Boolean(deleteTarget)} onClose={() => setDeleteTarget(null)} title={i18nT("backups.m-a6eb1900")} description={i18nT("backups.m-fd27bab6")} testId="backup-delete-modal" footer={<>
+        <Button variant="ghost" onClick={() => setDeleteTarget(null)}>{i18nT("common.m-4d0b4688")}</Button>
+        <Button variant="destructive" data-testid="backup-delete-confirm" disabled={deleteMutation.isPending || !deleteTarget || deleteConfirm !== deleteTarget.name} onClick={() => void deleteBackup()}>{deleteMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}{deleteMutation.isPending ? i18nT("backups.m-6f941d67") : i18nT("backups.m-3c06abe1")}</Button>
       </>}>
         {deleteTarget ? <div className="space-y-3">
-          <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm"><p className="font-medium text-destructive">{deleteTarget.name}</p><p className="mt-1 text-xs text-muted-foreground">{deleteTarget.vmName} · {formatBytes(deleteTarget.totalBytes)} · {deleteTarget.diskCount} 块磁盘</p></div>
-          <Label htmlFor="backup-delete-name">输入备份名称确认</Label>
+          <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm"><p className="font-medium text-destructive">{deleteTarget.name}</p><p className="mt-1 text-xs text-muted-foreground">{i18nT("backups.m-a023ffb2", { p0: (deleteTarget.vmName), p1: (formatBytes(deleteTarget.totalBytes)), p2: (deleteTarget.diskCount) })}</p></div>
+          <Label htmlFor="backup-delete-name">{i18nT("backups.m-6195e657")}</Label>
           <Input id="backup-delete-name" data-testid="backup-delete-name" value={deleteConfirm} onChange={(event) => setDeleteConfirm(event.target.value)} autoComplete="off" />
         </div> : null}
       </Modal>

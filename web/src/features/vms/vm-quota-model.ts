@@ -1,5 +1,6 @@
 import type { VMResourceQuota } from "@/api/types";
 
+import { i18nT } from "@/i18n";
 export type QuotaFormState = {
   cpuShares: string;
   cpuQuota: string;
@@ -35,7 +36,7 @@ export function validateVMQuota(form: QuotaFormState, memoryMiB: number): { inpu
   const values = Object.fromEntries(Object.entries(form).map(([key, value]) => [key, value.trim()])) as QuotaFormState;
   for (const [name, value] of Object.entries(values)) {
     if (value && (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)))) {
-      return { error: `${quotaFieldLabel(name)}必须是非负安全整数。` };
+      return { error: i18nT("vms.m-056d0139", { p0: (quotaFieldLabel(name)) }) };
     }
   }
   const cpuShares = numberValue(values.cpuShares);
@@ -43,12 +44,12 @@ export function validateVMQuota(form: QuotaFormState, memoryMiB: number): { inpu
   let cpuPeriod = numberValue(values.cpuPeriod);
   const hard = numberValue(values.memoryHardLimitMiB);
   const soft = numberValue(values.memorySoftLimitMiB);
-  if (cpuShares !== 0 && (cpuShares < 2 || cpuShares > 262_144)) return { error: "CPU shares 必须在 2 到 262144 之间。" };
-  if (cpuQuota === 0 && cpuPeriod !== 0) return { error: "设置 CPU period 时必须同时设置 CPU quota。" };
+  if (cpuShares !== 0 && (cpuShares < 2 || cpuShares > 262_144)) return { error: i18nT("vms.m-6e979e51") };
+  if (cpuQuota === 0 && cpuPeriod !== 0) return { error: i18nT("vms.m-dc283fd5") };
   if (cpuQuota > 0 && cpuPeriod === 0) cpuPeriod = 100_000;
-  if (cpuPeriod !== 0 && (cpuPeriod < 1_000 || cpuPeriod > 1_000_000)) return { error: "CPU period 必须在 1000 到 1000000 微秒之间。" };
-  if (hard > 0 && hard < memoryMiB) return { error: `内存硬限制不能低于当前 ${memoryMiB} MiB。` };
-  if (hard > 0 && soft > hard) return { error: "内存软限制不能超过硬限制。" };
+  if (cpuPeriod !== 0 && (cpuPeriod < 1_000 || cpuPeriod > 1_000_000)) return { error: i18nT("vms.m-b7725b86") };
+  if (hard > 0 && hard < memoryMiB) return { error: i18nT("vms.m-ed79465d", { p0: (memoryMiB) }) };
+  if (hard > 0 && soft > hard) return { error: i18nT("vms.m-087e6322") };
   return {
     input: {
       cpuShares,
@@ -61,13 +62,13 @@ export function validateVMQuota(form: QuotaFormState, memoryMiB: number): { inpu
 }
 
 export function quotaSummary(quota?: VMResourceQuota) {
-  if (!quota) return "未设置";
+  if (!quota) return i18nT("vms.m-55a04b58");
   const parts: string[] = [];
   if (quota.cpuShares) parts.push(`shares ${quota.cpuShares}`);
   if (quota.cpuQuota) parts.push(`${quota.cpuQuota}/${quota.cpuPeriod || 100_000} µs`);
-  if (quota.memoryHardLimitMiB) parts.push(`硬限制 ${quota.memoryHardLimitMiB} MiB`);
-  if (quota.memorySoftLimitMiB) parts.push(`软限制 ${quota.memorySoftLimitMiB} MiB`);
-  return parts.length ? parts.join(" · ") : "未设置";
+  if (quota.memoryHardLimitMiB) parts.push(i18nT("vms.m-f050e9ca", { p0: (quota.memoryHardLimitMiB) }));
+  if (quota.memorySoftLimitMiB) parts.push(i18nT("vms.m-02400744", { p0: (quota.memorySoftLimitMiB) }));
+  return parts.length ? parts.join(" · ") : i18nT("vms.m-55a04b58");
 }
 
 function numberValue(value: string) {
@@ -79,8 +80,8 @@ function quotaFieldLabel(name: string) {
     case "cpuShares": return "CPU shares ";
     case "cpuQuota": return "CPU quota ";
     case "cpuPeriod": return "CPU period ";
-    case "memoryHardLimitMiB": return "内存硬限制 ";
-    case "memorySoftLimitMiB": return "内存软限制 ";
-    default: return "资源配额 ";
+    case "memoryHardLimitMiB": return i18nT("vms.m-50b160f0");
+    case "memorySoftLimitMiB": return i18nT("vms.m-7de9a775");
+    default: return i18nT("vms.m-035e84c1");
   }
 }

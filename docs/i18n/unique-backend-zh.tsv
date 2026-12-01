@@ -1,0 +1,462 @@
+text	count	features	files	first_location
+虚拟网络	10	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1819
+写入数据面操作日志失败	8	backend-message	internal/modules/backups/app/operations.go,internal/modules/backups/app/schedules.go,internal/modules/backups/app/service.go,internal/modules/storage/app/service.go,internal/modules/vms/app/clone.go,internal/modules/vms/app/disk_migrate.go,internal/modules/vms/app/import.go	internal/modules/backups/app/operations.go:219
+网络 MTU	7	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1755
+DHCPv6 服务	5	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1766
+IPv6 网关	5	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1776
+RA 服务	5	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1769
+存储池	5	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1410
+虚拟机已启动	5	demo-data,event	internal/platform/libvirt/demo.go,internal/platform/libvirt/events.go	internal/platform/libvirt/demo.go:729
+运行态配置漂移	5	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1779
+IPv6 DNS 服务	4	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:300
+NAT66 防火墙规则	4	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1773
+存储卷	4	demo-data	internal/platform/libvirt/demo.go,internal/platform/libvirt/demo_images.go	internal/platform/libvirt/demo_images.go:85
+已创建	4	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1320
+已删除	4	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1360
+桥接口	4	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1752
+转发策略	4	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1760
+IPv6 兼容性	3	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:170
+入站端口转发	3	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:87
+备份完成	3	backend-message,demo-data	internal/platform/libvirt/backup.go,internal/platform/libvirt/demo.go	internal/platform/libvirt/backup.go:248
+备份虚拟机失败	3	backend-message	internal/modules/backups/app/service.go,internal/modules/vms/app/backup.go	internal/modules/backups/app/service.go:386
+宿主机 IPv6 出网	3	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:328
+导入已取消	3	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:250
+正在复制磁盘 %d/%d	3	backend-message,demo-data	internal/platform/libvirt/backup.go,internal/platform/libvirt/clone.go,internal/platform/libvirt/demo.go	internal/platform/libvirt/backup.go:183
+磁盘	3	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:448
+虚拟机	3	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1039
+虚拟机已暂停	3	demo-data,event	internal/platform/libvirt/demo.go,internal/platform/libvirt/events.go	internal/platform/libvirt/demo.go:2228
+DHCPv6 地址池	2	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:244
+IPv6 NAT 转发	2	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1772
+IPv6 地址分配	2	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:237
+PCI/USB 设备	2	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:617
+VirtMgr 进程在任务完成前退出	2	backend-message,demo-data	internal/bootstrap/demo_tasks.go,internal/platform/sqlite/tasks.go	internal/bootstrap/demo_tasks.go:39
+从备份恢复虚拟机失败	2	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:244
+保留清理失败:	2	backend-message	internal/modules/backups/app/schedules.go,internal/modules/snapshotpolicies/app/service.go	internal/modules/backups/app/schedules.go:349
+克隆完成	2	backend-message,demo-data	internal/platform/libvirt/clone.go,internal/platform/libvirt/demo.go	internal/platform/libvirt/clone.go:132
+克隆虚拟机失败	2	backend-message	internal/modules/vms/app/clone.go	internal/modules/vms/app/clone.go:100
+关机后可为持久域补充 QGA 通道；新建虚拟机默认会挂载该通道。	2	backend-message,demo-data	internal/platform/libvirt/demo_guest_agent.go,internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/demo_guest_agent.go:39
+准备备份 %s	2	backend-message	internal/modules/backups/app/service.go,internal/modules/vms/app/backup.go	internal/modules/backups/app/service.go:296
+后端服务暂不可用	2	api-error,backend-message	internal/modules/vms/app/batch.go,internal/platform/httpx/httpx.go	internal/modules/vms/app/batch.go:104
+回滚快照	2	backend-message,demo-data	internal/bootstrap/demo_tasks.go,internal/modules/vms/app/service.go	internal/bootstrap/demo_tasks.go:34
+备份	2	backend-message	internal/modules/backups/app/service.go,internal/modules/vms/app/backup.go	internal/modules/backups/app/service.go:261
+备份完成但审计写入失败	2	backend-message	internal/modules/backups/app/service.go,internal/modules/vms/app/backup.go	internal/modules/backups/app/service.go:449
+备份校验失败，请查看产物检查结果	2	backend-message,demo-data	internal/platform/libvirt/backup.go,internal/platform/libvirt/demo.go	internal/platform/libvirt/backup.go:312
+备份清单、配置和磁盘产物完整	2	backend-message,demo-data	internal/platform/libvirt/backup.go,internal/platform/libvirt/demo.go	internal/platform/libvirt/backup.go:308
+备份磁盘容量小于清单记录	2	backend-message,demo-data	internal/platform/libvirt/backup.go,internal/platform/libvirt/demo.go	internal/platform/libvirt/backup.go:580
+复制导入磁盘失败	2	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:266
+外部桥接网络使用上游转发策略。	2	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1760
+存储卷上传完成	2	backend-message,demo-data	internal/bootstrap/demo_tasks.go,internal/modules/storage/app/service.go	internal/bootstrap/demo_tasks.go:29
+存储卷转换失败	2	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:657
+定时备份失败	2	backend-message	internal/modules/backups/app/schedules.go	internal/modules/backups/app/schedules.go:256
+宿主防火墙	2	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:293
+已停止	2	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1436
+已启动	2	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1430
+已移除	2	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:511
+已附加	2	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:488
+当前虚拟机状态不允许执行该操作	2	api-error,backend-message	internal/modules/vms/app/batch.go,internal/platform/httpx/httpx.go	internal/modules/vms/app/batch.go:100
+快照	2	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1320
+恢复完成	2	backend-message,demo-data	internal/platform/libvirt/backup.go,internal/platform/libvirt/demo.go	internal/platform/libvirt/backup.go:515
+持久配置与 libvirt 运行态一致。	2	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1779
+数据库已通过完整性校验，重启 VirtMgr 后生效	2	backend-message	internal/platform/sqlite/restore.go	internal/platform/sqlite/restore.go:113
+服务重启，任务已中断	2	backend-message,demo-data	internal/bootstrap/demo_tasks.go,internal/platform/sqlite/tasks.go	internal/bootstrap/demo_tasks.go:39
+检查失败服务的 systemd 日志，确认依赖、配置和端口冲突。	2	backend-message,demo-data	internal/platform/libvirt/demo_guest_agent.go,internal/platform/libvirt/guest_agent_ops.go	internal/platform/libvirt/demo_guest_agent.go:327
+正在写入备份清单	2	backend-message,demo-data	internal/platform/libvirt/backup.go,internal/platform/libvirt/demo.go	internal/platform/libvirt/backup.go:234
+正在写入虚拟机配置	2	backend-message,demo-data	internal/platform/libvirt/backup.go,internal/platform/libvirt/demo.go	internal/platform/libvirt/backup.go:203
+正在创建空白系统盘	2	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:95
+正在复制磁盘到目标存储池	2	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:93
+正在检查源虚拟机	2	backend-message	internal/platform/libvirt/backup.go,internal/platform/libvirt/clone.go	internal/platform/libvirt/backup.go:46
+目标卷不存在，无需回收	2	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:563
+磁盘跨池迁移失败	2	backend-message	internal/modules/vms/app/disk_migrate.go	internal/modules/vms/app/disk_migrate.go:120
+网卡	2	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:538
+网络未配置 IPv6。	2	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:237
+网络状态	2	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:159
+虚拟机 %s 备份完成	2	backend-message	internal/modules/backups/app/service.go,internal/modules/vms/app/backup.go	internal/modules/backups/app/service.go:454
+虚拟机定义已删除	2	demo-data,event	internal/platform/libvirt/demo.go,internal/platform/libvirt/events.go	internal/platform/libvirt/demo.go:1278
+虚拟机已定义	2	demo-data,event	internal/platform/libvirt/demo.go,internal/platform/libvirt/events.go	internal/platform/libvirt/demo.go:727
+虚拟机已恢复运行	2	demo-data,event	internal/platform/libvirt/demo.go,internal/platform/libvirt/events.go	internal/platform/libvirt/demo.go:2230
+虚拟机状态发生变化	2	demo-data,event	internal/platform/libvirt/demo.go,internal/platform/libvirt/events.go	internal/platform/libvirt/demo.go:2219
+虚拟机配置中没有 org.qemu.guest_agent.0 通道	2	backend-message,demo-data	internal/platform/libvirt/demo_guest_agent.go,internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/demo_guest_agent.go:37
+配置 SHA-256 与备份清单不一致	2	backend-message,demo-data	internal/platform/libvirt/backup.go,internal/platform/libvirt/demo.go	internal/platform/libvirt/backup.go:558
+配置已更新	2	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1955
+配置警告	2	demo-data,network-diagnostics	internal/platform/libvirt/demo.go,internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/demo.go:1781
+链接克隆展平失败	2	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:829
+，原数据库备份为	1	backend-message	internal/platform/sqlite/restore.go	internal/platform/sqlite/restore.go:226
+。请停止并重新启动网络以应用持久配置。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:344
+。请授予服务 CAP_NET_ADMIN，或从宿主机运行 IPv6 兼容性检查。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:290
+。请确认 nft 可用且服务具有 CAP_NET_ADMIN。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:87
+（任务	1	backend-message	internal/platform/dataplane/lock.go	internal/platform/dataplane/lock.go:89
+%d 台虚拟机处于异常状态	1	backend-message	internal/modules/host/app/service.go	internal/modules/host/app/service.go:115
+%s 中未找到 %s 的 IPv6 masquerade 规则；IPv6 客户端可能无法出网。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:295
+%s 已包含 %s 的 IPv6 masquerade 规则。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:293
+%w: 重新校验仍未通过，资源继续保持阻塞：%s	1	backend-message	internal/modules/dataplane/app/recovery.go	internal/modules/dataplane/app/recovery.go:215
+Agent 已连接，但部分信息读取失败；可刷新重试或检查客户机负载。	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:328
+Agent 未响应；请在客户机内安装并启动 qemu-guest-agent，并确认 virtio-serial 驱动已加载。	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:461
+Agent 返回了无法识别的 guest-info 响应，请检查 qemu-guest-agent 版本。	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:239
+DHCPv6 模式缺少可用的地址范围。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:244
+DHCPv6 模式缺少地址范围，IPv6 静态主机和有状态客户端无法分配地址。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:722
+DHCPv6 范围 %s - %s，当前租约 %d 条。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:246
+DNS 上游服务器不一致	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:702
+DNS 域 %s，上游服务器 %s；网络 DNS 服务可访问。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:302
+DNS 域运行态 %s、持久态 %s	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:699
+dpkg 输出超过读取上限，已截断。	1	backend-message	internal/platform/libvirt/guest_agent_packages.go	internal/platform/libvirt/guest_agent_packages.go:91
+Guest Agent 动作已完成	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:248
+Guest Agent 尚未完成同步；请稍后刷新或重启客户机代理服务。	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:455
+Guest Agent 已恢复连接	1	backend-message	internal/bootstrap/app.go	internal/bootstrap/app.go:377
+Guest Agent 无响应；请检查客户机 qemu-guest-agent 服务、virtio-serial 驱动和客户机负载。	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:453
+Guest Agent 连续健康检查失败	1	backend-message	internal/bootstrap/app.go	internal/bootstrap/app.go:373
+IPv4 转发	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:226
+IPv4/IPv6 地址、DHCP 地址池或静态主机不一致	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:708
+IPv6 NAT 需要宿主机 IPv6 转发，但当前 net.ipv6.conf.all.forwarding=0。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:719
+IPv6 出网	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1777
+IPv6 网络 MTU 小于 1280，不符合 IPv6 最小链路 MTU。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:725
+IPv6 转发	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:229
+libvirt %s、dnsmasq %s 低于受支持基线 libvirt %s、dnsmasq %s；请升级后再启用双栈/NAT66。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:173
+libvirt %s、dnsmasq %s 满足受支持基线 libvirt %s、dnsmasq %s。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:175
+libvirt 已启用 IPv6 NAT，guest 流量可由宿主机转换后转发。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:280
+libvirt 网络处于活跃状态。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:159
+NAT 网络已配置 IPv6，但未启用 IPv6 NAT；IPv6 客户端可能无法访问外部网络。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:716
+NAT 网络需要宿主机 IPv4 转发，但 net.ipv4.ip_forward=0。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:226
+NAT 网络需要宿主机 IPv6 转发，但 net.ipv6.conf.all.forwarding=0。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:229
+NAT66 已启用，但宿主机 net.ipv6.conf.all.forwarding=0；请启用 IPv6 转发后重启网络。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:283
+NAT66 开关不一致	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:693
+rpm 输出超过读取上限，已截断。	1	backend-message	internal/platform/libvirt/guest_agent_packages.go	internal/platform/libvirt/guest_agent_packages.go:121
+TLS 私钥文件权限为 %04o，组或其他用户可能读取该文件；建议设置为 0600。	1	backend-message	internal/platform/tlsreload/manager.go	internal/platform/tlsreload/manager.go:89
+Ubuntu 24.04 LTS Cloud Image 演示镜像	1	demo-data	internal/bootstrap/demo_images.go	internal/bootstrap/demo_images.go:19
+UEFI + Secure Boot 基线，预置 cloud-init 初始化脚本。	1	demo-data	internal/bootstrap/demo_templates.go	internal/bootstrap/demo_templates.go:26
+UPDATE backups SET status = 'interrupted', error = '服务重启时备份任务未完成', completed_at = ? WHERE status IN ('running', 'deleting')	1	backend-message	internal/platform/sqlite/backups.go	internal/platform/sqlite/backups.go:375
+VirtMgr 定时快照策略 %s [policy:%d]	1	backend-message	internal/modules/snapshotpolicies/app/service.go	internal/modules/snapshotpolicies/app/service.go:315
+上传内容超过允许的最大大小	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:205
+上传失败	1	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:414
+上次数据面操作需要人工处理后才能继续	1	backend-message	internal/platform/dataplane/lock.go	internal/platform/dataplane/lock.go:104
+不支持自动恢复该操作类型	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:54
+不能修改当前登录账号的角色或状态	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:193
+从备份恢复为新虚拟机后保存初始配置	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:280
+以下代理信息读取失败:	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:326
+任务已取消	1	task-message	internal/modules/tasks/app/service.go	internal/modules/tasks/app/service.go:141
+任务已开始	1	task-message	internal/platform/tasks/recorder.go	internal/platform/tasks/recorder.go:58
+任务执行失败	1	task-message	internal/platform/tasks/recorder.go	internal/platform/tasks/recorder.go:138
+任务被拒绝	1	task-message	internal/platform/tasks/recorder.go	internal/platform/tasks/recorder.go:73
+但测试查询未获得响应，请检查防火墙和上游 DNS。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:307
+使用 RA/SLAAC，不提供有状态 DHCPv6。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:240
+使用宿主机默认	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:302
+修改 CPU 型号与拓扑后保存持久配置	1	backend-message	internal/modules/vms/app/configuration.go	internal/modules/vms/app/configuration.go:170
+修改启动顺序后保存持久配置	1	backend-message	internal/modules/vms/app/configuration.go	internal/modules/vms/app/configuration.go:107
+修改磁盘 I/O 限制后保存持久配置	1	backend-message	internal/modules/vms/app/configuration.go	internal/modules/vms/app/configuration.go:218
+修改网卡型号后保存持久配置	1	backend-message	internal/modules/vms/app/configuration.go	internal/modules/vms/app/configuration.go:323
+修改网卡带宽限制后保存持久配置	1	backend-message	internal/modules/vms/app/configuration.go	internal/modules/vms/app/configuration.go:263
+克隆完成但审计写入失败	1	backend-message	internal/modules/vms/app/clone.go	internal/modules/vms/app/clone.go:130
+克隆恢复日志缺少源虚拟机 UUID	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:75
+克隆恢复日志缺少目标虚拟机名称	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:65
+克隆源磁盘 %s 已不在存储池中	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:108
+克隆目标虚拟机已定义，克隆结果已生效	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:72
+克隆虚拟机	1	backend-message	internal/modules/vms/app/clone.go	internal/modules/vms/app/clone.go:35
+克隆虚拟机后保存初始配置	1	backend-message	internal/modules/vms/app/clone.go	internal/modules/vms/app/clone.go:128
+克隆虚拟机已启动	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:889
+写入客户机文件	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:321
+准备克隆 %s	1	backend-message	internal/modules/vms/app/clone.go	internal/modules/vms/app/clone.go:63
+创建备份记录失败	1	backend-message	internal/modules/backups/app/service.go	internal/modules/backups/app/service.go:319
+创建定时备份记录失败	1	backend-message	internal/modules/backups/app/schedules.go	internal/modules/backups/app/schedules.go:276
+创建快照	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:1413
+创建空白系统盘失败	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:260
+创建虚拟机	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:667
+创建虚拟机后保存初始配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:701
+删除备份产物失败	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:348
+删除快照	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:1478
+卷 %s/%s 仍被虚拟机引用：%s	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:626
+发现新版本，可前往发布页查看说明并安排升级。	1	backend-message	internal/modules/system/app/update.go	internal/modules/system/app/update.go:100
+受控 nftables 表已加载 %d 条 NAT 规则。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:90
+同一资源已有任务执行中	1	task-message	internal/platform/tasks/recorder.go	internal/platform/tasks/recorder.go:73
+向客户机进程发送信号	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:561
+启动时自动采集持久域 XML	1	backend-message	internal/modules/configversions/app/service.go	internal/modules/configversions/app/service.go:139
+启动虚拟机后再探测 Guest Agent。	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:210
+启动虚拟机并确认 qemu-guest-agent 服务已运行。	1	demo-data	internal/platform/libvirt/demo_guest_agent.go	internal/platform/libvirt/demo_guest_agent.go:46
+告警规则 %s %s：%s %.2f %s %.2f	1	backend-message	internal/modules/monitoring/app/service.go	internal/modules/monitoring/app/service.go:723
+回滚到版本 v%d 前的自动备份	1	backend-message	internal/modules/configversions/app/service.go	internal/modules/configversions/app/service.go:277
+回滚快照后保存持久配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:1458
+回滚该快照可能丢失当前状态，请先关闭虚拟机后重试	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:179
+在线备份产物完整，已恢复为成功备份	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:277
+在线备份操作缺少备份 ID	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:286
+备份产物已删除但清理目录失败	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:352
+备份存储池已不存在，无法读取恢复卷清单	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:151
+备份完成但写入目录失败	1	backend-message	internal/modules/backups/app/service.go	internal/modules/backups/app/service.go:442
+备份已删除	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:359
+备份已删除但审计写入失败	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:356
+备份恢复日志缺少备份清单位置	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:146
+备份恢复日志缺少目标池或备份 ID	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:450
+备份恢复日志缺少目标虚拟机名称或目标存储池	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:136
+备份校验未通过	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:153
+备份校验通过	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:160
+备份清单不存在	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1079
+备份清单已不存在，无法推断恢复目标卷	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:159
+备份清单无法解析	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1083
+备份清单无法解析，无法推断恢复目标卷	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:165
+备份磁盘产物不存在	1	backend-message	internal/platform/libvirt/backup.go	internal/platform/libvirt/backup.go:567
+备份磁盘格式与清单记录不一致	1	backend-message	internal/platform/libvirt/backup.go	internal/platform/libvirt/backup.go:584
+失败	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:831
+存储卷仍被虚拟机使用	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:177
+存储卷已转换为 %s	1	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:683
+存储卷转换完成但审计写入失败	1	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:678
+存储池 %s 状态异常（%s）	1	backend-message	internal/modules/host/app/service.go	internal/modules/host/app/service.go:119
+安全校验失败，请刷新页面后重试	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:169
+定义虚拟机失败	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:294
+定时备份	1	backend-message	internal/modules/backups/app/schedules.go	internal/modules/backups/app/schedules.go:221
+定时备份 %s	1	backend-message	internal/modules/backups/app/schedules.go	internal/modules/backups/app/schedules.go:250
+定时备份完成但写入目录失败	1	backend-message	internal/modules/backups/app/schedules.go	internal/modules/backups/app/schedules.go:332
+客户机 SSH 公钥已添加	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:389
+客户机 SSH 公钥已移除	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:384
+客户机代理不可用，或当前代理版本不支持该操作	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:191
+客户机代理已完成关机	1	demo-data	internal/platform/libvirt/demo_guest_agent.go	internal/platform/libvirt/demo_guest_agent.go:119
+客户机代理已完成重启	1	demo-data	internal/platform/libvirt/demo_guest_agent.go	internal/platform/libvirt/demo_guest_agent.go:123
+客户机代理拒绝了请求；请检查 Agent 运行权限或相关策略。	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:459
+客户机已执行 TRIM	1	demo-data	internal/platform/libvirt/demo_guest_agent.go	internal/platform/libvirt/demo_guest_agent.go:127
+客户机文件写入完成	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:321
+客户机文件系统已扩展	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:500
+客户机时间已与宿主机同步	1	demo-data	internal/platform/libvirt/demo_guest_agent.go	internal/platform/libvirt/demo_guest_agent.go:125
+客户机用户密码已重置	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:342
+客户机进程信号已发送	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:561
+宿主机可访问 IPv6 网关 %s。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:323
+宿主机可访问公共 IPv6 测试地址；NAT66 仅承诺客户机出站访问，不提供入站端口映射。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:333
+宿主机无法访问公共 IPv6 测试地址；可能是上游网络不支持 IPv6、DNS/路由被阻断或防火墙未放行。NAT66 入站不在当前产品范围。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:331
+宿主机转发开关满足当前网络模式。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:231
+导入后的虚拟机定义存在，但目标系统盘缺失	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:575
+导入完成但审计写入失败	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:314
+导入目标不能覆盖来源磁盘	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:280
+导入虚拟机	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:66
+导入虚拟机后保存初始配置	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:309
+导入虚拟机失败	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:219
+导入虚拟机目标卷	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:82
+展平存储卷	1	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:725
+崩溃恢复已完成	1	backend-message	internal/modules/dataplane/app/recovery.go	internal/modules/dataplane/app/recovery.go:273
+崩溃恢复返回了未知结果	1	backend-message	internal/modules/dataplane/app/recovery.go	internal/modules/dataplane/app/recovery.go:277
+崩溃恢复需要人工处理	1	backend-message	internal/modules/dataplane/app/recovery.go	internal/modules/dataplane/app/recovery.go:267
+已上传	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1589
+已为虚拟机补充 QEMU Guest Agent 通道	1	demo-data	internal/platform/libvirt/demo_guest_agent.go	internal/platform/libvirt/demo_guest_agent.go:158
+已从备份恢复	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1235
+已从备份恢复虚拟机 %s	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:289
+已从虚拟机移除	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:635
+已删除 DNS 记录	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1872
+已删除静态主机	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1834
+已刷新	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1442
+已发现该网络的 dnsmasq 进程，DHCPv6 服务处于运行状态。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:261
+已发现该网络的 dnsmasq 进程，RA/SLAAC 服务处于运行状态。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:275
+已复制并转换为	1	demo-data	internal/platform/libvirt/demo_images.go	internal/platform/libvirt/demo_images.go:85
+已就绪。	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1752
+已展平	1	demo-data	internal/platform/libvirt/demo_images.go	internal/platform/libvirt/demo_images.go:211
+已扩容	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:395
+已添加 DNS 记录	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1847
+已添加静态主机	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1819
+已直通到虚拟机	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:617
+已迁移到存储池	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:448
+弹出安装 ISO 并切换到硬盘优先启动	1	backend-message	internal/modules/vms/app/xml_edit.go	internal/modules/vms/app/xml_edit.go:146
+当前 Agent 或 QEMU 版本不支持该能力，请升级 qemu-guest-agent。	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:457
+当前 IPv6 前缀	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:295
+当前密码不正确	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:195
+当前来源地址不在管理面允许访问的网络范围内	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:88
+当前构建或发布版本无法比较，请直接查看发布页。	1	backend-message	internal/modules/system/app/update.go	internal/modules/system/app/update.go:95
+当前构建高于最新稳定发布版本。	1	backend-message	internal/modules/system/app/update.go	internal/modules/system/app/update.go:102
+当前版本已是最新稳定发布版本。	1	backend-message	internal/modules/system/app/update.go	internal/modules/system/app/update.go:105
+当前网络不使用有状态 DHCPv6。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:252
+当前网络没有启用的入站端口转发规则。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:92
+当前网络类型不支持修改配置	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:189
+当前虚拟机没有可用的控制台	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:181
+当前访问主机 %s 不在证书 SAN 中；请在证书中加入该地址，或改用稳定 DNS 名称访问。	1	backend-message	internal/platform/tlsreload/manager.go	internal/platform/tlsreload/manager.go:83
+恢复出的虚拟机已定义，备份恢复结果已生效	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:143
+恢复完成但审计写入失败	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:286
+恢复数据库未通过启动前校验：	1	backend-message	internal/platform/sqlite/restore.go	internal/platform/sqlite/restore.go:182
+恢复日志缺少目标存储池或卷名	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:546
+恢复清单损坏	1	backend-message	internal/platform/sqlite/restore.go	internal/platform/sqlite/restore.go:174
+恢复目标磁盘仍被虚拟机引用：	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:256
+恢复虚拟机	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:180
+执行 Guest Agent 动作	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:248
+扩容磁盘	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:988
+扩容磁盘后保存持久配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:1034
+扩展客户机分区与文件系统	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:500
+持久配置 MTU %d，启动后校验桥接口。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:200
+持久配置 MTU %d，桥接口实际 MTU %d；重启网络或检查上游配置。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:210
+持久配置与运行态不一致：	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:344
+挂载或替换安装 ISO 并切换为光盘优先启动	1	backend-message	internal/modules/vms/app/xml_edit.go	internal/modules/vms/app/xml_edit.go:97
+指标恢复正常	1	backend-message	internal/modules/monitoring/app/service.go	internal/modules/monitoring/app/service.go:719
+指标超过阈值	1	backend-message	internal/modules/monitoring/app/service.go	internal/modules/monitoring/app/service.go:721
+控制台凭证无效或已过期，请重新打开控制台	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:183
+操作失败，请稍后重试	1	backend-message	internal/modules/vms/app/batch.go	internal/modules/vms/app/batch.go:108
+操作完成但审计写入失败	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:844
+数据库恢复已应用	1	backend-message	internal/platform/sqlite/restore.go	internal/platform/sqlite/restore.go:223
+数据面操作崩溃恢复失败	1	backend-message	internal/modules/dataplane/app/recovery.go	internal/modules/dataplane/app/recovery.go:334
+数据面操作崩溃恢复完成	1	backend-message	internal/modules/dataplane/app/recovery.go	internal/modules/dataplane/app/recovery.go:329
+数据面操作崩溃恢复需人工处理	1	backend-message	internal/modules/dataplane/app/recovery.go	internal/modules/dataplane/app/recovery.go:332
+无（等待 RA/DHCPv6）	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:193
+无法从宿主机 ping 通 IPv6 网关 %s，请检查桥接口和 RA 地址。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:321
+无法完整识别 libvirt 或 dnsmasq 版本；商用部署应确保 libvirt >= 8.0.0、dnsmasq >= 2.85，并通过发布兼容矩阵。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:170
+无法找到桥接口	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:184
+无法比较持久配置与运行态配置：	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:341
+无法解析 guest-info 响应:	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:237
+无法读取	1	backend-message	internal/platform/libvirt/guest_agent_ops.go	internal/platform/libvirt/guest_agent_ops.go:435
+无法读取 apt 可升级列表；仅返回已安装软件包。	1	backend-message	internal/platform/libvirt/guest_agent_packages.go	internal/platform/libvirt/guest_agent_packages.go:103
+无法读取 dnf/yum 可升级列表；仅返回已安装软件包。	1	backend-message	internal/platform/libvirt/guest_agent_packages.go	internal/platform/libvirt/guest_agent_packages.go:153
+无法读取 zypper 可升级列表；仅返回已安装软件包。	1	backend-message	internal/platform/libvirt/guest_agent_packages.go	internal/platform/libvirt/guest_agent_packages.go:134
+无法读取内核日志:	1	backend-message	internal/platform/libvirt/guest_agent_ops.go	internal/platform/libvirt/guest_agent_ops.go:396
+无法读取受控 nftables 规则：	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:87
+无法读取失败服务:	1	backend-message	internal/platform/libvirt/guest_agent_ops.go	internal/platform/libvirt/guest_agent_ops.go:383
+无法读取宿主防火墙规则：	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:290
+无法读取桥接口 MTU；请确认桥接口仍存在且诊断进程有权限读取网络接口。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:207
+无法读取系统错误日志:	1	backend-message	internal/platform/libvirt/guest_agent_ops.go	internal/platform/libvirt/guest_agent_ops.go:406
+日志:	1	backend-message	internal/platform/libvirt/guest_agent_ops.go	internal/platform/libvirt/guest_agent_ops.go:435
+暂时无法连接更新服务，请稍后重试。	1	backend-message	internal/modules/system/app/update.go	internal/modules/system/app/update.go:51
+更新 CPU 与内存配额后保存持久配置	1	backend-message	internal/modules/vms/app/configuration.go	internal/modules/vms/app/configuration.go:456
+更新 CPU 亲和性、NUMA 或 HugePages 后保存持久配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:943
+更新 RNG 与 watchdog 后保存持久配置	1	backend-message	internal/modules/vms/app/configuration.go	internal/modules/vms/app/configuration.go:510
+更新备份删除状态失败	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:320
+服务内部错误	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:209
+未发现可用的网络 DNS 服务；请确认 dnsmasq 运行且 DNS domain/forwarder 配置有效。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:300
+未发现失败的 systemd 服务、OOM 或错误级系统日志。	1	backend-message	internal/platform/libvirt/guest_agent_ops.go	internal/platform/libvirt/guest_agent_ops.go:860
+未发现需要回收的恢复磁盘	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:259
+未固定 MTU，启动后使用 libvirt/上游默认值。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:202
+未固定 MTU，桥接口使用 %d。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:215
+未固定 MTU，演示桥接口使用上游默认值。	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1757
+未完成克隆的孤立磁盘已回收	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:101
+未完成备份恢复的孤立磁盘已回收	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:171
+未完成的备份产物已回收	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:281
+未找到 nftables	1	backend-message	internal/platform/libvirt/network_port_forward.go	internal/platform/libvirt/network_port_forward.go:152
+未找到 nftables 或 ip6tables	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:390
+未找到该网络的 dnsmasq/DHCPv6 进程；请重启 libvirt 网络并检查 dnsmasq 日志。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:259
+未找到该网络的 dnsmasq/RA 进程；SLAAC 客户端无法获取前缀和默认路由。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:273
+未生效的目标卷已回收，原对象保持不变	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:610
+未设置	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:302
+校验备份失败	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:136
+校验完成但写入结果失败	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:145
+校验完成但审计写入失败	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:157
+桥接口 %s 已就绪，地址：%s。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:193
+桥接口实际 MTU %d，与网络配置一致。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:213
+桥接口运行态 %s、持久态 %s	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:687
+检测到 OOM 事件，请检查客户机内存压力、进程上限或内存气球配置。	1	backend-message	internal/platform/libvirt/guest_agent_ops.go	internal/platform/libvirt/guest_agent_ops.go:851
+检测到外部域定义变更后自动采集	1	backend-message	internal/bootstrap/app.go	internal/bootstrap/app.go:481
+正在上传	1	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:397
+正在上传 %s	1	backend-message	internal/modules/storage/app/upload_progress.go	internal/modules/storage/app/upload_progress.go:26
+正在保存导入记录	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:308
+正在准备演示磁盘复制	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:815
+正在删除备份产物	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:312
+正在启动克隆虚拟机	1	backend-message	internal/platform/libvirt/clone.go	internal/platform/libvirt/clone.go:121
+正在启动恢复的虚拟机	1	backend-message	internal/platform/libvirt/backup.go	internal/platform/libvirt/backup.go:504
+正在回收在线备份快照链	1	backend-message	internal/platform/libvirt/backup.go	internal/platform/libvirt/backup.go:241
+正在复制	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:865
+正在复制 demo-db-01.qcow2	1	demo-data	internal/bootstrap/demo_tasks.go	internal/bootstrap/demo_tasks.go:24
+正在复制磁盘 %s 到 %s/%s	1	backend-message	internal/modules/vms/app/disk_migrate.go	internal/modules/vms/app/disk_migrate.go:90
+正在定义克隆域	1	backend-message	internal/platform/libvirt/clone.go	internal/platform/libvirt/clone.go:102
+正在定义虚拟机	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:289
+正在将 %s/%s 转换为 %s	1	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:627
+正在展平链接克隆 %s/%s	1	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:799
+正在恢复为新虚拟机 %s	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:208
+正在恢复演示磁盘 %d/%d	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1173
+正在恢复磁盘 %d/%d	1	backend-message	internal/platform/libvirt/backup.go	internal/platform/libvirt/backup.go:449
+正在执行快速校验	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:106
+正在执行深度校验	1	backend-message	internal/modules/backups/app/operations.go	internal/modules/backups/app/operations.go:108
+正在校验备份集	1	backend-message	internal/platform/libvirt/backup.go	internal/platform/libvirt/backup.go:383
+正在检查目标存储池	1	backend-message	internal/platform/libvirt/backup.go	internal/platform/libvirt/backup.go:85
+正在注册克隆域	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:886
+正在生成恢复后的虚拟机定义	1	backend-message	internal/platform/libvirt/backup.go	internal/platform/libvirt/backup.go:489
+正在设置开机自启动	1	backend-message	internal/platform/libvirt/clone.go	internal/platform/libvirt/clone.go:115
+没有执行该操作的权限	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:165
+没有需要回收的目标磁盘	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:203
+测试查询已获得 DNS 响应。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:309
+深度校验通过：产物完整且磁盘容量与格式匹配	1	backend-message	internal/platform/libvirt/backup.go	internal/platform/libvirt/backup.go:317
+添加 PCI/USB 直通设备后保存持久配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:1261
+添加客户机 SSH 公钥	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:388
+源虚拟机已不存在，无法推断克隆目标卷	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:80
+演示 dnsmasq 进程正在发布 RA。	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1769
+演示 dnsmasq 进程正在提供 DHCPv6。	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1766
+演示 IPv6 出网可达；NAT66 仅承诺客户机出站访问。	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1777
+演示 IPv6 网关可达。	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1776
+演示 NAT66 已启用。	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1772
+演示 nftables 已包含 IPv6 masquerade 规则。	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1773
+演示桥接口	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1752
+演示桥接口 MTU %d，与网络配置一致。	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1755
+演示模式没有需要恢复的真实 libvirt 数据面资源	1	demo-data	internal/platform/libvirt/demo_dataplane.go	internal/platform/libvirt/demo_dataplane.go:15
+热移除磁盘后保存持久配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:1128
+热移除网卡后保存持久配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:1211
+热附加磁盘后保存持久配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:1083
+热附加网卡后保存持久配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:1166
+用户名或密码错误	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:161
+登录尝试过于频繁，请稍后再试	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:163
+的备份已删除	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1128
+目标卷仍被其他虚拟机引用：	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:605
+目标存储池剩余容量不足	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:201
+目标存储池已不存在，无需回收	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:551
+目标存储池未运行，无法确认恢复磁盘引用状态	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:225
+目标存储池未运行，无法确认目标卷引用状态	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:568
+目标磁盘已被导入虚拟机引用，导入结果已生效	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:597
+目标磁盘已被虚拟机配置引用，迁移结果已生效	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:594
+磁盘 %s 已迁移到 %s	1	backend-message	internal/modules/vms/app/disk_migrate.go	internal/modules/vms/app/disk_migrate.go:154
+磁盘 %s 当前来源既不是基础卷也不是备份 overlay，无法安全自动恢复	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:365
+磁盘 %s 的在线备份 overlay 缺少基础卷信息	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:349
+磁盘 %s 的备份 overlay 已缺失，但活动配置仍引用 %s，无法安全自动恢复	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:339
+磁盘 %s 缺少基础卷路径，无法自动恢复	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:345
+磁盘迁移完成但审计写入失败	1	backend-message	internal/modules/vms/app/disk_migrate.go	internal/modules/vms/app/disk_migrate.go:149
+移除 PCI/USB 直通设备后保存持久配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:1294
+移除客户机 SSH 公钥	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:383
+管理员手动保存持久域 XML	1	backend-message	internal/modules/vms/app/xml_edit.go	internal/modules/vms/app/xml_edit.go:198
+管理面 TLS 证书将在 %d 天内到期。	1	backend-message	internal/platform/tlsreload/manager.go	internal/platform/tlsreload/manager.go:95
+管理面 TLS 证书已过期。	1	backend-message	internal/platform/tlsreload/manager.go	internal/platform/tlsreload/manager.go:93
+系统当前处于只读模式	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:167
+结合内核与系统错误日志检查驱动、存储和网络设备状态。	1	backend-message	internal/platform/libvirt/guest_agent_ops.go	internal/platform/libvirt/guest_agent_ops.go:854
+网络 MTU 运行态 %d、持久态 %d	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:696
+网络定义中没有桥接口名称。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:180
+网络尚未启动，DHCPv6、RA 和静态租约不会生效。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:161
+网络当前没有连接端口，IPv6 网关 %s 将在客户机接入后完成邻居发现。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:319
+网络当前没有连接端口，待客户机接入后再完成本地查询探测。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:305
+网络未同时处于活跃和持久状态，不适用漂移检查。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:338
+网络未激活，DHCPv6 服务不会启动。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:255
+网络未激活，RA 不会发布。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:269
+网络未激活，未执行出网探测。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:328
+网络未激活，未执行网关探测。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:315
+网络未激活；	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:198
+网络正在运行，请先停止网络再修改配置	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:187
+虚拟机 %s 克隆完成	1	backend-message	internal/modules/vms/app/clone.go	internal/modules/vms/app/clone.go:133
+虚拟机 %s 定时备份完成	1	backend-message	internal/modules/backups/app/schedules.go	internal/modules/backups/app/schedules.go:335
+虚拟机 %s 导入完成	1	backend-message	internal/modules/vms/app/import.go	internal/modules/vms/app/import.go:324
+虚拟机 CPU / 内存配置已更新	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:348
+虚拟机 CPU / 内存配额已更新	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:759
+虚拟机 CPU/NUMA/HugePages 配置已更新	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:784
+虚拟机不存在	1	backend-message	internal/modules/vms/app/batch.go	internal/modules/vms/app/batch.go:102
+虚拟机克隆已定义	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:887
+虚拟机发生崩溃	1	event	internal/platform/libvirt/events.go	internal/platform/libvirt/events.go:72
+虚拟机已停机且磁盘 %s 仍引用在线备份 overlay，需要人工完成 block commit	1	backend-message	internal/platform/libvirt/dataplane_recovery.go	internal/platform/libvirt/dataplane_recovery.go:356
+虚拟机已停止	1	event	internal/platform/libvirt/events.go	internal/platform/libvirt/events.go:68
+虚拟机已关机	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:2224
+虚拟机已回滚到快照	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:1347
+虚拟机已强制下电	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:2232
+虚拟机已进入电源休眠	1	event	internal/platform/libvirt/events.go	internal/platform/libvirt/events.go:74
+虚拟机已重启	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:2226
+虚拟机开机自启动已启用	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:578
+虚拟机开机自启动已禁用	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:576
+虚拟机异常停止	1	event	internal/platform/libvirt/events.go	internal/platform/libvirt/events.go:66
+虚拟机当前未运行，客户机代理无法响应	1	backend-message	internal/platform/libvirt/guest_agent.go	internal/platform/libvirt/guest_agent.go:208
+虚拟机未运行，或客户机代理尚未启动	1	demo-data	internal/platform/libvirt/demo_guest_agent.go	internal/platform/libvirt/demo_guest_agent.go:44
+虚拟机正在关机	1	event	internal/platform/libvirt/events.go	internal/platform/libvirt/events.go:70
+虚拟机状态已发生变化	1	backend-message	internal/modules/vms/app/batch.go	internal/modules/vms/app/batch.go:106
+虚拟机磁盘	1	demo-data	internal/platform/libvirt/demo.go	internal/platform/libvirt/demo.go:395
+虚拟机配置已更新	1	event	internal/platform/libvirt/events.go	internal/platform/libvirt/events.go:53
+证书热重载失败，服务仍在继续使用上一份有效证书：	1	backend-message	internal/platform/tlsreload/manager.go	internal/platform/tlsreload/manager.go:86
+该串口控制台正在被其他会话使用，请先断开已有会话	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:185
+该文件仅包含虚拟机配置与元数据，不包含磁盘镜像或内存数据。	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:399
+该磁盘不是可扩容的文件型 qcow2/raw 卷，或当前存储后端不支持扩容	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:175
+该资源已有数据面操作正在执行，请等待当前任务完成	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:173
+该资源正在执行%s	1	backend-message	internal/platform/dataplane/lock.go	internal/platform/dataplane/lock.go:87
+该资源的上次数据面操作需要人工处理	1	backend-message	internal/platform/dataplane/lock.go	internal/platform/dataplane/lock.go:81
+请求参数不合法	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:203
+请求的资源不存在	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:197
+调整 CPU 或内存后保存持久配置	1	backend-message	internal/modules/vms/app/service.go	internal/modules/vms/app/service.go:900
+资源状态已发生变化	1	api-error	internal/platform/httpx/httpx.go	internal/platform/httpx/httpx.go:199
+跨池迁移磁盘并切换持久配置引用	1	backend-message	internal/modules/vms/app/disk_migrate.go	internal/modules/vms/app/disk_migrate.go:145
+转发模式运行态 %s、持久态 %s	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:690
+转换存储卷	1	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:554
+软件包列表超过 %d 项，已截断显示。	1	backend-message	internal/platform/libvirt/guest_agent_packages.go	internal/platform/libvirt/guest_agent_packages.go:191
+迁移磁盘	1	backend-message	internal/modules/vms/app/disk_migrate.go	internal/modules/vms/app/disk_migrate.go:41
+通用 Linux 开发机，2 vCPU / 2 GiB，使用默认 NAT 网络。	1	demo-data	internal/bootstrap/demo_templates.go	internal/bootstrap/demo_templates.go:21
+部分固定诊断命令不可用，请确认 systemd/journalctl 已安装且 QGA 有足够权限。	1	backend-message	internal/platform/libvirt/guest_agent_ops.go	internal/platform/libvirt/guest_agent_ops.go:857
+重置客户机用户密码	1	backend-message	internal/modules/guestagent/app/service.go	internal/modules/guestagent/app/service.go:342
+链接克隆卷	1	demo-data	internal/platform/libvirt/demo_images.go	internal/platform/libvirt/demo_images.go:211
+链接克隆展平完成但审计写入失败	1	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:851
+链接克隆已展平为独立卷	1	backend-message	internal/modules/storage/app/service.go	internal/modules/storage/app/service.go:856
+隔离网络不执行宿主转发。	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:223
+静态 DNS A/AAAA 记录不一致	1	network-diagnostics	internal/platform/libvirt/network_diagnostics.go	internal/platform/libvirt/network_diagnostics.go:705
+项目尚未发布稳定版本，可前往 Releases 页面查看后续发布。	1	backend-message	internal/modules/system/app/update.go	internal/modules/system/app/update.go:61

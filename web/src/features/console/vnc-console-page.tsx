@@ -7,6 +7,7 @@ import { useSessionQuery } from "@/features/auth/use-session";
 import { VMConsolePanel } from "@/features/console/vm-console-panel";
 import { useVMQuery } from "@/features/vms/use-vm-query";
 
+import { i18nT } from "@/i18n";
 export function VNCConsolePage({
   uuid,
   initialKind,
@@ -24,9 +25,9 @@ export function VNCConsolePage({
   const viewer = session.data?.user.role === "viewer";
   const canConnect = Boolean(session.data) && !readOnly && !viewer;
   const disabledReason = readOnly
-    ? "只读模式下不能打开可交互控制台"
+    ? i18nT("common.m-7cf16329")
     : viewer
-      ? "当前账号没有控制台权限"
+      ? i18nT("common.m-640f91b1")
       : "";
 
   useEffect(() => {
@@ -34,13 +35,13 @@ export function VNCConsolePage({
   }, [navigate, session.isError]);
 
   useEffect(() => {
-    document.title = `${vm?.name ?? "虚拟机"} · 控制台 · VirtMgr`;
+    document.title = i18nT("console.m-8497e888", { p0: (vm?.name ?? i18nT("common.m-5aeca041")) });
   }, [vm?.name]);
 
   if (!vm) {
     return (
       <div className="grid h-screen place-items-center bg-slate-950 text-sm text-slate-300" role="status">
-        <div className="flex items-center gap-2"><Monitor className="h-4 w-4 animate-pulse" />正在读取虚拟机控制台信息…</div>
+        <div className="flex items-center gap-2"><Monitor className="h-4 w-4 animate-pulse" />{i18nT("console.m-da4be7bc")}</div>
       </div>
     );
   }
@@ -50,7 +51,7 @@ export function VNCConsolePage({
       <header className="flex min-h-14 shrink-0 items-center gap-2 border-b border-slate-800 bg-slate-900 px-3 sm:gap-3 sm:px-4" data-testid="vnc-console-header">
         {!detached ? (
           <Button asChild variant="ghost" size="icon" className="text-slate-200 hover:bg-slate-800 hover:text-white">
-            <Link to="/vms/$uuid" params={{ uuid }} aria-label="返回虚拟机详情"><ArrowLeft className="h-5 w-5" /></Link>
+            <Link to="/vms/$uuid" params={{ uuid }} aria-label={i18nT("console.m-9cd2d480")}><ArrowLeft className="h-5 w-5" /></Link>
           </Button>
         ) : null}
         <div className="min-w-0">
@@ -58,7 +59,7 @@ export function VNCConsolePage({
           <p className="truncate text-[10px] uppercase tracking-[0.16em] text-slate-400">Console · {uuid.slice(0, 8)}</p>
         </div>
         <div className="ml-auto flex items-center gap-2 text-xs text-slate-400">
-          {detached ? <ExternalLink className="h-3.5 w-3.5" /> : <Link to="/vms/$uuid" params={{ uuid }} className="hover:text-white">返回虚拟机详情</Link>}
+          {detached ? <ExternalLink className="h-3.5 w-3.5" /> : <Link to="/vms/$uuid" params={{ uuid }} className="hover:text-white">{i18nT("console.m-9cd2d480")}</Link>}
         </div>
       </header>
       <main className="min-h-0 flex-1">

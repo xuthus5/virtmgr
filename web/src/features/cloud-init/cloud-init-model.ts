@@ -1,5 +1,6 @@
 import { parseDocument, stringify } from "yaml";
 
+import { i18nT } from "@/i18n";
 export const maxCloudInitBytes = 64 << 10;
 
 export type CloudInitNetworkMode = "disabled" | "dhcp" | "static";
@@ -233,18 +234,18 @@ export function parseCloudInitUserData(value: string): CloudInitParseResult {
     draft: { ...emptyCloudInitDraft },
   };
   if (!text) {
-    result.error = "尚未填写 user-data。";
+    result.error = i18nT("cloud-init.m-539d9877");
     return result;
   }
   if (!text.startsWith("#cloud-config")) {
-    result.error = "当前内容不是 #cloud-config 格式，可使用 YAML 源码模式继续编辑脚本或高级配置。";
+    result.error = i18nT("cloud-init.m-6d32c04d");
     return result;
   }
   result.cloudConfig = true;
   const document = parseDocument(text, { prettyErrors: true });
   if (document.errors.length) {
     result.syntaxValid = false;
-    result.error = document.errors[0]?.message ?? "YAML 语法错误。";
+    result.error = document.errors[0]?.message ?? i18nT("cloud-init.m-c4a75745");
     return result;
   }
 
@@ -253,12 +254,12 @@ export function parseCloudInitUserData(value: string): CloudInitParseResult {
     data = document.toJS();
   } catch (cause) {
     result.syntaxValid = false;
-    result.error = cause instanceof Error ? cause.message : "无法解析 YAML。";
+    result.error = cause instanceof Error ? cause.message : i18nT("cloud-init.m-8b0a2b07");
     return result;
   }
   if (data == null) data = {};
   if (!isRecord(data)) {
-    result.error = "cloud-config 顶层必须是 YAML 映射。";
+    result.error = i18nT("cloud-init.m-d6b356b5");
     return result;
   }
 
@@ -269,8 +270,8 @@ export function parseCloudInitUserData(value: string): CloudInitParseResult {
     packageRebootIfRequired: data.package_reboot_if_required === true,
     timezone: stringValue(data.timezone),
     locale: stringValue(data.locale),
-    packages: stringList(data.packages, result.unsupported, "packages 中的复杂条目").join("\n"),
-    runcmd: stringList(data.runcmd, result.unsupported, "runcmd 中的复杂命令").join("\n"),
+    packages: stringList(data.packages, result.unsupported, i18nT("cloud-init.m-c2c62551")).join("\n"),
+    runcmd: stringList(data.runcmd, result.unsupported, i18nT("cloud-init.m-1815ed69")).join("\n"),
   };
 
   for (const key of Object.keys(data)) {
@@ -279,22 +280,22 @@ export function parseCloudInitUserData(value: string): CloudInitParseResult {
 
   if (data.users !== undefined) {
     if (!Array.isArray(data.users)) {
-      result.unsupported.push("users 不是列表");
+      result.unsupported.push(i18nT("cloud-init.m-801dfddb"));
     } else if (data.users.length) {
-      if (data.users.length > 1) result.unsupported.push("多个用户");
+      if (data.users.length > 1) result.unsupported.push(i18nT("cloud-init.m-830d6e05"));
       const user = data.users[0];
       if (isRecord(user)) {
         draft.createUser = true;
         draft.username = stringValue(user.name);
-        if (Array.isArray(user.groups)) draft.groups = stringList(user.groups, result.unsupported, "用户 groups 中的复杂条目").join(", ");
+        if (Array.isArray(user.groups)) draft.groups = stringList(user.groups, result.unsupported, i18nT("cloud-init.m-921c4ece")).join(", ");
         else draft.groups = stringValue(user.groups);
         draft.shell = stringValue(user.shell);
-        draft.sshAuthorizedKeys = stringList(user.ssh_authorized_keys, result.unsupported, "SSH 公钥中的复杂条目").join("\n");
+        draft.sshAuthorizedKeys = stringList(user.ssh_authorized_keys, result.unsupported, i18nT("cloud-init.m-fac068ef")).join("\n");
         for (const key of Object.keys(user)) {
           if (!knownUserFields.has(key)) result.unsupported.push(`users.${key}`);
         }
       } else {
-        result.unsupported.push("users 中的字符串用户");
+        result.unsupported.push(i18nT("cloud-init.m-8ae06741"));
       }
     }
   }
@@ -306,9 +307,9 @@ export function parseCloudInitUserData(value: string): CloudInitParseResult {
 
 export function cloudInitDraftIssues(draft: CloudInitDraft): string[] {
   const issues: string[] = [];
-  if (draft.createUser && !draft.username.trim()) issues.push("启用登录用户后必须填写用户名。");
+  if (draft.createUser && !draft.username.trim()) issues.push(i18nT("cloud-init.m-a01d5f75"));
   if (draft.createUser && draft.username.trim() && !/^[a-z_][a-z0-9_-]*$/i.test(draft.username.trim())) {
-    issues.push("用户名只能包含字母、数字、下划线和短横线，且不能以数字开头。");
+    issues.push(i18nT("cloud-init.m-42f058d2"));
   }
   return issues;
 }
@@ -322,11 +323,11 @@ export function cloudInitCombinedByteLength(userData: string, networkConfig = ""
 }
 
 export function cloudInitValidationError(value: string): string {
-  if (!value.trim()) return "启用 Cloud-init 后必须填写用户数据。";
-  if (cloudInitByteLength(value) > maxCloudInitBytes) return "Cloud-init 用户数据不能超过 64 KiB。";
+  if (!value.trim()) return i18nT("cloud-init.m-25ca1a9e");
+  if (cloudInitByteLength(value) > maxCloudInitBytes) return i18nT("cloud-init.m-6f07b692");
   const parsed = parseCloudInitUserData(value);
   if (!parsed.cloudConfig) return "";
-  if (!parsed.syntaxValid) return `Cloud-init YAML 语法错误：${parsed.error}`;
+  if (!parsed.syntaxValid) return i18nT("cloud-init.m-b163d094", { p0: (parsed.error) });
   const issues = cloudInitDraftIssues(parsed.draft);
   return issues[0] ?? "";
 }
@@ -400,16 +401,16 @@ function dnsIssues(value: string): string[] {
     .map((item) => item.trim())
     .filter(Boolean)
     .filter((item) => parseIP(item) === null)
-    .map((item) => `DNS 地址格式无效：${item}`);
+    .map((item) => i18nT("cloud-init.m-e16bc267", { p0: (item) }));
 }
 
 function mtuIssues(draft: CloudInitNetworkDraft): string[] {
   const text = draft.mtu?.trim() ?? "";
   if (!text) return [];
   const mtu = Number(text);
-  if (!Number.isInteger(mtu) || mtu < 576 || mtu > 9000) return ["MTU 必须是 576 至 9000 之间的整数。"];
+  if (!Number.isInteger(mtu) || mtu < 576 || mtu > 9000) return [i18nT("cloud-init.m-bc4d2928")];
   const hasIPv6 = draft.mode === "static" ? Boolean(draft.ipv6Address.trim()) : (draft.ipv6Mode ?? "dhcpv6") !== "off";
-  if (hasIPv6 && mtu < 1280) return ["启用 IPv6 时 MTU 不能小于 1280。"];
+  if (hasIPv6 && mtu < 1280) return [i18nT("cloud-init.m-721f479e")];
   return [];
 }
 
@@ -427,25 +428,25 @@ function staticFamilyIssues(
   const issues: string[] = [];
   const address = addressText ? parseCIDR(addressText, family) : null;
   if (addressText && !address) {
-    issues.push(`${label} 地址必须使用 CIDR 格式，例如 ${family === 4 ? "192.0.2.10/24" : "2001:db8::10/64"}。`);
+    issues.push(i18nT("cloud-init.m-376d4d1c", { p0: (label), p1: (family === 4 ? "192.0.2.10/24" : "2001:db8::10/64") }));
   }
   const gateway = gatewayText ? parseIP(gatewayText, family) : null;
-  if (gatewayText && !gateway) issues.push(`${label} 网关格式无效。`);
+  if (gatewayText && !gateway) issues.push(i18nT("cloud-init.m-9e689d8d", { p0: (label) }));
   if (!sourceAddress) return issues;
 
   const sourceGateway = parseIP(sourceAddress.address, family);
   if (!sourceGateway) return issues;
   if (address && address.prefix !== sourceAddress.prefix) {
-    issues.push(`${label} 前缀应为 /${sourceAddress.prefix}，与虚拟网络 ${sourceAddress.address}/${sourceAddress.prefix} 保持一致。`);
+    issues.push(i18nT("cloud-init.m-b9fb908a", { p0: (label), p1: (sourceAddress.prefix), p2: (sourceAddress.address), p3: (sourceAddress.prefix) }));
   }
   if (address && !prefixContains(sourceGateway, sourceAddress.prefix, address)) {
-    issues.push(`${label} 地址不在虚拟网络 ${sourceAddress.address}/${sourceAddress.prefix} 内。`);
+    issues.push(i18nT("cloud-init.m-160c249a", { p0: (label), p1: (sourceAddress.address), p2: (sourceAddress.prefix) }));
   }
   if (gateway && !prefixContains(sourceGateway, sourceAddress.prefix, gateway)) {
-    issues.push(`${label} 网关不在虚拟网络 ${sourceAddress.address}/${sourceAddress.prefix} 内。`);
+    issues.push(i18nT("cloud-init.m-3e682dd8", { p0: (label), p1: (sourceAddress.address), p2: (sourceAddress.prefix) }));
   }
   if (gateway && gateway.value !== sourceGateway.value) {
-    issues.push(`${label} 网关应为虚拟网络网关 ${sourceAddress.address}。`);
+    issues.push(i18nT("cloud-init.m-9958cbe0", { p0: (label), p1: (sourceAddress.address) }));
   }
   return issues;
 }
@@ -459,21 +460,21 @@ export function cloudInitNetworkIssues(draft: CloudInitNetworkDraft, source?: Cl
   if (draft.mode === "dhcp") {
     const ipv4Mode = draft.ipv4Mode ?? "dhcp";
     const ipv6Mode = draft.ipv6Mode ?? "dhcpv6";
-    if (ipv4Mode === "off" && ipv6Mode === "off") issues.push("自动配置至少需要启用 IPv4 DHCP、IPv6 DHCPv6 或 IPv6 SLAAC 之一。");
+    if (ipv4Mode === "off" && ipv6Mode === "off") issues.push(i18nT("cloud-init.m-f8383f19"));
     if (ipv4Mode === "dhcp" && source?.addresses.length && (!sourceIPv4 || (!sourceIPv4.dhcpEnabled && !sourceIPv4.dhcpStart))) {
-      issues.push("当前虚拟网络没有启用 IPv4 DHCP。");
+      issues.push(i18nT("cloud-init.m-da3174db"));
     }
-    if (ipv6Mode !== "off" && source?.addresses.length && !sourceIPv6) issues.push("当前虚拟网络没有配置 IPv6。");
-    if (ipv6Mode === "dhcpv6" && sourceIPv6?.ipv6Mode === "slaac") issues.push("当前虚拟网络仅启用 IPv6 SLAAC，请将 IPv6 自动配置切换为 SLAAC。");
+    if (ipv6Mode !== "off" && source?.addresses.length && !sourceIPv6) issues.push(i18nT("cloud-init.m-c95aebee"));
+    if (ipv6Mode === "dhcpv6" && sourceIPv6?.ipv6Mode === "slaac") issues.push(i18nT("cloud-init.m-b352ca4e"));
     issues.push(...dnsIssues(draft.dnsServers));
     return issues;
   }
   if (draft.mode !== "static") return issues;
-  if (!ipv4 && !ipv6) issues.push("静态网络至少需要填写一个 IPv4 或 IPv6 地址，格式为地址/前缀。");
+  if (!ipv4 && !ipv6) issues.push(i18nT("cloud-init.m-10ac8857"));
   issues.push(...staticFamilyIssues(ipv4, draft.ipv4Gateway.trim(), 4, sourceIPv4));
   issues.push(...staticFamilyIssues(ipv6, draft.ipv6Gateway.trim(), 6, sourceIPv6));
-  if (source?.addresses.length && ipv4 && !sourceIPv4) issues.push("当前虚拟网络没有配置 IPv4 子网。");
-  if (source?.addresses.length && ipv6 && !sourceIPv6) issues.push("当前虚拟网络没有配置 IPv6 子网。");
+  if (source?.addresses.length && ipv4 && !sourceIPv4) issues.push(i18nT("cloud-init.m-35908e4f"));
+  if (source?.addresses.length && ipv6 && !sourceIPv6) issues.push(i18nT("cloud-init.m-e0ab0035"));
   issues.push(...dnsIssues(draft.dnsServers));
   return issues;
 }
@@ -520,7 +521,7 @@ export function parseNetworkConfig(value: string): CloudInitNetworkParseResult {
   const document = parseDocument(text, { prettyErrors: true });
   if (document.errors.length) {
     result.syntaxValid = false;
-    result.error = document.errors[0]?.message ?? "YAML 语法错误。";
+    result.error = document.errors[0]?.message ?? i18nT("cloud-init.m-c4a75745");
     return result;
   }
   let data: unknown;
@@ -528,22 +529,22 @@ export function parseNetworkConfig(value: string): CloudInitNetworkParseResult {
     data = document.toJS();
   } catch (cause) {
     result.syntaxValid = false;
-    result.error = cause instanceof Error ? cause.message : "无法解析 YAML。";
+    result.error = cause instanceof Error ? cause.message : i18nT("cloud-init.m-8b0a2b07");
     return result;
   }
   if (!isRecord(data) || data.version !== 2 || !isRecord(data.ethernets)) {
-    result.error = "network-config 必须是 Netplan v2，并包含 ethernets 映射。";
+    result.error = i18nT("cloud-init.m-92c2c123");
     return result;
   }
   const interfaces = Object.entries(data.ethernets);
   if (interfaces.length !== 1) {
     result.valid = true;
-    result.error = "可视化编辑器只支持单个以太网接口；当前内容保留在 YAML 中。";
+    result.error = i18nT("cloud-init.m-1c275fac");
     return result;
   }
   const [name, valueForInterface] = interfaces[0]!;
   if (!isRecord(valueForInterface)) {
-    result.error = "以太网接口配置必须是 YAML 映射。";
+    result.error = i18nT("cloud-init.m-22c1fac8");
     return result;
   }
   const draft: CloudInitNetworkDraft = { ...emptyCloudInitNetworkDraft, interface: name };
@@ -551,7 +552,7 @@ export function parseNetworkConfig(value: string): CloudInitNetworkParseResult {
   const unsupported = Object.keys(valueForInterface).filter((key) => !known.has(key));
   if (unsupported.length) {
     result.valid = true;
-    result.error = `network-config 包含高级字段（${unsupported.join("、")}），请在 YAML 中继续编辑。`;
+    result.error = i18nT("cloud-init.m-e4be95d2", { p0: (unsupported.join("、")) });
     return result;
   }
   draft.ipv4Mode = valueForInterface.dhcp4 === true ? "dhcp" : "off";
@@ -593,7 +594,7 @@ export function parseNetworkConfig(value: string): CloudInitNetworkParseResult {
 export function cloudInitNetworkConfigIssues(value: string, source?: CloudInitNetworkSource): string[] {
   if (!value.trim()) return [];
   const parsed = parseNetworkConfig(value);
-  if (!parsed.syntaxValid) return [`network-config YAML 语法错误：${parsed.error}`];
+  if (!parsed.syntaxValid) return [i18nT("cloud-init.m-7e578b9e", { p0: (parsed.error) })];
   if (!parsed.valid) return [parsed.error];
   if (!parsed.visualizable) return [];
   return cloudInitNetworkIssues(parsed.draft, source);
@@ -603,7 +604,7 @@ export function cloudInitBundleValidationError(userData: string, networkConfig =
   const userDataError = cloudInitValidationError(userData);
   if (userDataError) return userDataError;
   if (cloudInitCombinedByteLength(userData, networkConfig, vendorData) > maxCloudInitBytes) {
-    return "Cloud-init user-data、network-config 与 vendor-data 总计不能超过 64 KiB。";
+    return i18nT("cloud-init.m-77e02508");
   }
   const networkError = cloudInitNetworkConfigIssues(networkConfig, source)[0];
   if (networkError) return networkError;

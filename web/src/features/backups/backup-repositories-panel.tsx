@@ -16,6 +16,7 @@ import { actionReason, errorText, formatBytes, formatTime, type BackupNotice } f
 import { useStoragePoolsQuery } from "@/features/storage/use-storage-query";
 import { queryKeys } from "@/lib/query-keys";
 
+import { i18nT, punctuation } from "@/i18n";
 export function RepositoriesPanel({ role, readOnly, onNotice }: {
   role: Role | undefined;
   readOnly: boolean;
@@ -63,10 +64,10 @@ export function RepositoriesPanel({ role, readOnly, onNotice }: {
       await mutation.mutateAsync(form);
       setFormOpen(false);
       await refresh();
-      onNotice({ tone: "success", text: editing ? "备份存储库已更新。" : "备份存储库已创建。" });
+      onNotice({ tone: "success", text: editing ? i18nT("backups.m-52015247") : i18nT("backups.m-946f826d") });
     } catch (cause) {
-      setError(errorText(cause, "保存备份存储库失败"));
-      onNotice({ tone: "error", text: errorText(cause, "保存备份存储库失败") });
+      setError(errorText(cause, i18nT("backups.m-0d3a6124")));
+      onNotice({ tone: "error", text: errorText(cause, i18nT("backups.m-0d3a6124")) });
     }
   }
 
@@ -76,9 +77,9 @@ export function RepositoriesPanel({ role, readOnly, onNotice }: {
       await deleteMutation.mutateAsync(deleteTarget.id);
       setDeleteTarget(null);
       await refresh();
-      onNotice({ tone: "success", text: "备份存储库已删除。" });
+      onNotice({ tone: "success", text: i18nT("backups.m-cd1df887") });
     } catch (cause) {
-      onNotice({ tone: "error", text: errorText(cause, "删除备份存储库失败") });
+      onNotice({ tone: "error", text: errorText(cause, i18nT("backups.m-a1dc6b8b")) });
       setDeleteTarget(null);
     }
   }
@@ -89,23 +90,23 @@ export function RepositoriesPanel({ role, readOnly, onNotice }: {
 
   return <>
     <Card>
-      <CardHeader><div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"><div><CardTitle>备份存储库</CardTitle><CardDescription>首期仅支持活跃的 libvirt 存储池。建议使用独立磁盘或独立 NFS 目录，不与虚拟机主磁盘共用。</CardDescription></div><Button size="sm" data-testid="backup-repository-create" disabled={Boolean(disabledReason)} title={disabledReason || "添加备份存储库"} onClick={openCreate}><Plus className="h-4 w-4" />添加存储库</Button></div></CardHeader>
+      <CardHeader><div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"><div><CardTitle>{i18nT("common.m-5fcc0b13")}</CardTitle><CardDescription>{i18nT("backups.m-8895fca8")}</CardDescription></div><Button size="sm" data-testid="backup-repository-create" disabled={Boolean(disabledReason)} title={disabledReason || i18nT("common.m-490f427b")} onClick={openCreate}><Plus className="h-4 w-4" />{i18nT("backups.m-ae6728b1")}</Button></div></CardHeader>
       <CardContent className="p-0">
-        {repositories.isLoading ? <LoadingState label="正在读取备份存储库" /> : null}
-        {repositories.isError ? <ErrorState className="m-4" message={errorText(repositories.error, "无法读取备份存储库")} onRetry={() => void repositories.refetch()} /> : null}
-        {!repositories.isLoading && !repositories.isError && items.length === 0 ? <div className="px-5 py-16 text-center" data-testid="backup-repositories-empty"><Database className="mx-auto h-8 w-8 text-muted-foreground" /><p className="mt-3 font-medium">没有可用的备份存储库</p><p className="mt-1 text-sm text-muted-foreground">先创建并启动 libvirt 存储池，再添加为备份存储库。</p></div> : null}
-        {items.length ? <Table className="min-w-[760px]"><TableHeader><TableRow><TableHead>名称</TableHead><TableHead>类型</TableHead><TableHead>libvirt 存储池</TableHead><TableHead>默认</TableHead><TableHead>更新时间</TableHead><TableHead className="text-right">操作</TableHead></TableRow></TableHeader><TableBody>{items.map((repository) => <TableRow key={repository.id} data-testid={`backup-repository-row-${repository.id}`}><TableCell className="font-medium">{repository.name}</TableCell><TableCell><Badge variant="outline">libvirt-pool</Badge></TableCell><TableCell className="font-mono text-xs">{repository.poolName}</TableCell><TableCell>{repository.isDefault ? <Badge variant="success">默认</Badge> : <span className="text-muted-foreground">-</span>}</TableCell><TableCell className="text-xs">{formatTime(repository.updatedAt)}</TableCell><TableCell><div className="flex justify-end gap-1"><Button variant="ghost" size="sm" disabled={Boolean(disabledReason)} title={disabledReason || "编辑存储库"} data-testid={`backup-repository-edit-${repository.id}`} onClick={() => openEdit(repository)}>编辑</Button><Button variant="ghost" size="sm" disabled={Boolean(disabledReason)} title={disabledReason || "删除存储库；仍有关联备份或计划时会被阻止"} data-testid={`backup-repository-delete-${repository.id}`} onClick={() => setDeleteTarget(repository)}><Trash2 className="h-4 w-4" />删除</Button></div></TableCell></TableRow>)}</TableBody></Table> : null}</CardContent>
+        {repositories.isLoading ? <LoadingState label={i18nT("backups.m-e63e357e")} /> : null}
+        {repositories.isError ? <ErrorState className="m-4" message={errorText(repositories.error, i18nT("backups.m-c98c467d"))} onRetry={() => void repositories.refetch()} /> : null}
+        {!repositories.isLoading && !repositories.isError && items.length === 0 ? <div className="px-5 py-16 text-center" data-testid="backup-repositories-empty"><Database className="mx-auto h-8 w-8 text-muted-foreground" /><p className="mt-3 font-medium">{i18nT("backups.m-d89d428b")}</p><p className="mt-1 text-sm text-muted-foreground">{i18nT("backups.m-ef93049f")}</p></div> : null}
+        {items.length ? <Table className="min-w-[760px]"><TableHeader><TableRow><TableHead>{i18nT("common.m-1be7ae4f")}</TableHead><TableHead>{i18nT("common.m-e4e46c72")}</TableHead><TableHead>{i18nT("backups.m-a9ea2a9a")}</TableHead><TableHead>{i18nT("common.m-c8d09cf9")}</TableHead><TableHead>{i18nT("common.m-093dea88")}</TableHead><TableHead className="text-right">{i18nT("common.m-f3ea6d34")}</TableHead></TableRow></TableHeader><TableBody>{items.map((repository) => <TableRow key={repository.id} data-testid={`backup-repository-row-${repository.id}`}><TableCell className="font-medium">{repository.name}</TableCell><TableCell><Badge variant="outline">libvirt-pool</Badge></TableCell><TableCell className="font-mono text-xs">{repository.poolName}</TableCell><TableCell>{repository.isDefault ? <Badge variant="success">{i18nT("common.m-c8d09cf9")}</Badge> : <span className="text-muted-foreground">-</span>}</TableCell><TableCell className="text-xs">{formatTime(repository.updatedAt)}</TableCell><TableCell><div className="flex justify-end gap-1"><Button variant="ghost" size="sm" disabled={Boolean(disabledReason)} title={disabledReason || i18nT("backups.m-aadaf6b9")} data-testid={`backup-repository-edit-${repository.id}`} onClick={() => openEdit(repository)}>{i18nT("common.m-a7f814c0")}</Button><Button variant="ghost" size="sm" disabled={Boolean(disabledReason)} title={disabledReason || i18nT("backups.m-4d00f477")} data-testid={`backup-repository-delete-${repository.id}`} onClick={() => setDeleteTarget(repository)}><Trash2 className="h-4 w-4" />{i18nT("common.m-3755f56f")}</Button></div></TableCell></TableRow>)}</TableBody></Table> : null}</CardContent>
     </Card>
-    <Modal open={formOpen} onClose={closeForm} title={editing ? "编辑备份存储库" : "添加备份存储库"} description="只有活跃的 libvirt 存储池可以被添加；存储池名称创建后不可更改。" testId="backup-repository-modal" footer={<><Button variant="ghost" disabled={mutation.isPending} onClick={closeForm}>取消</Button><Button form="backup-repository-form" type="submit" disabled={mutation.isPending}>{mutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}{mutation.isPending ? "正在保存" : editing ? "保存修改" : "添加存储库"}</Button></>}>
+    <Modal open={formOpen} onClose={closeForm} title={editing ? i18nT("backups.m-ec9b528b") : i18nT("common.m-490f427b")} description={i18nT("backups.m-dfb547a8")} testId="backup-repository-modal" footer={<><Button variant="ghost" disabled={mutation.isPending} onClick={closeForm}>{i18nT("common.m-4d0b4688")}</Button><Button form="backup-repository-form" type="submit" disabled={mutation.isPending}>{mutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}{mutation.isPending ? i18nT("backups.m-15127c2c") : editing ? i18nT("common.m-60b4ae90") : i18nT("backups.m-ae6728b1")}</Button></>}>
       <form id="backup-repository-form" className="space-y-4" onSubmit={(event) => void submit(event)}>
-        <div className="space-y-2"><Label htmlFor="repository-name">名称</Label><Input id="repository-name" data-testid="backup-repository-name" value={form.name} maxLength={64} onChange={(event) => setForm({ ...form, name: event.target.value })} /></div>
-        <div className="space-y-2"><Label htmlFor="repository-pool">libvirt 存储池</Label><select id="repository-pool" data-testid="backup-repository-pool" disabled={Boolean(editing)} value={form.poolName} onChange={(event) => setForm({ ...form, poolName: event.target.value })} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm disabled:opacity-60">{editing && !activePools.some((pool) => pool.name === form.poolName) ? <option value={form.poolName}>{form.poolName}</option> : null}{activePools.map((pool) => <option key={pool.name} value={pool.name}>{pool.name} · 可用 {formatBytes(pool.availableBytes)}</option>)}</select></div>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.isDefault} onChange={(event) => setForm({ ...form, isDefault: event.target.checked })} />设为默认备份存储库</label>
+        <div className="space-y-2"><Label htmlFor="repository-name">{i18nT("common.m-1be7ae4f")}</Label><Input id="repository-name" data-testid="backup-repository-name" value={form.name} maxLength={64} onChange={(event) => setForm({ ...form, name: event.target.value })} /></div>
+        <div className="space-y-2"><Label htmlFor="repository-pool">{i18nT("backups.m-a9ea2a9a")}</Label><select id="repository-pool" data-testid="backup-repository-pool" disabled={Boolean(editing)} value={form.poolName} onChange={(event) => setForm({ ...form, poolName: event.target.value })} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm disabled:opacity-60">{editing && !activePools.some((pool) => pool.name === form.poolName) ? <option value={form.poolName}>{form.poolName}</option> : null}{activePools.map((pool) => <option key={pool.name} value={pool.name}>{i18nT("backups.m-1cd72c46", { p0: (pool.name), p1: (formatBytes(pool.availableBytes)) })}</option>)}</select></div>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.isDefault} onChange={(event) => setForm({ ...form, isDefault: event.target.checked })} />{i18nT("backups.m-e8cb7ceb")}</label>
         {error ? <p role="alert" className="text-xs text-destructive">{error}</p> : null}
       </form>
     </Modal>
-    <Modal open={Boolean(deleteTarget)} onClose={() => { if (!deleteMutation.isPending) setDeleteTarget(null); }} title="删除备份存储库" description="不会删除存储池或备份产物；仍有关联备份和定时计划时删除会被阻止。" footer={<><Button variant="ghost" disabled={deleteMutation.isPending} onClick={() => setDeleteTarget(null)}>取消</Button><Button variant="destructive" data-testid="backup-repository-delete-confirm" disabled={deleteMutation.isPending} onClick={() => void remove()}>{deleteMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}{deleteMutation.isPending ? "删除中..." : "确认删除"}</Button></>}>
-      {deleteTarget ? <p className="text-sm">确认删除备份存储库 <span className="font-medium">{deleteTarget.name}</span>？</p> : null}
+    <Modal open={Boolean(deleteTarget)} onClose={() => { if (!deleteMutation.isPending) setDeleteTarget(null); }} title={i18nT("common.m-de4fddb8")} description={i18nT("backups.m-309c18a9")} footer={<><Button variant="ghost" disabled={deleteMutation.isPending} onClick={() => setDeleteTarget(null)}>{i18nT("common.m-4d0b4688")}</Button><Button variant="destructive" data-testid="backup-repository-delete-confirm" disabled={deleteMutation.isPending} onClick={() => void remove()}>{deleteMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}{deleteMutation.isPending ? i18nT("backups.m-6f941d67") : i18nT("backups.m-3c06abe1")}</Button></>}>
+      {deleteTarget ? <p className="text-sm">{i18nT("backups.m-f69d288e")} <span className="font-medium">{deleteTarget.name}</span>{punctuation("question")}</p> : null}
     </Modal>
   </>;
 }

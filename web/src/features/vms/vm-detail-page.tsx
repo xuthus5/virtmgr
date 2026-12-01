@@ -27,6 +27,7 @@ import { vmResourcesDisabledReason } from "@/features/vms/vm-resources-model";
 import { queryKeys } from "@/lib/query-keys";
 import { cn } from "@/lib/utils";
 
+import { i18nT, punctuation } from "@/i18n";
 type ActionMeta = {
   label: string;
   description: string;
@@ -38,23 +39,23 @@ type ActionMeta = {
 type VMTab = "overview" | "config" | "guest" | "snapshots" | "advanced";
 
 const vmTabs: Array<{ id: VMTab; label: string }> = [
-  { id: "overview", label: "概览" },
-  { id: "config", label: "配置" },
-  { id: "guest", label: "客户机" },
-  { id: "snapshots", label: "快照与备份" },
-  { id: "advanced", label: "高级" },
+  { id: "overview", label: i18nT("vms.m-5060421d") },
+  { id: "config", label: i18nT("common.m-d7d7ce79") },
+  { id: "guest", label: i18nT("common.m-377dbf2d") },
+  { id: "snapshots", label: i18nT("vms.m-788bd4ae") },
+  { id: "advanced", label: i18nT("vms.m-c009d0ab") },
 ];
 
 const actionOrder: VMAction[] = ["start", "shutdown", "reboot", "reset", "pause", "resume", "destroy"];
 
 const actionMeta: Record<VMAction, ActionMeta> = {
-  start: { label: "启动", description: "启动这台虚拟机", icon: Play },
-  shutdown: { label: "正常关机", description: "向客户机发送 ACPI 关机请求", icon: Power },
-  reboot: { label: "重启", description: "请求客户机正常重启", icon: RefreshCw },
-  reset: { label: "强制重启", description: "立即重置虚拟机，可能丢失未保存数据", icon: RotateCcw, confirm: true },
-  pause: { label: "暂停", description: "暂停 vCPU 执行", icon: Pause },
-  resume: { label: "恢复", description: "恢复虚拟机运行", icon: CircleDot },
-  destroy: { label: "强制下电", description: "立即切断虚拟机电源，可能丢失未保存数据", icon: Power, destructive: true, confirm: true },
+  start: { label: i18nT("common.m-ebd26da4"), description: i18nT("vms.m-4b8e451a"), icon: Play },
+  shutdown: { label: i18nT("vms.m-11321b42"), description: i18nT("vms.m-4eade4fe"), icon: Power },
+  reboot: { label: i18nT("common.m-385c272e"), description: i18nT("vms.m-f3a22187"), icon: RefreshCw },
+  reset: { label: i18nT("common.m-cae00a80"), description: i18nT("vms.m-9ab8d138"), icon: RotateCcw, confirm: true },
+  pause: { label: i18nT("common.m-130448bc"), description: i18nT("vms.m-d972ff69"), icon: Pause },
+  resume: { label: i18nT("common.m-79748ca1"), description: i18nT("vms.m-36cd6e15"), icon: CircleDot },
+  destroy: { label: i18nT("common.m-e740bf94"), description: i18nT("vms.m-26514f81"), icon: Power, destructive: true, confirm: true },
 };
 
 export function VMDetailPage({ uuid }: { uuid: string }) {
@@ -97,9 +98,9 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
       queryClient.setQueryData(vmQueryKey(uuid), updated);
       void queryClient.invalidateQueries({ queryKey: queryKeys.vms.root });
       void queryClient.invalidateQueries({ queryKey: overviewQueryKey });
-      setNotice({ tone: "success", text: `${actionMeta[action].label}指令已提交，状态已刷新。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-fc1fe015", { p0: (actionMeta[action].label) }) });
     },
-    onError: (error) => setNotice({ tone: "error", text: error instanceof ApiError ? error.message : "操作失败，请稍后重试。" }),
+    onError: (error) => setNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("common.m-539830fd") }),
   });
 
   const autostartMutation = useMutation({
@@ -108,9 +109,9 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
       queryClient.setQueryData(vmQueryKey(uuid), updated);
       void queryClient.invalidateQueries({ queryKey: queryKeys.vms.root });
       void queryClient.invalidateQueries({ queryKey: overviewQueryKey });
-      setAutostartNotice({ tone: "success", text: enabled ? "开机自启动已启用。" : "开机自启动已禁用。" });
+      setAutostartNotice({ tone: "success", text: enabled ? i18nT("vms.m-62b3ffcf") : i18nT("vms.m-2ed001e2") });
     },
-    onError: (error) => setAutostartNotice({ tone: "error", text: error instanceof ApiError ? error.message : "更新开机自启动失败，请稍后重试。" }),
+    onError: (error) => setAutostartNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("vms.m-6f775f0f") }),
   });
 
   const deleteMutation = useMutation({
@@ -122,7 +123,7 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
       await queryClient.invalidateQueries({ queryKey: overviewQueryKey });
       await navigate({ to: "/vms" });
     },
-    onError: (error) => setDeleteError(error instanceof ApiError ? error.message : "删除虚拟机失败，请稍后重试。"),
+    onError: (error) => setDeleteError(error instanceof ApiError ? error.message : i18nT("vms.m-6a79b4e9")),
   });
 
   const cloneMutation = useMutation({
@@ -133,16 +134,16 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
       setCloneError("");
       void queryClient.invalidateQueries({ queryKey: queryKeys.tasks.root });
     },
-    onError: (error) => setCloneError(error instanceof ApiError ? error.message : "创建克隆任务失败，请稍后重试。"),
+    onError: (error) => setCloneError(error instanceof ApiError ? error.message : i18nT("vms.m-09228371")),
   });
 
   const exportMutation = useMutation({
     mutationFn: () => api.exportVM(uuid),
     onSuccess: (exported) => {
       downloadVMExport(exported);
-      setExportNotice({ tone: "success", text: `已导出 ${exported.vm.name} 的配置与元数据。` });
+      setExportNotice({ tone: "success", text: i18nT("vms.m-6df72bc0", { p0: (exported.vm.name) }) });
     },
-    onError: (error) => setExportNotice({ tone: "error", text: error instanceof ApiError ? error.message : "导出虚拟机配置失败，请稍后重试。" }),
+    onError: (error) => setExportNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("vms.m-3a7be6ec") }),
   });
 
   const xmlUpdateMutation = useMutation({
@@ -156,11 +157,11 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
       setXmlEditing(false);
       setXmlDraft("");
       setXmlEditError("");
-      setXmlEditNotice("持久配置 XML 已保存；运行中的域将在下次启动时使用新定义。");
+      setXmlEditNotice(i18nT("vms.m-a92cdafa"));
     },
     onError: (error) => {
       setXmlConfirmOpen(false);
-      setXmlEditError(error instanceof ApiError ? error.message : "保存域 XML 失败，请检查配置后重试。");
+      setXmlEditError(error instanceof ApiError ? error.message : i18nT("vms.m-ae129ee0"));
     },
   });
 
@@ -176,16 +177,16 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
   const canMutate = !readOnly && !viewer;
   const canEditXML = vm ? canEditVMConfigXML(session.data?.user.role, readOnly, vm.persistent, xmlFormat) : false;
   const unavailableReason = readOnly
-    ? "系统当前处于只读模式"
+    ? i18nT("common.m-c3efee76")
     : viewer
-      ? "当前账号没有虚拟机操作权限"
+      ? i18nT("vms.m-8707807b")
       : mutation.isPending
-        ? "正在执行上一个操作"
+        ? i18nT("vms.m-cbdb5b35")
         : "";
   const snapshotDisabledReason = readOnly
-    ? "系统当前处于只读模式"
+    ? i18nT("common.m-c3efee76")
     : viewer
-      ? "当前账号没有虚拟机操作权限"
+      ? i18nT("vms.m-8707807b")
       : "";
   const resourcesDisabledReason = vm ? vmResourcesDisabledReason(session.data?.user.role, readOnly, vm) : "";
 
@@ -237,50 +238,50 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
     setXmlConfirmOpen(true);
   }
 
-  if (vmQuery.isLoading) return <LoadingState label="正在读取虚拟机详情" />;
+  if (vmQuery.isLoading) return <LoadingState label={i18nT("vms.m-a43de97b")} />;
   if (vmQuery.isError || !vm) {
-    return <ErrorState message={vmQuery.error instanceof Error ? vmQuery.error.message : "无法读取虚拟机详情"} onRetry={() => void vmQuery.refetch()} />;
+    return <ErrorState message={vmQuery.error instanceof Error ? vmQuery.error.message : i18nT("vms.m-3cce9c5a")} onRetry={() => void vmQuery.refetch()} />;
   }
 
   const cloneDisabledReason = readOnly
-    ? "系统当前处于只读模式"
+    ? i18nT("common.m-c3efee76")
     : viewer
-      ? "当前账号没有虚拟机操作权限"
+      ? i18nT("vms.m-8707807b")
       : !vm.persistent
-        ? "临时域不支持克隆"
+        ? i18nT("vms.m-bdb0b735")
         : vm.state !== "shutoff" && vm.state !== "crashed"
-          ? "仅支持关机或异常停止的虚拟机"
+          ? i18nT("vms.m-478390dd")
           : "";
   const backupDisabledReason = readOnly
-    ? "系统当前处于只读模式"
+    ? i18nT("common.m-c3efee76")
     : viewer
-      ? "当前账号没有虚拟机操作权限"
+      ? i18nT("vms.m-8707807b")
       : !vm.persistent
-        ? "临时域不支持备份"
+        ? i18nT("vms.m-eb9d9cd9")
         : vm.state !== "shutoff" && vm.state !== "crashed" && vm.state !== "running"
-          ? "仅支持关机、异常停止或运行中的虚拟机"
+          ? i18nT("vms.m-fde253ea")
           : "";
   const allowedActions = actionOrder.filter((action) => vm.allowedActions.includes(action));
   const hasConsole = vm.graphics.some((graphics) => graphics.type.toLowerCase() === "vnc") || Boolean(vm.serials?.length);
   const consoleStateReady = ["running", "blocked", "paused"].includes(vm.state);
   const consoleReady = canMutate && consoleStateReady && hasConsole;
   const consoleReason = readOnly
-    ? "只读模式下不能打开可交互控制台"
+    ? i18nT("common.m-7cf16329")
     : viewer
-      ? "当前账号没有控制台权限"
+      ? i18nT("common.m-640f91b1")
       : !hasConsole
-        ? "当前虚拟机没有配置图形或串口控制台"
+        ? i18nT("common.m-58c719f0")
         : !consoleStateReady
-          ? "请先启动虚拟机"
+          ? i18nT("vms.m-c1f5cf0d")
           : "";
   const autostartDisabledReason = readOnly
-    ? "系统当前处于只读模式"
+    ? i18nT("common.m-c3efee76")
     : viewer
-      ? "当前账号没有虚拟机操作权限"
+      ? i18nT("vms.m-8707807b")
       : !vm.persistent
-        ? "临时域不能设置开机自启动"
+        ? i18nT("vms.m-418b9aa2")
         : autostartMutation.isPending
-          ? "正在更新开机自启动"
+          ? i18nT("vms.m-98798403")
           : "";
 
   return (
@@ -288,41 +289,41 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
       <PageHeader
         title={<span data-testid="vm-detail-name">{vm.name}</span>}
         documentTitle={vm.name}
-        breadcrumb={<span className="inline-flex items-center gap-1.5"><Link to="/vms" className="inline-flex items-center gap-1 hover:text-foreground"><ArrowLeft className="h-3 w-3" />虚拟机</Link><span>/</span><span className="font-mono">{vm.uuid.slice(0, 8)}</span></span>}
+        breadcrumb={<span className="inline-flex items-center gap-1.5"><Link to="/vms" className="inline-flex items-center gap-1 hover:text-foreground"><ArrowLeft className="h-3 w-3" />{i18nT("common.m-5aeca041")}</Link><span>/</span><span className="font-mono">{vm.uuid.slice(0, 8)}</span></span>}
         description={<span className="font-mono text-xs">{vm.uuid}</span>}
         actions={<div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" data-testid="vm-password-open" title="修改或重置虚拟机内已有用户的密码" onClick={() => setPasswordOpen(true)}><KeyRound className="h-4 w-4" />修改客户机密码</Button>
-          <Button variant="outline" size="sm" data-testid="vm-console-open" disabled={!consoleReady} title={consoleReady ? "打开 VNC 控制台" : consoleReason} onClick={() => void navigate({ to: "/console/vms/$uuid", params: { uuid } })}><MonitorPlay className="h-4 w-4" />打开控制台</Button>
-          <Button variant="outline" size="icon-sm" aria-label="刷新虚拟机状态" title="刷新虚拟机状态" onClick={() => void vmQuery.refetch()} disabled={vmQuery.isFetching}><RefreshCw className={cn("h-4 w-4", vmQuery.isFetching && "animate-spin")} /></Button>
+          <Button variant="outline" size="sm" data-testid="vm-password-open" title={i18nT("vms.m-385f0fad")} onClick={() => setPasswordOpen(true)}><KeyRound className="h-4 w-4" />{i18nT("vms.m-390d2c08")}</Button>
+          <Button variant="outline" size="sm" data-testid="vm-console-open" disabled={!consoleReady} title={consoleReady ? i18nT("vms.m-10101f5a") : consoleReason} onClick={() => void navigate({ to: "/console/vms/$uuid", params: { uuid } })}><MonitorPlay className="h-4 w-4" />{i18nT("vms.m-55435227")}</Button>
+          <Button variant="outline" size="icon-sm" aria-label={i18nT("vms.m-28c14835")} title={i18nT("vms.m-28c14835")} onClick={() => void vmQuery.refetch()} disabled={vmQuery.isFetching}><RefreshCw className={cn("h-4 w-4", vmQuery.isFetching && "animate-spin")} /></Button>
         </div>}
       />
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <StatusBadge state={vm.state} />
-        <Badge variant={vm.persistent ? "outline" : "secondary"}>{vm.persistent ? "持久化域" : "临时域"}</Badge>
-        {vm.autostart ? <Badge variant="success">开机自启动</Badge> : <Badge variant="secondary">未设置自启动</Badge>}
-        {vm.agentConnected ? <Badge variant="success" data-testid="vm-agent-status">QGA 已连接</Badge> : null}
-        <span className="text-xs text-muted-foreground">主机名 <span className="font-mono text-foreground" data-testid="vm-hostname">{vm.hostname || "-"}</span></span>
+        <Badge variant={vm.persistent ? "outline" : "secondary"}>{vm.persistent ? i18nT("vms.m-bbba6a67") : i18nT("vms.m-4a0c1903")}</Badge>
+        {vm.autostart ? <Badge variant="success">{i18nT("common.m-4b0ba845")}</Badge> : <Badge variant="secondary">{i18nT("vms.m-de789ad5")}</Badge>}
+        {vm.agentConnected ? <Badge variant="success" data-testid="vm-agent-status">{i18nT("vms.m-1b4bc7e0")}</Badge> : null}
+        <span className="text-xs text-muted-foreground">{i18nT("common.m-981e968f")} <span className="font-mono text-foreground" data-testid="vm-hostname">{vm.hostname || "-"}</span></span>
         <span className="text-xs text-muted-foreground">IP <span className="font-mono text-foreground" data-testid="vm-ip-addresses">{vm.ipAddresses?.length ? vm.ipAddresses.join(", ") : "-"}</span></span>
-        <span className="text-xs text-muted-foreground">{vm.osType || "未知 OS"} · {vm.arch || "未知架构"} · {vm.machine || "未知机型"}</span>
+        <span className="text-xs text-muted-foreground">{vm.osType || i18nT("vms.m-013c8c48")} · {vm.arch || i18nT("vms.m-b130e8c8")} · {vm.machine || i18nT("vms.m-cebbebb7")}</span>
       </div>
 
       {readOnly ? (
         <div className="mb-4 flex items-start gap-3 rounded-lg border border-warning/35 bg-warning/10 px-4 py-3 text-sm text-warning" data-testid="vm-read-only-notice" role="status">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <p>只读模式已开启，生命周期操作已禁用。管理员可在系统设置中关闭只读模式。</p>
+          <p>{i18nT("vms.m-341ee12b")}</p>
         </div>
       ) : null}
       {viewer ? (
         <div className="mb-4 flex items-start gap-3 rounded-lg border border-warning/35 bg-warning/10 px-4 py-3 text-sm text-warning" role="status">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <p>当前账号角色为 Viewer，仅允许查看虚拟机状态和硬件信息。</p>
+          <p>{i18nT("vms.m-4f86c8f0")}</p>
         </div>
       ) : null}
 
-      <section className="mb-4 rounded-lg border bg-card px-3 py-2.5" aria-label="虚拟机电源操作">
+      <section className="mb-4 rounded-lg border bg-card px-3 py-2.5" aria-label={i18nT("vms.m-97bf8d57")}>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-xs font-medium text-muted-foreground">电源操作</span>
+          <span className="mr-1 text-xs font-medium text-muted-foreground">{i18nT("vms.m-6c7b87c9")}</span>
           {allowedActions.length ? allowedActions.map((action) => {
             const meta = actionMeta[action];
             const Icon = mutation.isPending && mutation.variables === action ? LoaderCircle : meta.icon;
@@ -332,13 +333,13 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
                 {meta.label}
               </Button>
             );
-          }) : <span className="text-sm text-muted-foreground">当前状态没有可用的电源操作。</span>}
+          }) : <span className="text-sm text-muted-foreground">{i18nT("vms.m-c2bfedb9")}</span>}
         </div>
-        {unavailableReason && !readOnly && !viewer ? <p className="mt-2 text-xs text-muted-foreground">{unavailableReason}。</p> : null}
+        {unavailableReason && !readOnly && !viewer ? <p className="mt-2 text-xs text-muted-foreground">{unavailableReason}{punctuation("sentence")}</p> : null}
         {notice ? <p className={cn("mt-2 rounded-md border px-3 py-2 text-xs", notice.tone === "success" ? "border-success/30 bg-success/10 text-success" : "border-destructive/30 bg-destructive/5 text-destructive")} role="status">{notice.text}</p> : null}
       </section>
 
-      <div className="mb-4 overflow-x-auto border-b" role="tablist" aria-label="虚拟机详情分类" data-testid="vm-tabs">
+      <div className="mb-4 overflow-x-auto border-b" role="tablist" aria-label={i18nT("vms.m-8e73b385")} data-testid="vm-tabs">
         <div className="flex min-w-max gap-1">
           {vmTabs.map((tab) => (
             <button key={tab.id} type="button" role="tab" id={`vm-tab-${tab.id}`} aria-selected={activeTab === tab.id} aria-controls={`vm-tabpanel-${tab.id}`} data-testid={`vm-tab-${tab.id}`} onClick={() => setActiveTab(tab.id)} className={cn("border-b-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", activeTab === tab.id ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground")}>
@@ -356,7 +357,7 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
           consoleReason={consoleReason}
           metrics={metricsQuery.data}
           metricsLoading={metricsQuery.isLoading}
-          metricsError={metricsQuery.isError ? (metricsQuery.error instanceof Error ? metricsQuery.error.message : "无法读取虚拟机资源指标") : undefined}
+          metricsError={metricsQuery.isError ? (metricsQuery.error instanceof Error ? metricsQuery.error.message : i18nT("vms.m-773c3d35")) : undefined}
         />
       ) : null}
       {activeTab === "config" ? (
@@ -414,7 +415,7 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
             format: xmlFormat,
             xml: xmlQuery.data,
             loading: xmlQuery.isLoading,
-            error: xmlQuery.isError ? (xmlQuery.error instanceof Error ? xmlQuery.error.message : "无法读取域 XML") : undefined,
+            error: xmlQuery.isError ? (xmlQuery.error instanceof Error ? xmlQuery.error.message : i18nT("vms.m-29f19364")) : undefined,
             fetching: xmlQuery.isFetching,
             editing: xmlEditing,
             draft: xmlDraft,
@@ -439,7 +440,7 @@ export function VMDetailPage({ uuid }: { uuid: string }) {
               setXmlEditing(false);
               setXmlDraft("");
               setXmlEditError("");
-              setXmlEditNotice(`持久配置已回滚到历史版本，并归档为 v${version.versionNo}；运行中的域需重启后生效。`);
+              setXmlEditNotice(i18nT("vms.m-d0c1072e", { p0: (version.versionNo) }));
             },
           }}
         />

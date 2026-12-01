@@ -2,15 +2,16 @@ import { Badge } from "@/components/ui/badge";
 import type { VMState } from "@/api/types";
 import { cn } from "@/lib/utils";
 
+import { i18nT } from "@/i18n";
 const labels: Record<VMState, string> = {
-  running: "运行中",
-  blocked: "阻塞",
-  paused: "已暂停",
-  "shutting-down": "关机中",
-  crashed: "异常",
-  suspended: "已挂起",
-  shutoff: "已关机",
-  unknown: "未知",
+  running: i18nT("common.m-59424970"),
+  blocked: i18nT("common.m-a00db105"),
+  paused: i18nT("common.m-fcbae46b"),
+  "shutting-down": i18nT("common.m-12e71f2c"),
+  crashed: i18nT("common.m-5caf2793"),
+  suspended: i18nT("common.m-1887916a"),
+  shutoff: i18nT("common.m-4ce71639"),
+  unknown: i18nT("common.m-d9c32a4c"),
 };
 
 function variant(state: VMState): "success" | "warning" | "destructive" | "secondary" | "default" {

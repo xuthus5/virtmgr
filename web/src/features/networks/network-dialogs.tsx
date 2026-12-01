@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+import { i18nT, i18nTN } from "@/i18n";
 export function NetworkDeleteDialog({ target, name, error, pending, onNameChange, onOpenChange, onConfirm }: {
   target: VirtualNetwork | null;
   name: string;
@@ -17,22 +18,19 @@ export function NetworkDeleteDialog({ target, name, error, pending, onNameChange
   return <AlertDialog open={target !== null} onOpenChange={onOpenChange}>
     <AlertDialogContent>
       <AlertDialogHeader>
-        <AlertDialogTitle>删除虚拟网络？</AlertDialogTitle>
+        <AlertDialogTitle>{i18nT("networks.m-1267b847")}</AlertDialogTitle>
         <AlertDialogDescription>
-          将从 libvirt 永久删除网络 <span className="font-medium text-foreground">{target?.name}</span>。仅未激活网络可以删除，正在使用该网络的虚拟机不会自动调整配置。
-        </AlertDialogDescription>
+          {i18nT("networks.m-6587c030")} <span className="font-medium text-foreground">{target?.name}</span>{i18nT("networks.m-f5335470")} </AlertDialogDescription>
       </AlertDialogHeader>
       <div className="space-y-2">
-        <Label htmlFor="delete-network-name">输入网络名称确认</Label>
+        <Label htmlFor="delete-network-name">{i18nT("networks.m-2feedaf2")}</Label>
         <Input id="delete-network-name" value={name} onChange={(event) => onNameChange(event.target.value)} placeholder={target?.name} autoComplete="off" />
       </div>
       {error ? <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive" role="alert">{error}</p> : null}
       <AlertDialogFooter>
-        <AlertDialogCancel>取消</AlertDialogCancel>
+        <AlertDialogCancel>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
         <Button variant="destructive" data-testid="confirm-delete-network" disabled={!target || name !== target.name || pending} onClick={onConfirm}>
-          {pending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null}
-          确认删除
-        </Button>
+          {i18nTN("common.m-d70560b3", { p0: (pending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : null) })} </Button>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>;
@@ -48,20 +46,16 @@ export function NetworkHostDeleteDialog({ target, error, pending, onOpenChange, 
   return <AlertDialog open={target !== null} onOpenChange={onOpenChange}>
     <AlertDialogContent>
       <AlertDialogHeader>
-        <AlertDialogTitle>删除静态主机条目？</AlertDialogTitle>
+        <AlertDialogTitle>{i18nT("networks.m-8a2a1db7")}</AlertDialogTitle>
         <AlertDialogDescription>
-          将从网络 <span className="font-medium text-foreground">{target?.network.name}</span> 删除
-          <span className="font-mono text-foreground"> {target?.host.mac} → {target?.host.ip}</span> 的固定地址分配。
-          {target?.network.active ? "该变更会立即应用到运行中的网络。" : "该变更会写入持久配置。"}
+          {i18nT("networks.m-1297b416")} <span className="font-medium text-foreground">{target?.network.name}</span> {i18nT("common.m-3755f56f")} <span className="font-mono text-foreground"> {target?.host.mac} → {target?.host.ip}</span> {i18nT("networks.m-5d5e7b2e")} {target?.network.active ? i18nT("networks.m-b3bb1bff") : i18nT("networks.m-27ddb923")}
         </AlertDialogDescription>
       </AlertDialogHeader>
       {error ? <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive" role="alert">{error}</p> : null}
       <AlertDialogFooter>
-        <AlertDialogCancel disabled={pending}>取消</AlertDialogCancel>
+        <AlertDialogCancel disabled={pending}>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
         <Button variant="destructive" data-testid="confirm-delete-network-host" disabled={pending} onClick={onConfirm}>
-          {pending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
-          删除条目
-        </Button>
+          {i18nTN("networks.m-f88e458d", { p0: (pending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />) })} </Button>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>;
@@ -77,20 +71,16 @@ export function NetworkDNSHostDeleteDialog({ target, error, pending, onOpenChang
   return <AlertDialog open={target !== null} onOpenChange={onOpenChange}>
     <AlertDialogContent>
       <AlertDialogHeader>
-        <AlertDialogTitle>删除静态 DNS 记录？</AlertDialogTitle>
+        <AlertDialogTitle>{i18nT("networks.m-23d567aa")}</AlertDialogTitle>
         <AlertDialogDescription>
-          将从网络 <span className="font-medium text-foreground">{target?.network.name}</span> 删除
-          <span className="font-mono text-foreground"> {target?.host.hostnames.join(", ")} → {target?.host.ip}</span> 的 DNS 映射。
-          {target?.network.active ? "该变更会立即应用到运行中的 DNS。" : "该变更会写入持久配置。"}
+          {i18nT("networks.m-1297b416")} <span className="font-medium text-foreground">{target?.network.name}</span> {i18nT("common.m-3755f56f")} <span className="font-mono text-foreground"> {target?.host.hostnames.join(", ")} → {target?.host.ip}</span> {i18nT("networks.m-27b7594d")} {target?.network.active ? i18nT("networks.m-e6d9b8ed") : i18nT("networks.m-27ddb923")}
         </AlertDialogDescription>
       </AlertDialogHeader>
       {error ? <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive" role="alert">{error}</p> : null}
       <AlertDialogFooter>
-        <AlertDialogCancel disabled={pending}>取消</AlertDialogCancel>
+        <AlertDialogCancel disabled={pending}>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
         <Button variant="destructive" data-testid="confirm-delete-network-dns-host" disabled={pending} onClick={onConfirm}>
-          {pending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
-          删除记录
-        </Button>
+          {i18nTN("networks.m-43067d21", { p0: (pending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />) })} </Button>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>;

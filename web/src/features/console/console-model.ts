@@ -1,16 +1,17 @@
 import type { ConsoleKeyAction, ConsoleKind, Graphics, SerialConsole } from "@/api/types";
 
+import { i18nT } from "@/i18n";
 export type ConsoleConnectionState = "idle" | "authorizing" | "connecting" | "connected" | "disconnected" | "error";
 
 export type VNCScaleMode = "fit" | "actual" | "remote";
 
 export const consoleStateText: Record<ConsoleConnectionState, string> = {
-  idle: "未连接",
-  authorizing: "正在申请凭证",
-  connecting: "正在连接",
-  connected: "已连接",
-  disconnected: "已断开",
-  error: "连接失败",
+  idle: i18nT("common.m-f2f3e980"),
+  authorizing: i18nT("console.m-f37ea4ec"),
+  connecting: i18nT("common.m-50d95770"),
+  connected: i18nT("common.m-65fe35c4"),
+  disconnected: i18nT("console.m-3ed4150b"),
+  error: i18nT("console.m-2c056f18"),
 };
 
 export const consoleKeyOptions: Array<{ value: ConsoleKeyAction; label: string }> = [
@@ -53,5 +54,5 @@ export function consolePageURL(uuid: string): string {
 }
 
 export function consoleKindLabel(kind: ConsoleKind): string {
-  return kind === "vnc" ? "图形控制台" : "串口控制台";
+  return kind === "vnc" ? i18nT("console.m-eaac8e4a") : i18nT("console.m-c64a6582");
 }

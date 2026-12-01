@@ -1,6 +1,7 @@
 import type { Role, StoragePool, StoragePoolState, StorageVolume, Task, TaskStatus, VM, VMImage, VMState, VMTemplate, VirtualNetwork } from "@/api/types";
 import { formatBytes } from "@/lib/utils";
 
+import { i18nT } from "@/i18n";
 export type StaticSearchPath = "/" | "/vms" | "/templates" | "/storage" | "/networks" | "/host" | "/tasks" | "/events" | "/audit" | "/users" | "/settings" | "/about";
 
 type SearchItemBase = {
@@ -40,46 +41,46 @@ type SearchPage = {
 };
 
 const pages: SearchPage[] = [
-  { label: "总览", path: "/", description: "宿主机与虚拟机运行概览", keywords: ["overview", "dashboard", "首页", "总览"] },
-  { label: "虚拟机", path: "/vms", description: "查看、搜索和管理虚拟机", keywords: ["vm", "virtual machine", "虚拟机", "域"] },
-  { label: "虚拟机模板", path: "/templates", description: "复用虚拟机规格、固件与 Cloud-init 默认值", keywords: ["template", "vm template", "模板", "配置", "cloud-init"] },
-  { label: "存储", path: "/storage", description: "存储池、卷和 ISO", keywords: ["storage", "pool", "volume", "iso", "存储", "磁盘", "卷"] },
-  { label: "网络", path: "/networks", description: "虚拟网络、桥和 DHCP 租约", keywords: ["network", "bridge", "dhcp", "网络", "桥", "租约"] },
-  { label: "物理主机", path: "/host", description: "CPU、内存、设备、存储和网络分配", keywords: ["host", "cpu", "memory", "device", "主机", "设备"] },
-  { label: "任务中心", path: "/tasks", description: "长任务进度和历史结果", keywords: ["task", "job", "任务", "进度"] },
-  { label: "事件", path: "/events", description: "libvirt 实时事件流", keywords: ["event", "sse", "事件", "日志"] },
-  { label: "审计日志", path: "/audit", description: "管理员写操作审计记录", keywords: ["audit", "security", "审计", "安全"], adminOnly: true },
-  { label: "用户管理", path: "/users", description: "本地用户、角色和启用状态", keywords: ["user", "role", "rbac", "用户", "角色"], adminOnly: true },
-  { label: "系统设置", path: "/settings", description: "全局只读模式和运行安全边界", keywords: ["settings", "readonly", "security", "设置", "只读", "安全"], adminOnly: true },
-  { label: "关于", path: "/about", description: "项目说明、运行版本和更新检查", keywords: ["about", "version", "release", "update", "关于", "版本", "更新"] },
+  { label: i18nT("common.m-c122e175"), path: "/", description: i18nT("search.m-c245a4cd"), keywords: ["overview", "dashboard", i18nT("search.m-ff93ad0e"), i18nT("common.m-c122e175")] },
+  { label: i18nT("common.m-5aeca041"), path: "/vms", description: i18nT("search.m-4f9db408"), keywords: ["vm", "virtual machine", i18nT("common.m-5aeca041"), i18nT("search.m-e7083aff")] },
+  { label: i18nT("common.m-c0092fd8"), path: "/templates", description: i18nT("search.m-4ff50c29"), keywords: ["template", "vm template", i18nT("search.m-06d0f38d"), i18nT("common.m-d7d7ce79"), "cloud-init"] },
+  { label: i18nT("common.m-091ca521"), path: "/storage", description: i18nT("search.m-41639df6"), keywords: ["storage", "pool", "volume", "iso", i18nT("common.m-091ca521"), i18nT("common.m-79a16854"), i18nT("common.m-a7b8833d")] },
+  { label: i18nT("common.m-0cbda6b5"), path: "/networks", description: i18nT("search.m-9aeb5ece"), keywords: ["network", "bridge", "dhcp", i18nT("common.m-0cbda6b5"), i18nT("search.m-579c8d68"), i18nT("common.m-308cac1b")] },
+  { label: i18nT("common.m-13276aeb"), path: "/host", description: i18nT("search.m-0f82c036"), keywords: ["host", "cpu", "memory", "device", i18nT("search.m-2e8a0cf7"), i18nT("common.m-01f2c16c")] },
+  { label: i18nT("common.m-f692ff9e"), path: "/tasks", description: i18nT("search.m-d85ce99d"), keywords: ["task", "job", i18nT("common.m-3172b317"), i18nT("common.m-acf014bf")] },
+  { label: i18nT("common.m-550e3280"), path: "/events", description: i18nT("search.m-2f848efa"), keywords: ["event", "sse", i18nT("common.m-550e3280"), i18nT("search.m-4de50894")] },
+  { label: i18nT("common.m-7666cd43"), path: "/audit", description: i18nT("search.m-8ba067a4"), keywords: ["audit", "security", i18nT("search.m-3a96c553"), i18nT("common.m-8e662a56")], adminOnly: true },
+  { label: i18nT("common.m-baf84751"), path: "/users", description: i18nT("search.m-984b23c0"), keywords: ["user", "role", "rbac", i18nT("common.m-9ba763ea"), i18nT("common.m-6b26695e")], adminOnly: true },
+  { label: i18nT("common.m-e976eab5"), path: "/settings", description: i18nT("search.m-f4ecb67c"), keywords: ["settings", "readonly", "security", i18nT("search.m-7debf9cb"), i18nT("common.m-ffc1d065"), i18nT("common.m-8e662a56")], adminOnly: true },
+  { label: i18nT("common.m-bed172ef"), path: "/about", description: i18nT("search.m-a8ff30a1"), keywords: ["about", "version", "release", "update", i18nT("common.m-bed172ef"), i18nT("search.m-989d1aff"), i18nT("search.m-d9db02d0")] },
 ];
 
 const vmStateLabels: Record<VMState, string> = {
-  running: "运行中",
-  blocked: "阻塞",
-  paused: "已暂停",
-  "shutting-down": "关机中",
-  crashed: "异常",
-  suspended: "已挂起",
-  shutoff: "已关机",
-  unknown: "未知",
+  running: i18nT("common.m-59424970"),
+  blocked: i18nT("common.m-a00db105"),
+  paused: i18nT("common.m-fcbae46b"),
+  "shutting-down": i18nT("common.m-12e71f2c"),
+  crashed: i18nT("common.m-5caf2793"),
+  suspended: i18nT("common.m-1887916a"),
+  shutoff: i18nT("common.m-4ce71639"),
+  unknown: i18nT("common.m-d9c32a4c"),
 };
 
 const poolStateLabels: Record<StoragePoolState, string> = {
-  active: "活跃",
-  inactive: "未激活",
-  degraded: "降级",
-  inaccessible: "不可访问",
-  unknown: "未知",
+  active: i18nT("common.m-8c0daf7f"),
+  inactive: i18nT("common.m-f1ebc7ee"),
+  degraded: i18nT("common.m-d8518883"),
+  inaccessible: i18nT("common.m-3db8a983"),
+  unknown: i18nT("common.m-d9c32a4c"),
 };
 
 const taskStatusLabels: Record<TaskStatus, string> = {
-  queued: "排队中",
-  running: "运行中",
-  succeeded: "已完成",
-  failed: "失败",
-  interrupted: "中断",
-  cancelled: "已取消",
+  queued: i18nT("common.m-4dcbbcfa"),
+  running: i18nT("common.m-59424970"),
+  succeeded: i18nT("common.m-e99b48a2"),
+  failed: i18nT("common.m-3e3c8068"),
+  interrupted: i18nT("search.m-44e681a3"),
+  cancelled: i18nT("common.m-a5ffdc95"),
 };
 
 function matches(query: string, fields: Array<string | undefined>) {
@@ -110,7 +111,7 @@ export function buildGlobalSearchItems(query: string, role: Role | undefined, so
       .map<GlobalSearchItem>((vm) => ({
         id: `vm:${vm.uuid}`,
         kind: "vm",
-        group: "虚拟机",
+        group: i18nT("common.m-5aeca041"),
         uuid: vm.uuid,
         title: vm.name,
         description: [vmStateLabels[vm.state], `${vm.vcpus} vCPU`, formatBytes(vm.memoryBytes), vm.ipAddresses?.join(", ")].filter(Boolean).join(" · "),
@@ -124,7 +125,7 @@ export function buildGlobalSearchItems(query: string, role: Role | undefined, so
         network.uuid,
         network.bridge,
         network.forwardMode,
-        network.active ? "active 活跃" : "inactive 未激活",
+        network.active ? i18nT("search.m-069e2e96") : i18nT("search.m-a3594635"),
         ...network.addresses.flatMap((address) => [address.address, `${address.address}/${address.prefix}`, address.dhcpStart, address.dhcpEnd]),
       ]))
       .sort((left, right) => left.name.localeCompare(right.name))
@@ -132,25 +133,25 @@ export function buildGlobalSearchItems(query: string, role: Role | undefined, so
       .map<GlobalSearchItem>((network) => ({
         id: `network:${network.name}`,
         kind: "network",
-        group: "网络",
+        group: i18nT("common.m-0cbda6b5"),
         path: "/networks",
         title: network.name,
-        description: [network.active ? "活跃" : "未激活", network.forwardMode, network.bridge, network.addresses.map((address) => `${address.address}/${address.prefix}`).join(", ")].filter(Boolean).join(" · "),
+        description: [network.active ? i18nT("common.m-8c0daf7f") : i18nT("common.m-f1ebc7ee"), network.forwardMode, network.bridge, network.addresses.map((address) => `${address.address}/${address.prefix}`).join(", ")].filter(Boolean).join(" · "),
         testId: `global-search-network-${network.name}`,
       }));
     result.push(...networks);
 
     const pools = (sources.storagePools ?? [])
-      .filter((pool) => matches(normalized, [pool.name, pool.uuid, pool.type, pool.targetPath, poolStateLabels[pool.state], `${pool.volumeCount} 卷`]))
+      .filter((pool) => matches(normalized, [pool.name, pool.uuid, pool.type, pool.targetPath, poolStateLabels[pool.state], i18nT("search.m-e74c3da1", { p0: (pool.volumeCount) })]))
       .sort((left, right) => left.name.localeCompare(right.name))
       .slice(0, 4)
       .map<GlobalSearchItem>((pool) => ({
         id: `storage:${pool.name}`,
         kind: "storage",
-        group: "存储池",
+        group: i18nT("common.m-6440c615"),
         path: "/storage",
         title: pool.name,
-        description: [poolStateLabels[pool.state], pool.type, pool.targetPath, `${pool.volumeCount} 个卷`].filter(Boolean).join(" · "),
+        description: [poolStateLabels[pool.state], pool.type, pool.targetPath, i18nT("search.m-f8752d69", { p0: (pool.volumeCount) })].filter(Boolean).join(" · "),
         testId: `global-search-storage-${pool.name}`,
       }));
     result.push(...pools);
@@ -162,7 +163,7 @@ export function buildGlobalSearchItems(query: string, role: Role | undefined, so
       .map<GlobalSearchItem>((volume) => ({
         id: `volume:${volume.pool}:${volume.name}`,
         kind: "volume",
-        group: "存储卷",
+        group: i18nT("common.m-72dfc136"),
         path: "/storage",
         pool: volume.pool,
         title: volume.name,
@@ -178,7 +179,7 @@ export function buildGlobalSearchItems(query: string, role: Role | undefined, so
       .map<GlobalSearchItem>((image) => ({
         id: `image:${image.id}`,
         kind: "image",
-        group: "镜像",
+        group: i18nT("common.m-e64cd655"),
         path: "/images",
         title: image.name,
         description: [image.osName || image.osFamily, image.architecture, image.format, `${image.pool}/${image.volume}`].filter(Boolean).join(" · "),
@@ -193,7 +194,7 @@ export function buildGlobalSearchItems(query: string, role: Role | undefined, so
       .map<GlobalSearchItem>((template) => ({
         id: `template:${template.id}`,
         kind: "template",
-        group: "虚拟机模板",
+        group: i18nT("common.m-c0092fd8"),
         path: "/templates",
         title: template.name,
         description: [template.description, `${template.vcpus} vCPU`, formatBytes(template.memoryMiB * 1024 ** 2), template.network].filter(Boolean).join(" · "),
@@ -208,7 +209,7 @@ export function buildGlobalSearchItems(query: string, role: Role | undefined, so
       .map<GlobalSearchItem>((task) => ({
         id: `task:${task.id}`,
         kind: "task",
-        group: "任务",
+        group: i18nT("common.m-3172b317"),
         path: "/tasks",
         title: `${task.kind} · ${task.targetId || task.id}`,
         description: [taskStatusLabels[task.status], `${task.progress}%`, task.step, task.actor].filter(Boolean).join(" · "),
@@ -224,7 +225,7 @@ export function buildGlobalSearchItems(query: string, role: Role | undefined, so
     .map<GlobalSearchItem>((page) => ({
       id: `page:${page.path}`,
       kind: "page",
-      group: normalized ? "页面" : "快速跳转",
+      group: normalized ? i18nT("search.m-06dfb846") : i18nT("search.m-8eb0b64b"),
       path: page.path,
       title: page.label,
       description: page.description,

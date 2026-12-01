@@ -1,5 +1,6 @@
 import type { StorageVolume, VMDiskBus, VMFirmware, VMImportInput, VMNICModel } from "@/api/types";
 
+import { i18nT } from "@/i18n";
 export type VMImportFormat = "qcow2" | "raw" | "iso";
 
 const gibibyte = 1024 ** 3;
@@ -17,8 +18,8 @@ export function isSupportedImportVolume(volume: Pick<StorageVolume, "name" | "fo
 }
 
 export function importFilenameError(filename: string) {
-  if (!filename.trim()) return "请选择 QCOW2、RAW 或 ISO 文件";
-  return /\.(qcow2|raw|iso)$/i.test(filename) ? "" : "仅支持 .qcow2、.raw 和 .iso 文件";
+  if (!filename.trim()) return i18nT("vms.m-800efe96");
+  return /\.(qcow2|raw|iso)$/i.test(filename) ? "" : i18nT("vms.m-2ce5a8f2");
 }
 
 export function vmImportTargetDiskName(vmName: string, format: VMImportFormat) {
@@ -28,8 +29,8 @@ export function vmImportTargetDiskName(vmName: string, format: VMImportFormat) {
 
 export function importDiskCapacityError(value: string) {
   const gib = Number(value);
-  if (!Number.isFinite(gib) || gib <= 0) return "请输入有效的系统盘容量";
-  if (gib < 1 || gib > 16384) return "系统盘容量需在 1 到 16384 GiB 之间";
+  if (!Number.isFinite(gib) || gib <= 0) return i18nT("vms.m-4ec83995");
+  if (gib < 1 || gib > 16384) return i18nT("vms.m-b9fd58e7");
   return "";
 }
 

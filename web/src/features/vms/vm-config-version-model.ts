@@ -1,20 +1,21 @@
 import type { Role, VMConfigVersionSource } from "@/api/types";
 
+import { i18nT } from "@/i18n";
 export const vmConfigVersionSourceLabels: Record<VMConfigVersionSource, string> = {
-  manual_xml: "手动编辑 XML",
-  resources: "CPU / 内存调整",
-  passthrough: "PCI / USB 直通",
-  snapshot_revert: "快照回滚",
-  external: "外部工具修改",
-  create: "创建虚拟机",
-  clone: "克隆虚拟机",
-  import: "导入虚拟机",
-  backup_restore: "备份恢复",
-  rollback: "XML 版本回滚",
-  pre_rollback: "回滚前自动存档",
-  disk_resize: "磁盘扩容",
-  iso_eject: "弹出安装 ISO",
-  baseline: "初始基线",
+  manual_xml: i18nT("vms.m-373401d9"),
+  resources: i18nT("vms.m-7061cc4e"),
+  passthrough: i18nT("vms.m-5b1d573d"),
+  snapshot_revert: i18nT("common.m-b9f1334c"),
+  external: i18nT("vms.m-a6f55573"),
+  create: i18nT("common.m-c89b297b"),
+  clone: i18nT("common.m-c450d275"),
+  import: i18nT("common.m-4db5eeac"),
+  backup_restore: i18nT("vms.m-8233960b"),
+  rollback: i18nT("vms.m-bd1076a7"),
+  pre_rollback: i18nT("vms.m-d9f7ea87"),
+  disk_resize: i18nT("vms.m-5abfa873"),
+  iso_eject: i18nT("vms.m-f71cf534"),
+  baseline: i18nT("vms.m-ffb515ca"),
 };
 
 export function configVersionSourceLabel(source: VMConfigVersionSource) {
@@ -32,9 +33,9 @@ export function configVersionRollbackReason(input: {
   isCurrent: boolean;
   protected?: boolean;
 }) {
-  if (input.role !== "admin") return "仅管理员可以回滚域 XML 版本";
-  if (input.readOnly) return "系统当前处于只读模式";
-  if (input.isCurrent) return "该版本已经是当前持久配置";
+  if (input.role !== "admin") return i18nT("vms.m-91d751d4");
+  if (input.readOnly) return i18nT("common.m-c3efee76");
+  if (input.isCurrent) return i18nT("vms.m-2b81b02e");
   return "";
 }
 

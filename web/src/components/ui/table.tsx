@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+import { i18nT } from "@/i18n";
 type TableProps = React.TableHTMLAttributes<HTMLTableElement> & {
   containerProps?: React.HTMLAttributes<HTMLDivElement> & Record<`data-${string}`, string | undefined>;
 };
@@ -28,7 +29,7 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
 
     return (
       <div className="min-w-0">
-        {scrollable ? <p className="px-3 pb-2 text-right text-[10px] text-muted-foreground lg:hidden" aria-hidden="true">左右滑动查看完整表格</p> : null}
+        {scrollable ? <p className="px-3 pb-2 text-right text-[10px] text-muted-foreground lg:hidden" aria-hidden="true">{i18nT("common.m-9aacec19")}</p> : null}
         <div
           {...restContainerProps}
           ref={containerRef}

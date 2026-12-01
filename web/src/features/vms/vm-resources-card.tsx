@@ -23,6 +23,7 @@ import { emptyQuotaForm, quotaFormFrom, quotaHasValues, quotaSummary, validateVM
 import { queryKeys } from "@/lib/query-keys";
 import { formatBytes } from "@/lib/utils";
 
+import { i18nT } from "@/i18n";
 export function VMResourcesCard({ vm, canMutate, disabledReason }: {
   vm: VM;
   canMutate: boolean;
@@ -68,10 +69,10 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
       void queryClient.invalidateQueries({ queryKey: overviewQueryKey });
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).xmlRoot });
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).metrics });
-      setNotice({ tone: "success", text: `CPU 与内存已更新为 ${updated.vcpus} vCPU / ${formatBytes(updated.memoryBytes)}。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-6308053e", { p0: (updated.vcpus), p1: (formatBytes(updated.memoryBytes)) }) });
     },
     onError: (error) => {
-      setNotice({ tone: "error", text: error instanceof ApiError ? error.message : "更新 CPU 与内存失败，请稍后重试。" });
+      setNotice({ tone: "error", text: error instanceof ApiError ? error.message : i18nT("vms.m-5392a405") });
     },
   });
 
@@ -79,18 +80,18 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
     mutationFn: (devices: VMBootDevice[]) => api.updateVMBoot(vm.uuid, { devices }),
     onSuccess: (updated) => {
       applyUpdatedVM(updated);
-      setNotice({ tone: "success", text: `启动顺序已更新为 ${(updated.bootDevices ?? []).map(bootDeviceLabel).join(" → ")}。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-007e3566", { p0: ((updated.bootDevices ?? []).map(bootDeviceLabel).join(" → ")) }) });
     },
-    onError: (error) => setAdvancedError(error instanceof ApiError ? error.message : "更新启动顺序失败，请稍后重试。"),
+    onError: (error) => setAdvancedError(error instanceof ApiError ? error.message : i18nT("vms.m-ab715563")),
   });
 
   const cpuMutation = useMutation({
     mutationFn: (input: VMCPUUpdateInput) => api.updateVMCPU(vm.uuid, input),
     onSuccess: (updated) => {
       applyUpdatedVM(updated);
-      setNotice({ tone: "success", text: `CPU 型号与拓扑已更新，共 ${(updated.cpuSockets ?? 0) * (updated.cpuCores ?? 0) * (updated.cpuThreads ?? 0)} 个 vCPU。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-8a502cf0", { p0: ((updated.cpuSockets ?? 0) * (updated.cpuCores ?? 0) * (updated.cpuThreads ?? 0)) }) });
     },
-    onError: (error) => setAdvancedError(error instanceof ApiError ? error.message : "更新 CPU 型号与拓扑失败，请稍后重试。"),
+    onError: (error) => setAdvancedError(error instanceof ApiError ? error.message : i18nT("vms.m-1fb5d28a")),
   });
 
   const placementMutation = useMutation({
@@ -98,27 +99,27 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
     onSuccess: (updated) => {
       applyUpdatedVM(updated);
       const summary = placementSummary(placementFormFrom(updated.placement));
-      setNotice({ tone: "success", text: summary ? `性能与拓扑已更新：${summary}。` : "已清除性能拓扑覆盖，恢复 libvirt 自动放置。" });
+      setNotice({ tone: "success", text: summary ? i18nT("vms.m-dea4ded9", { p0: (summary) }) : i18nT("vms.m-81f0f618") });
     },
-    onError: (error) => setAdvancedError(error instanceof ApiError ? error.message : "更新性能与拓扑失败，请稍后重试。"),
+    onError: (error) => setAdvancedError(error instanceof ApiError ? error.message : i18nT("vms.m-4c214899")),
   });
 
   const quotaMutation = useMutation({
     mutationFn: (quota: VMResourceQuota) => api.updateVMResourceQuota(vm.uuid, quota),
     onSuccess: (updated) => {
       applyUpdatedVM(updated);
-      setNotice({ tone: "success", text: `CPU 与内存配额已更新：${quotaSummary(updated.resourceQuota)}。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-6294b1db", { p0: (quotaSummary(updated.resourceQuota)) }) });
     },
-    onError: (error) => setAdvancedError(error instanceof ApiError ? error.message : "更新资源配额失败，请稍后重试。"),
+    onError: (error) => setAdvancedError(error instanceof ApiError ? error.message : i18nT("vms.m-dd1d3986")),
   });
 
   const hardwareMutation = useMutation({
     mutationFn: (hardware: VMHardwareInput) => api.updateVMHardware(vm.uuid, hardware),
     onSuccess: (updated) => {
       applyUpdatedVM(updated);
-      setNotice({ tone: "success", text: `硬件增强已更新：${hardwareSummary({ rng: Boolean(updated.rng), watchdog: updated.watchdog })}。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-3bdb70e6", { p0: (hardwareSummary({ rng: Boolean(updated.rng), watchdog: updated.watchdog })) }) });
     },
-    onError: (error) => setAdvancedError(error instanceof ApiError ? error.message : "更新 RNG/watchdog 失败，请稍后重试。"),
+    onError: (error) => setAdvancedError(error instanceof ApiError ? error.message : i18nT("vms.m-b10e6df1")),
   });
 
   function applyUpdatedVM(updated: VM) {
@@ -153,8 +154,8 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
 
   function submitBoot() {
     const devices = [bootFirst, bootSecond, bootThird].filter((value): value is VMBootDevice => Boolean(value));
-    if (!devices.length) return setAdvancedError("至少选择一个启动设备。");
-    if (new Set(devices).size !== devices.length) return setAdvancedError("启动设备不能重复。");
+    if (!devices.length) return setAdvancedError(i18nT("vms.m-f2568d8b"));
+    if (new Set(devices).size !== devices.length) return setAdvancedError(i18nT("vms.m-9c64d0ed"));
     setAdvancedError("");
     bootMutation.mutate(devices);
   }
@@ -163,23 +164,23 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
     const sockets = Number(cpuSockets);
     const cores = Number(cpuCores);
     const threads = Number(cpuThreads);
-    if (!cpuModel.trim() || !/^[A-Za-z0-9][A-Za-z0-9_.+-]{0,63}$/.test(cpuModel.trim())) return setAdvancedError("CPU 型号格式无效。");
-    if (![sockets, cores, threads].every((value) => Number.isSafeInteger(value) && value > 0)) return setAdvancedError("CPU 插槽、核心和线程数必须为正整数。");
-    if (sockets * cores * threads !== vm.vcpus) return setAdvancedError(`CPU 拓扑乘积必须等于当前 ${vm.vcpus} 个 vCPU。`);
+    if (!cpuModel.trim() || !/^[A-Za-z0-9][A-Za-z0-9_.+-]{0,63}$/.test(cpuModel.trim())) return setAdvancedError(i18nT("vms.m-8e574ad8"));
+    if (![sockets, cores, threads].every((value) => Number.isSafeInteger(value) && value > 0)) return setAdvancedError(i18nT("vms.m-44228224"));
+    if (sockets * cores * threads !== vm.vcpus) return setAdvancedError(i18nT("vms.m-0972ec2d", { p0: (vm.vcpus) }));
     setAdvancedError("");
     cpuMutation.mutate({ model: cpuModel.trim(), sockets, cores, threads });
   }
 
   function submitPlacement() {
     const result = buildPlacement(placementForm, vm.vcpus, Math.round(vm.memoryBytes / (1024 * 1024)));
-    if (!result.input) return setAdvancedError(result.error ?? "请检查性能拓扑配置。");
+    if (!result.input) return setAdvancedError(result.error ?? i18nT("vms.m-632e8af7"));
     setAdvancedError("");
     placementMutation.mutate(result.input);
   }
 
   function submitQuota() {
     const result = validateVMQuota(quotaForm, Math.round(vm.memoryBytes / (1024 * 1024)));
-    if (!result.input) return setAdvancedError(result.error ?? "请检查资源配额配置。");
+    if (!result.input) return setAdvancedError(result.error ?? i18nT("vms.m-5b5b6ab3"));
     setAdvancedError("");
     quotaMutation.mutate(result.input);
   }
@@ -193,7 +194,7 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
     setNotice(null);
     const result = validateVMResources(vm, vcpus, memoryMiB);
     if (!result.input) {
-      setFormError(result.error ?? "请检查输入。");
+      setFormError(result.error ?? i18nT("common.m-d9e18710"));
       return;
     }
     setFormError("");
@@ -205,27 +206,26 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <CardTitle className="flex items-center gap-2"><Cpu className="h-4 w-4 text-primary" />CPU 与内存</CardTitle>
+            <CardTitle className="flex items-center gap-2"><Cpu className="h-4 w-4 text-primary" />{i18nT("vms.m-e442b116")}</CardTitle>
             <CardDescription>
-              {live ? "运行中的虚拟机可在当前最大值内热调整；扩大最大值需要先关机。" : "关机或异常停止的虚拟机会更新持久配置，并在下次启动时生效。"}
+              {live ? i18nT("vms.m-f756757f") : i18nT("vms.m-5492b459")}
             </CardDescription>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" data-testid="vm-resources-max">上限 {limits.vcpus} vCPU / {formatBytes(limits.memoryMiB * 1024 * 1024)}</Badge>
-            <Button type="button" variant="outline" size="sm" data-testid="vm-advanced-config-open" disabled={!canMutate} title={!canMutate ? disabledReason : "修改启动顺序、CPU 型号、NUMA、HugePages 和 CPU 绑定"} onClick={openAdvanced}>
-              <Settings2 className="h-4 w-4" />启动与性能
-            </Button>
+            <Badge variant="outline" data-testid="vm-resources-max">{i18nT("vms.m-05d23208", { p0: (limits.vcpus), p1: (formatBytes(limits.memoryMiB * 1024 * 1024)) })}</Badge>
+            <Button type="button" variant="outline" size="sm" data-testid="vm-advanced-config-open" disabled={!canMutate} title={!canMutate ? disabledReason : i18nT("vms.m-69587ef4")} onClick={openAdvanced}>
+              <Settings2 className="h-4 w-4" />{i18nT("vms.m-8b7d9653")} </Button>
           </div>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg border bg-muted/20 px-3 py-2">
-            <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Cpu className="h-3.5 w-3.5" />当前 vCPU</p>
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Cpu className="h-3.5 w-3.5" />{i18nT("vms.m-f9b7c6c5")}</p>
             <p className="mt-1 text-lg font-semibold tabular-nums" data-testid="vm-resources-current-vcpus">{vm.vcpus}</p>
           </div>
           <div className="rounded-lg border bg-muted/20 px-3 py-2">
-            <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><MemoryStick className="h-3.5 w-3.5" />当前内存</p>
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><MemoryStick className="h-3.5 w-3.5" />{i18nT("vms.m-61441108")}</p>
             <p className="mt-1 text-lg font-semibold tabular-nums" data-testid="vm-resources-current-memory">{formatBytes(vm.memoryBytes)}</p>
           </div>
         </div>
@@ -241,7 +241,7 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="vm-resources-vcpus">vCPU 数量</Label>
+                <Label htmlFor="vm-resources-vcpus">{i18nT("vms.m-eafa36fe")}</Label>
                 <Input
                   id="vm-resources-vcpus"
                   data-testid="vm-resources-vcpus"
@@ -255,7 +255,7 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="vm-resources-memory">内存 (MiB)</Label>
+                <Label htmlFor="vm-resources-memory">{i18nT("common.m-418272f2")}</Label>
                 <Input
                   id="vm-resources-memory"
                   data-testid="vm-resources-memory"
@@ -272,12 +272,12 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-muted-foreground">
                 {live
-                  ? `运行中最多可热调整至 ${limits.vcpus} vCPU / ${formatBytes(limits.memoryMiB * 1024 * 1024)}。`
-                  : "关机状态可以同时扩展持久最大值，重启后使用新配置。"}
+                  ? i18nT("vms.m-024c317a", { p0: (limits.vcpus), p1: (formatBytes(limits.memoryMiB * 1024 * 1024)) })
+                  : i18nT("vms.m-6a8c9ae9")}
               </p>
               <Button type="submit" size="sm" data-testid="vm-resources-save" disabled={mutation.isPending || !vcpus.trim() || !memoryMiB.trim()}>
                 {mutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-                {mutation.isPending ? "正在更新..." : "保存资源"}
+                {mutation.isPending ? i18nT("vms.m-7154d965") : i18nT("vms.m-8a9ec8fd")}
               </Button>
             </div>
             {formError ? <p className="text-xs text-destructive" role="alert" data-testid="vm-resources-error">{formError}</p> : null}
@@ -303,78 +303,78 @@ export function VMResourcesCard({ vm, canMutate, disabledReason }: {
       <Modal
         open={advancedOpen}
         onClose={() => { if (!bootMutation.isPending && !cpuMutation.isPending && !placementMutation.isPending && !quotaMutation.isPending && !hardwareMutation.isPending) setAdvancedOpen(false); }}
-        title="启动、性能与硬件增强"
-        description="启动顺序与资源配额可在线更新；CPU 拓扑、NUMA、HugePages、RNG 和 watchdog 只允许在关机或异常停止状态下修改。"
+        title={i18nT("vms.m-3f7922bc")}
+        description={i18nT("vms.m-5cd3547a")}
         testId="vm-advanced-config-modal"
       >
         <div className="space-y-5">
           <section className="space-y-3">
-            <div><p className="text-sm font-medium">启动顺序</p><p className="mt-0.5 text-xs text-muted-foreground">仅列出当前虚拟机实际存在的设备；留空表示不参与启动顺序。</p></div>
+            <div><p className="text-sm font-medium">{i18nT("vms.m-7815f6d3")}</p><p className="mt-0.5 text-xs text-muted-foreground">{i18nT("vms.m-3b0b1ed2")}</p></div>
             <div className="grid gap-3 sm:grid-cols-3">
               {[
-                { label: "第一启动设备", value: bootFirst, set: setBootFirst },
-                { label: "第二启动设备", value: bootSecond, set: setBootSecond },
-                { label: "第三启动设备", value: bootThird, set: setBootThird },
+                { label: i18nT("vms.m-e5fd98f1"), value: bootFirst, set: setBootFirst },
+                { label: i18nT("vms.m-c3543959"), value: bootSecond, set: setBootSecond },
+                { label: i18nT("vms.m-265c1d6d"), value: bootThird, set: setBootThird },
               ].map((item, index) => (
                 <div key={item.label} className="space-y-2">
                   <Label>{item.label}</Label>
                   <select value={item.value} onChange={(event) => item.set(event.target.value as VMBootDevice | "")} disabled={bootMutation.isPending} data-testid={`vm-boot-device-${index}`} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
-                    <option value="">不使用</option>
+                    <option value="">{i18nT("vms.m-c3f69fac")}</option>
                     {bootDevices.map((device) => <option key={device} value={device}>{bootDeviceLabel(device)}</option>)}
                   </select>
                 </div>
               ))}
             </div>
-            {!bootDevices.length ? <p className="text-xs text-muted-foreground">当前没有可配置的启动设备。</p> : null}
-            <div className="flex justify-end"><Button type="button" size="sm" data-testid="vm-boot-save" disabled={bootMutation.isPending || !bootDevices.length || !vm.persistent} onClick={submitBoot}>{bootMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{bootMutation.isPending ? "正在保存..." : "保存启动顺序"}</Button></div>
+            {!bootDevices.length ? <p className="text-xs text-muted-foreground">{i18nT("vms.m-2444df1b")}</p> : null}
+            <div className="flex justify-end"><Button type="button" size="sm" data-testid="vm-boot-save" disabled={bootMutation.isPending || !bootDevices.length || !vm.persistent} onClick={submitBoot}>{bootMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{bootMutation.isPending ? i18nT("vms.m-d8d9e214") : i18nT("vms.m-1f9c602d")}</Button></div>
           </section>
 
           <section className="space-y-3 border-t pt-5">
-            <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-medium">CPU 型号与拓扑</p><p className="mt-0.5 text-xs text-muted-foreground">CPU 拓扑乘积必须等于当前 {vm.vcpus} 个 vCPU。</p></div><Badge variant={cpuEditable ? "outline" : "warning"}>{cpuEditable ? "可修改" : "需先关机"}</Badge></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-medium">{i18nT("vms.m-75857172")}</p><p className="mt-0.5 text-xs text-muted-foreground">{i18nT("vms.m-0d68d679", { p0: (vm.vcpus) })}</p></div><Badge variant={cpuEditable ? "outline" : "warning"}>{cpuEditable ? i18nT("vms.m-f774118d") : i18nT("vms.m-d1ebddac")}</Badge></div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="space-y-2 sm:col-span-2"><Label htmlFor="vm-cpu-model">CPU 型号</Label><Input id="vm-cpu-model" data-testid="vm-cpu-model" list="vm-cpu-model-options" value={cpuModel} onChange={(event) => setCpuModel(event.target.value)} disabled={!cpuEditable || cpuMutation.isPending} placeholder="host-model" /><datalist id="vm-cpu-model-options"><option value="host-model" /><option value="host-passthrough" /><option value="Skylake-Client" /><option value="Cascadelake-Server" /><option value="EPYC" /></datalist></div>
-              {[{ label: "插槽", value: cpuSockets, set: setCpuSockets, testId: "vm-cpu-sockets" }, { label: "每插槽核心", value: cpuCores, set: setCpuCores, testId: "vm-cpu-cores" }, { label: "每核心线程", value: cpuThreads, set: setCpuThreads, testId: "vm-cpu-threads" }].map((field) => (
+              <div className="space-y-2 sm:col-span-2"><Label htmlFor="vm-cpu-model">{i18nT("common.m-cfea5eb7")}</Label><Input id="vm-cpu-model" data-testid="vm-cpu-model" list="vm-cpu-model-options" value={cpuModel} onChange={(event) => setCpuModel(event.target.value)} disabled={!cpuEditable || cpuMutation.isPending} placeholder="host-model" /><datalist id="vm-cpu-model-options"><option value="host-model" /><option value="host-passthrough" /><option value="Skylake-Client" /><option value="Cascadelake-Server" /><option value="EPYC" /></datalist></div>
+              {[{ label: i18nT("vms.m-911ac3d3"), value: cpuSockets, set: setCpuSockets, testId: "vm-cpu-sockets" }, { label: i18nT("vms.m-d391ab41"), value: cpuCores, set: setCpuCores, testId: "vm-cpu-cores" }, { label: i18nT("vms.m-68235b3a"), value: cpuThreads, set: setCpuThreads, testId: "vm-cpu-threads" }].map((field) => (
                 <div key={field.label} className="space-y-2"><Label htmlFor={field.testId}>{field.label}</Label><Input id={field.testId} data-testid={field.testId} type="number" min={1} step={1} value={field.value} onChange={(event) => field.set(event.target.value)} disabled={!cpuEditable || cpuMutation.isPending} /></div>
               ))}
             </div>
-            {!cpuEditable ? <p className="text-xs text-muted-foreground">当前状态不支持修改 CPU 型号与拓扑，请先正常关机。</p> : null}
-            <div className="flex justify-end"><Button type="button" size="sm" data-testid="vm-cpu-save" disabled={!cpuEditable || cpuMutation.isPending} onClick={submitCPU}>{cpuMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{cpuMutation.isPending ? "正在保存..." : "保存 CPU 配置"}</Button></div>
+            {!cpuEditable ? <p className="text-xs text-muted-foreground">{i18nT("vms.m-19846842")}</p> : null}
+            <div className="flex justify-end"><Button type="button" size="sm" data-testid="vm-cpu-save" disabled={!cpuEditable || cpuMutation.isPending} onClick={submitCPU}>{cpuMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{cpuMutation.isPending ? i18nT("vms.m-d8d9e214") : i18nT("vms.m-b8dd7959")}</Button></div>
           </section>
 
           <section className="space-y-3 border-t pt-5">
-            <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-medium">NUMA、HugePages 与 CPU 绑定</p><p className="mt-0.5 text-xs text-muted-foreground">留空表示自动放置；显式 NUMA 会写入客户机拓扑和内存后端。</p></div><Badge variant={cpuEditable ? "outline" : "warning"}>{cpuEditable ? "可修改" : "需先关机"}</Badge></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-medium">{i18nT("vms.m-7b01e2ea")}</p><p className="mt-0.5 text-xs text-muted-foreground">{i18nT("vms.m-f7a4c7e5")}</p></div><Badge variant={cpuEditable ? "outline" : "warning"}>{cpuEditable ? i18nT("vms.m-f774118d") : i18nT("vms.m-d1ebddac")}</Badge></div>
             <VMPlacementFields form={placementForm} onChange={(next) => { setPlacementForm(next); setAdvancedError(""); }} vcpus={vm.vcpus} memoryMiB={Math.round(vm.memoryBytes / (1024 * 1024))} disabled={!cpuEditable || placementMutation.isPending} prefix="vm-placement" />
-            <div className="flex justify-end"><Button type="button" size="sm" data-testid="vm-placement-save" disabled={!cpuEditable || placementMutation.isPending} onClick={submitPlacement}>{placementMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{placementMutation.isPending ? "正在保存..." : "保存性能拓扑"}</Button></div>
+            <div className="flex justify-end"><Button type="button" size="sm" data-testid="vm-placement-save" disabled={!cpuEditable || placementMutation.isPending} onClick={submitPlacement}>{placementMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{placementMutation.isPending ? i18nT("vms.m-d8d9e214") : i18nT("vms.m-c7c47040")}</Button></div>
           </section>
 
           <section className="space-y-3 border-t pt-5">
-            <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-medium">CPU 与内存配额</p><p className="mt-0.5 text-xs text-muted-foreground">配额通过 cgroup 限制调度权重与内存上下限；留空或 0 表示恢复默认。CPU 时间单位为微秒。</p></div><Badge variant={quotaEditable ? "outline" : "warning"}>{quotaEditable ? live ? "可在线更新" : "保存到持久配置" : "当前不可修改"}</Badge></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-medium">{i18nT("vms.m-78fef2b0")}</p><p className="mt-0.5 text-xs text-muted-foreground">{i18nT("vms.m-1e469ede")}</p></div><Badge variant={quotaEditable ? "outline" : "warning"}>{quotaEditable ? live ? i18nT("vms.m-3d108f3f") : i18nT("vms.m-8ced2153") : i18nT("vms.m-1f55a236")}</Badge></div>
             <div className="grid gap-3 sm:grid-cols-2">
               {[
                 { key: "cpuShares", label: "CPU shares (2-262144)", testId: "vm-quota-shares" },
-                { key: "cpuQuota", label: "CPU quota (微秒)", testId: "vm-quota-quota" },
-                { key: "cpuPeriod", label: "CPU period (1000-1000000 微秒)", testId: "vm-quota-period" },
-                { key: "memoryHardLimitMiB", label: "内存硬限制 (MiB)", testId: "vm-quota-memory-hard" },
-                { key: "memorySoftLimitMiB", label: "内存软限制 (MiB)", testId: "vm-quota-memory-soft" },
+                { key: "cpuQuota", label: i18nT("vms.m-271d01be"), testId: "vm-quota-quota" },
+                { key: "cpuPeriod", label: i18nT("vms.m-c77b6a70"), testId: "vm-quota-period" },
+                { key: "memoryHardLimitMiB", label: i18nT("vms.m-b5ef390a"), testId: "vm-quota-memory-hard" },
+                { key: "memorySoftLimitMiB", label: i18nT("vms.m-49258a00"), testId: "vm-quota-memory-soft" },
               ].map((field) => (
-                <div key={field.key} className="space-y-2"><Label htmlFor={field.testId}>{field.label}</Label><Input id={field.testId} data-testid={field.testId} type="number" min={0} step={1} value={quotaForm[field.key as keyof QuotaFormState]} placeholder="默认" onChange={(event) => setQuotaForm((current) => ({ ...current, [field.key]: event.target.value }))} disabled={quotaMutation.isPending || !quotaEditable} /></div>
+                <div key={field.key} className="space-y-2"><Label htmlFor={field.testId}>{field.label}</Label><Input id={field.testId} data-testid={field.testId} type="number" min={0} step={1} value={quotaForm[field.key as keyof QuotaFormState]} placeholder={i18nT("common.m-c8d09cf9")} onChange={(event) => setQuotaForm((current) => ({ ...current, [field.key]: event.target.value }))} disabled={quotaMutation.isPending || !quotaEditable} /></div>
               ))}
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs text-muted-foreground">当前：{quotaSummary(vm.resourceQuota)}</p><Button type="button" size="sm" variant="outline" data-testid="vm-quota-save" disabled={quotaMutation.isPending || !quotaEditable} onClick={submitQuota}>{quotaMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{quotaMutation.isPending ? "正在保存..." : quotaHasValues(quotaForm) ? "保存配额" : "清除配额"}</Button></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs text-muted-foreground">{i18nT("vms.m-c4a7667b", { p0: (quotaSummary(vm.resourceQuota)) })}</p><Button type="button" size="sm" variant="outline" data-testid="vm-quota-save" disabled={quotaMutation.isPending || !quotaEditable} onClick={submitQuota}>{quotaMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{quotaMutation.isPending ? i18nT("vms.m-d8d9e214") : quotaHasValues(quotaForm) ? i18nT("vms.m-335a6dd2") : i18nT("vms.m-81451a42")}</Button></div>
           </section>
 
           <section className="space-y-3 border-t pt-5">
-            <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-medium">RNG 与 watchdog</p><p className="mt-0.5 text-xs text-muted-foreground">RNG 使用宿主机 /dev/urandom；watchdog 在客户机失联时按动作触发。修改后从下次启动生效。</p></div><Badge variant={cpuEditable ? "outline" : "warning"}>{cpuEditable ? "可修改" : "需先关机"}</Badge></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-sm font-medium">{i18nT("vms.m-cfaa8448")}</p><p className="mt-0.5 text-xs text-muted-foreground">{i18nT("vms.m-127261fb")}</p></div><Badge variant={cpuEditable ? "outline" : "warning"}>{cpuEditable ? i18nT("vms.m-f774118d") : i18nT("vms.m-d1ebddac")}</Badge></div>
             <label className="flex items-start gap-3 rounded-lg border p-3 text-sm">
-              <input type="checkbox" aria-label="启用 RNG" className="mt-0.5 h-4 w-4" checked={hardwareForm.rng} onChange={(event) => setHardwareForm((current) => ({ ...current, rng: event.target.checked }))} disabled={!cpuEditable || hardwareMutation.isPending} />
-              <span><span className="block font-medium">随机数生成器 (RNG)</span><span className="mt-0.5 block text-xs text-muted-foreground">为使用 virtio-rng 的客户机提供熵源。</span></span>
+              <input type="checkbox" aria-label={i18nT("vms.m-c7ece980")} className="mt-0.5 h-4 w-4" checked={hardwareForm.rng} onChange={(event) => setHardwareForm((current) => ({ ...current, rng: event.target.checked }))} disabled={!cpuEditable || hardwareMutation.isPending} />
+              <span><span className="block font-medium">{i18nT("vms.m-d65718ec")}</span><span className="mt-0.5 block text-xs text-muted-foreground">{i18nT("vms.m-68d7ec97")}</span></span>
             </label>
             <label className="flex items-start gap-3 rounded-lg border p-3 text-sm">
-              <input type="checkbox" aria-label="启用 watchdog" className="mt-0.5 h-4 w-4" checked={hardwareForm.watchdogEnabled} onChange={(event) => setHardwareForm((current) => ({ ...current, watchdogEnabled: event.target.checked }))} disabled={!cpuEditable || hardwareMutation.isPending} />
-              <span><span className="block font-medium">Watchdog</span><span className="mt-0.5 block text-xs text-muted-foreground">Watchdog 需要客户机驱动在启动后主动喂狗。</span></span>
+              <input type="checkbox" aria-label={i18nT("vms.m-89e5cb92")} className="mt-0.5 h-4 w-4" checked={hardwareForm.watchdogEnabled} onChange={(event) => setHardwareForm((current) => ({ ...current, watchdogEnabled: event.target.checked }))} disabled={!cpuEditable || hardwareMutation.isPending} />
+              <span><span className="block font-medium">Watchdog</span><span className="mt-0.5 block text-xs text-muted-foreground">{i18nT("vms.m-51b66ba2")}</span></span>
             </label>
-            {hardwareForm.watchdogEnabled ? <div className="grid gap-3 sm:grid-cols-2"><div className="space-y-2"><Label htmlFor="vm-watchdog-model">型号</Label><select id="vm-watchdog-model" data-testid="vm-watchdog-model" value={hardwareForm.watchdogModel} onChange={(event) => setHardwareForm((current) => ({ ...current, watchdogModel: event.target.value as HardwareFormState["watchdogModel"] }))} disabled={!cpuEditable || hardwareMutation.isPending} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"><option value="i6300esb">i6300esb (PCI)</option><option value="ib700">ib700 (ISA)</option></select></div><div className="space-y-2"><Label htmlFor="vm-watchdog-action">超时动作</Label><select id="vm-watchdog-action" data-testid="vm-watchdog-action" value={hardwareForm.watchdogAction} onChange={(event) => setHardwareForm((current) => ({ ...current, watchdogAction: event.target.value as HardwareFormState["watchdogAction"] }))} disabled={!cpuEditable || hardwareMutation.isPending} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"><option value="reset">reset</option><option value="shutdown">shutdown</option><option value="poweroff">poweroff</option><option value="pause">pause</option><option value="dump">dump</option></select></div></div> : null}
-            <div className="flex justify-end"><Button type="button" size="sm" data-testid="vm-hardware-save" disabled={!cpuEditable || hardwareMutation.isPending} onClick={submitHardware}>{hardwareMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{hardwareMutation.isPending ? "正在保存..." : "保存硬件增强"}</Button></div>
+            {hardwareForm.watchdogEnabled ? <div className="grid gap-3 sm:grid-cols-2"><div className="space-y-2"><Label htmlFor="vm-watchdog-model">{i18nT("vms.m-0132ce72")}</Label><select id="vm-watchdog-model" data-testid="vm-watchdog-model" value={hardwareForm.watchdogModel} onChange={(event) => setHardwareForm((current) => ({ ...current, watchdogModel: event.target.value as HardwareFormState["watchdogModel"] }))} disabled={!cpuEditable || hardwareMutation.isPending} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"><option value="i6300esb">i6300esb (PCI)</option><option value="ib700">ib700 (ISA)</option></select></div><div className="space-y-2"><Label htmlFor="vm-watchdog-action">{i18nT("vms.m-bf889adc")}</Label><select id="vm-watchdog-action" data-testid="vm-watchdog-action" value={hardwareForm.watchdogAction} onChange={(event) => setHardwareForm((current) => ({ ...current, watchdogAction: event.target.value as HardwareFormState["watchdogAction"] }))} disabled={!cpuEditable || hardwareMutation.isPending} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"><option value="reset">reset</option><option value="shutdown">shutdown</option><option value="poweroff">poweroff</option><option value="pause">pause</option><option value="dump">dump</option></select></div></div> : null}
+            <div className="flex justify-end"><Button type="button" size="sm" data-testid="vm-hardware-save" disabled={!cpuEditable || hardwareMutation.isPending} onClick={submitHardware}>{hardwareMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{hardwareMutation.isPending ? i18nT("vms.m-d8d9e214") : i18nT("vms.m-8579c179")}</Button></div>
           </section>
 
           {advancedError ? <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{advancedError}</p> : null}
@@ -393,7 +393,7 @@ function availableBootDevices(vm: VM): VMBootDevice[] {
 }
 
 function bootDeviceLabel(device: VMBootDevice) {
-  if (device === "hd") return "硬盘";
-  if (device === "cdrom") return "光盘";
-  return "网络";
+  if (device === "hd") return i18nT("vms.m-90312df4");
+  if (device === "cdrom") return i18nT("vms.m-efe94b93");
+  return i18nT("common.m-0cbda6b5");
 }

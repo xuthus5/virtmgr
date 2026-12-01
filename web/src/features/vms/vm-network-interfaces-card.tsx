@@ -24,6 +24,7 @@ import { overviewQueryKey } from "@/features/overview/use-overview-query";
 import { vmQueryKey } from "@/features/vms/use-vm-query";
 import { queryKeys } from "@/lib/query-keys";
 
+import { i18nT, i18nTN } from "@/i18n";
 export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
   vm: VM;
   canMutate: boolean;
@@ -61,9 +62,9 @@ export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
     mutationFn: () => api.attachVMNetwork(vm.uuid, { network: selectedNetwork, model }),
     onSuccess: (updated) => {
       invalidate(updated);
-      setNotice({ tone: "success", text: `已向虚拟机附加网络 ${selectedNetwork}。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-219540fd", { p0: (selectedNetwork) }) });
     },
-    onError: (cause) => setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : "附加网卡失败，请稍后重试。" }),
+    onError: (cause) => setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : i18nT("vms.m-c463d01b") }),
   });
 
   const detachMutation = useMutation({
@@ -71,9 +72,9 @@ export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
     onSuccess: (updated, mac) => {
       invalidate(updated);
       setDetachMAC(null);
-      setNotice({ tone: "success", text: `网卡 ${mac} 已移除。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-c102f5ba", { p0: (mac) }) });
     },
-    onError: (cause) => setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : "移除网卡失败，请稍后重试。" }),
+    onError: (cause) => setNotice({ tone: "error", text: cause instanceof ApiError ? cause.message : i18nT("vms.m-41d4ef4b") }),
   });
 
   const qosMutation = useMutation({
@@ -82,9 +83,9 @@ export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
       invalidate(updated);
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).configVersions });
       setQosInterface(null);
-      setNotice({ tone: "success", text: `网卡 ${variables.mac} 的带宽限制已更新。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-56c3da08", { p0: (variables.mac) }) });
     },
-    onError: (cause) => setQosError(cause instanceof ApiError ? cause.message : "更新网卡带宽限制失败，请稍后重试。"),
+    onError: (cause) => setQosError(cause instanceof ApiError ? cause.message : i18nT("vms.m-9a9db9af")),
   });
 
   const modelMutation = useMutation({
@@ -93,9 +94,9 @@ export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
       invalidate(updated);
       void queryClient.invalidateQueries({ queryKey: queryKeys.vm(vm.uuid).configVersions });
       setModelInterface(null);
-      setNotice({ tone: "success", text: `网卡 ${variables.mac} 的型号已更新为 ${variables.nextModel}。` });
+      setNotice({ tone: "success", text: i18nT("vms.m-e6f9c851", { p0: (variables.mac), p1: (variables.nextModel) }) });
     },
-    onError: (cause) => setModelError(cause instanceof ApiError ? cause.message : "更新网卡型号失败，请稍后重试。"),
+    onError: (cause) => setModelError(cause instanceof ApiError ? cause.message : i18nT("vms.m-fbb412fd")),
   });
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -126,23 +127,23 @@ export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
     const outboundPeak = parseQosMiB(qosOutboundPeak);
     const outboundBurst = parseQosMiB(qosOutboundBurst);
     if ([inbound, inboundPeak, inboundBurst, outbound, outboundPeak, outboundBurst].some((value) => value === null)) {
-      setQosError("请输入非负数值，带宽单位为 MiB/s，突发缓冲单位为 MiB。");
+      setQosError(i18nT("vms.m-72106840"));
       return;
     }
     if (((inboundPeak ?? 0) > 0 || (inboundBurst ?? 0) > 0) && (inbound ?? 0) === 0) {
-      setQosError("配置入站峰值或突发缓冲时，必须填写入站平均值。");
+      setQosError(i18nT("vms.m-971de0fb"));
       return;
     }
     if (((outboundPeak ?? 0) > 0 || (outboundBurst ?? 0) > 0) && (outbound ?? 0) === 0) {
-      setQosError("配置出站峰值或突发缓冲时，必须填写出站平均值。");
+      setQosError(i18nT("vms.m-e3c6c929"));
       return;
     }
     if ((inboundPeak ?? 0) > 0 && (inboundPeak ?? 0) < (inbound ?? 0)) {
-      setQosError("入站峰值不能小于入站平均值。");
+      setQosError(i18nT("vms.m-5ff06a2b"));
       return;
     }
     if ((outboundPeak ?? 0) > 0 && (outboundPeak ?? 0) < (outbound ?? 0)) {
-      setQosError("出站峰值不能小于出站平均值。");
+      setQosError(i18nT("vms.m-de8229c2"));
       return;
     }
     setQosError("");
@@ -172,23 +173,23 @@ export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <CardTitle className="flex items-center gap-2"><Network className="h-4 w-4 text-primary" />网络接口</CardTitle>
-            <CardDescription>附加或移除虚拟网卡。运行中的虚拟机会尝试热插拔，关机虚拟机写入持久配置；最后一个网卡不可移除。</CardDescription>
+            <CardTitle className="flex items-center gap-2"><Network className="h-4 w-4 text-primary" />{i18nT("common.m-481ce9b7")}</CardTitle>
+            <CardDescription>{i18nT("vms.m-ebd9c619")}</CardDescription>
           </div>
-          <Badge variant="outline">{vm.interfaces.length} 个接口</Badge>
+          <Badge variant="outline">{i18nT("vms.m-28635ad9", { p0: (vm.interfaces.length) })}</Badge>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
         {canMutate ? (
           <form className="flex flex-col gap-3 rounded-lg border bg-muted/20 p-4 md:flex-row md:items-end" onSubmit={submit} data-testid="vm-network-attach-form">
             <div className="min-w-0 flex-1 space-y-2">
-              <label htmlFor="vm-network-attach-network" className="text-sm font-medium">虚拟网络</label>
+              <label htmlFor="vm-network-attach-network" className="text-sm font-medium">{i18nT("common.m-e462953b")}</label>
               <select id="vm-network-attach-network" data-testid="vm-network-attach-network" value={selectedNetwork} onChange={(event) => setNetwork(event.target.value)} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
                 {networks.map((item) => <option key={item.name} value={item.name}>{item.name} · {item.forwardMode || "isolated"}</option>)}
               </select>
             </div>
             <div className="space-y-2">
-              <label htmlFor="vm-network-attach-model" className="text-sm font-medium">网卡型号</label>
+              <label htmlFor="vm-network-attach-model" className="text-sm font-medium">{i18nT("vms.m-c4ef334e")}</label>
               <select id="vm-network-attach-model" data-testid="vm-network-attach-model" value={model} onChange={(event) => setModel(event.target.value as VMNICModel)} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
                 <option value="virtio">virtio</option>
                 <option value="e1000">e1000</option>
@@ -196,9 +197,9 @@ export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
             </div>
             <Button type="submit" size="sm" data-testid="vm-network-attach-submit" disabled={attachMutation.isPending || !selectedNetwork}>
               {attachMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Network className="h-4 w-4" />}
-              {attachMutation.isPending ? "正在附加..." : "附加网卡"}
+              {attachMutation.isPending ? i18nT("vms.m-516a6806") : i18nT("vms.m-8e33f1aa")}
             </Button>
-            <Button type="button" variant="ghost" size="icon-sm" aria-label="刷新虚拟网络" title="刷新虚拟网络" disabled={networksQuery.isFetching} onClick={() => void networksQuery.refetch()}>
+            <Button type="button" variant="ghost" size="icon-sm" aria-label={i18nT("vms.m-597ddeaf")} title={i18nT("vms.m-597ddeaf")} disabled={networksQuery.isFetching} onClick={() => void networksQuery.refetch()}>
               <RefreshCw className={networksQuery.isFetching ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
             </Button>
           </form>
@@ -212,7 +213,7 @@ export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
 
         {vm.interfaces.length ? (
           <Table className="min-w-[760px]">
-            <TableHeader><TableRow><TableHead>类型</TableHead><TableHead>来源</TableHead><TableHead>MAC</TableHead><TableHead>模型</TableHead><TableHead>PCI 地址</TableHead><TableHead className="text-right">操作</TableHead></TableRow></TableHeader>
+            <TableHeader><TableRow><TableHead>{i18nT("common.m-e4e46c72")}</TableHead><TableHead>{i18nT("common.m-c63f79e6")}</TableHead><TableHead>MAC</TableHead><TableHead>{i18nT("vms.m-98fd0cbd")}</TableHead><TableHead>{i18nT("vms.m-b840c58a")}</TableHead><TableHead className="text-right">{i18nT("common.m-f3ea6d34")}</TableHead></TableRow></TableHeader>
             <TableBody>{vm.interfaces.map((item, index) => (
               <TableRow key={`${item.mac || "nic"}-${index}`} data-testid={`vm-network-row-${item.mac || index}`}>
                 <TableCell>{item.type || "-"}</TableCell>
@@ -222,13 +223,12 @@ export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
                 <TableCell className="font-mono text-xs text-muted-foreground">{item.address || "-"}</TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-1">
-                    <Button type="button" variant={item.qos ? "outline" : "ghost"} size="sm" aria-label={`配置网卡 ${item.mac || index} 带宽`} data-testid={`vm-network-qos-${item.mac || index}`} disabled={!canMutate || !item.mac || qosMutation.isPending} title={!item.mac ? "网卡没有 MAC 地址" : disabledReason || "配置入站和出站带宽限制"} onClick={() => openQoS(item)}>
-                      <Gauge className="h-3.5 w-3.5" />带宽
-                    </Button>
-                    <Button type="button" variant="ghost" size="icon-sm" aria-label={`修改网卡 ${item.mac || index} 型号`} data-testid={`vm-network-model-${item.mac || index}`} disabled={!canMutate || !modelEditAllowed || !item.mac || modelMutation.isPending} title={!modelEditAllowed ? "仅支持修改已关机或异常停止的持久虚拟机网卡型号" : !item.mac ? "网卡没有 MAC 地址" : disabledReason || "修改网卡型号"} onClick={() => openModel(item)}>
+                    <Button type="button" variant={item.qos ? "outline" : "ghost"} size="sm" aria-label={i18nT("vms.m-b09e4102", { p0: (item.mac || index) })} data-testid={`vm-network-qos-${item.mac || index}`} disabled={!canMutate || !item.mac || qosMutation.isPending} title={!item.mac ? i18nT("vms.m-9e66e1e0") : disabledReason || i18nT("vms.m-fee501e7")} onClick={() => openQoS(item)}>
+                      <Gauge className="h-3.5 w-3.5" />{i18nT("vms.m-ae436c28")} </Button>
+                    <Button type="button" variant="ghost" size="icon-sm" aria-label={i18nT("vms.m-7994f79e", { p0: (item.mac || index) })} data-testid={`vm-network-model-${item.mac || index}`} disabled={!canMutate || !modelEditAllowed || !item.mac || modelMutation.isPending} title={!modelEditAllowed ? i18nT("vms.m-ced69489") : !item.mac ? i18nT("vms.m-9e66e1e0") : disabledReason || i18nT("vms.m-0034d34c")} onClick={() => openModel(item)}>
                       <Pencil className="h-4 w-4" />
                     </Button>
-                    <Button type="button" variant="ghost" size="icon-sm" aria-label={`移除网卡 ${item.mac || index}`} data-testid={`vm-network-detach-${item.mac || index}`} disabled={!canMutate || !item.mac || vm.interfaces.length <= 1 || detachMutation.isPending} title={vm.interfaces.length <= 1 ? "至少保留一个网络接口" : !item.mac ? "网卡没有 MAC 地址" : disabledReason || "移除网卡"} onClick={() => setDetachMAC(item.mac || null)}>
+                    <Button type="button" variant="ghost" size="icon-sm" aria-label={i18nT("vms.m-d17c76c8", { p0: (item.mac || index) })} data-testid={`vm-network-detach-${item.mac || index}`} disabled={!canMutate || !item.mac || vm.interfaces.length <= 1 || detachMutation.isPending} title={vm.interfaces.length <= 1 ? i18nT("vms.m-41427d27") : !item.mac ? i18nT("vms.m-9e66e1e0") : disabledReason || i18nT("vms.m-54d94e6a")} onClick={() => setDetachMAC(item.mac || null)}>
                       <Unplug className="h-4 w-4" />
                     </Button>
                   </div>
@@ -236,48 +236,47 @@ export function VMNetworkInterfacesCard({ vm, canMutate, disabledReason }: {
               </TableRow>
             ))}</TableBody>
           </Table>
-        ) : <p className="text-sm text-muted-foreground">当前虚拟机没有网络接口。</p>}
+        ) : <p className="text-sm text-muted-foreground">{i18nT("vms.m-c07c266d")}</p>}
       </CardContent>
 
       <AlertDialog open={detachMAC !== null} onOpenChange={(open) => { if (!open) setDetachMAC(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>移除网络接口？</AlertDialogTitle>
-            <AlertDialogDescription>将从 <span className="font-medium text-foreground">{vm.name}</span> 移除 MAC 为 <span className="font-mono text-foreground">{detachMAC}</span> 的网卡。运行中的虚拟机将尝试热拔除。</AlertDialogDescription>
+            <AlertDialogTitle>{i18nT("vms.m-3c3abd40")}</AlertDialogTitle>
+            <AlertDialogDescription>{i18nT("common.m-822bf46b")} <span className="font-medium text-foreground">{vm.name}</span> {i18nT("vms.m-ed8bfbc9")} <span className="font-mono text-foreground">{detachMAC}</span> {i18nT("vms.m-9b4a499c")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogCancel>{i18nT("common.m-4d0b4688")}</AlertDialogCancel>
             <Button variant="destructive" disabled={detachMutation.isPending} onClick={() => { if (detachMAC) detachMutation.mutate(detachMAC); }}>
-              {detachMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Unplug className="h-4 w-4" />}确认移除
-            </Button>
+              {i18nTN("common.m-5f7c1714", { p0: (detachMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Unplug className="h-4 w-4" />) })} </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
-      <Modal open={qosInterface !== null} onClose={() => { if (!qosMutation.isPending) setQosInterface(null); }} title={`网卡带宽限制 · ${qosInterface?.mac || ""}`} description="通过 libvirt interface bandwidth 限制入站与出站速率。平均值和峰值单位为 MiB/s，burst 为突发缓冲 MiB；全部清零可移除限制。" testId="vm-network-qos-modal" footer={<><Button variant="ghost" disabled={qosMutation.isPending} onClick={() => setQosInterface(null)}>取消</Button><Button data-testid="vm-network-qos-submit" disabled={qosMutation.isPending} onClick={submitQoS}>{qosMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Gauge className="h-4 w-4" />}{qosMutation.isPending ? "正在保存..." : "保存限制"}</Button></>}>
+      <Modal open={qosInterface !== null} onClose={() => { if (!qosMutation.isPending) setQosInterface(null); }} title={i18nT("vms.m-de2d31b0", { p0: (qosInterface?.mac || "") })} description={i18nT("vms.m-881941d5")} testId="vm-network-qos-modal" footer={<><Button variant="ghost" disabled={qosMutation.isPending} onClick={() => setQosInterface(null)}>{i18nT("common.m-4d0b4688")}</Button><Button data-testid="vm-network-qos-submit" disabled={qosMutation.isPending} onClick={submitQoS}>{qosMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Gauge className="h-4 w-4" />}{qosMutation.isPending ? i18nT("vms.m-d8d9e214") : i18nT("vms.m-33f8ffea")}</Button></>}>
         <div className="space-y-4">
-          <section className="space-y-3"><p className="text-sm font-medium">入站</p><div className="grid gap-3 sm:grid-cols-3">
-            <div className="space-y-2"><Label htmlFor="vm-network-qos-in">平均 (MiB/s)</Label><Input id="vm-network-qos-in" data-testid="vm-network-qos-in" type="number" min={0} step="any" value={qosInbound} onChange={(event) => setQosInbound(event.target.value)} disabled={qosMutation.isPending} /></div>
-            <div className="space-y-2"><Label htmlFor="vm-network-qos-in-peak">峰值 (MiB/s)</Label><Input id="vm-network-qos-in-peak" data-testid="vm-network-qos-in-peak" type="number" min={0} step="any" value={qosInboundPeak} onChange={(event) => setQosInboundPeak(event.target.value)} disabled={qosMutation.isPending} /></div>
-            <div className="space-y-2"><Label htmlFor="vm-network-qos-in-burst">突发缓冲 (MiB)</Label><Input id="vm-network-qos-in-burst" data-testid="vm-network-qos-in-burst" type="number" min={0} step="any" value={qosInboundBurst} onChange={(event) => setQosInboundBurst(event.target.value)} disabled={qosMutation.isPending} /></div>
+          <section className="space-y-3"><p className="text-sm font-medium">{i18nT("vms.m-1057bbf4")}</p><div className="grid gap-3 sm:grid-cols-3">
+            <div className="space-y-2"><Label htmlFor="vm-network-qos-in">{i18nT("vms.m-8f91c19c")}</Label><Input id="vm-network-qos-in" data-testid="vm-network-qos-in" type="number" min={0} step="any" value={qosInbound} onChange={(event) => setQosInbound(event.target.value)} disabled={qosMutation.isPending} /></div>
+            <div className="space-y-2"><Label htmlFor="vm-network-qos-in-peak">{i18nT("vms.m-abbf19ff")}</Label><Input id="vm-network-qos-in-peak" data-testid="vm-network-qos-in-peak" type="number" min={0} step="any" value={qosInboundPeak} onChange={(event) => setQosInboundPeak(event.target.value)} disabled={qosMutation.isPending} /></div>
+            <div className="space-y-2"><Label htmlFor="vm-network-qos-in-burst">{i18nT("vms.m-877b2222")}</Label><Input id="vm-network-qos-in-burst" data-testid="vm-network-qos-in-burst" type="number" min={0} step="any" value={qosInboundBurst} onChange={(event) => setQosInboundBurst(event.target.value)} disabled={qosMutation.isPending} /></div>
           </div></section>
-          <section className="space-y-3 border-t pt-4"><p className="text-sm font-medium">出站</p><div className="grid gap-3 sm:grid-cols-3">
-            <div className="space-y-2"><Label htmlFor="vm-network-qos-out">平均 (MiB/s)</Label><Input id="vm-network-qos-out" data-testid="vm-network-qos-out" type="number" min={0} step="any" value={qosOutbound} onChange={(event) => setQosOutbound(event.target.value)} disabled={qosMutation.isPending} /></div>
-            <div className="space-y-2"><Label htmlFor="vm-network-qos-out-peak">峰值 (MiB/s)</Label><Input id="vm-network-qos-out-peak" data-testid="vm-network-qos-out-peak" type="number" min={0} step="any" value={qosOutboundPeak} onChange={(event) => setQosOutboundPeak(event.target.value)} disabled={qosMutation.isPending} /></div>
-            <div className="space-y-2"><Label htmlFor="vm-network-qos-out-burst">突发缓冲 (MiB)</Label><Input id="vm-network-qos-out-burst" data-testid="vm-network-qos-out-burst" type="number" min={0} step="any" value={qosOutboundBurst} onChange={(event) => setQosOutboundBurst(event.target.value)} disabled={qosMutation.isPending} /></div>
+          <section className="space-y-3 border-t pt-4"><p className="text-sm font-medium">{i18nT("vms.m-c9b439d7")}</p><div className="grid gap-3 sm:grid-cols-3">
+            <div className="space-y-2"><Label htmlFor="vm-network-qos-out">{i18nT("vms.m-8f91c19c")}</Label><Input id="vm-network-qos-out" data-testid="vm-network-qos-out" type="number" min={0} step="any" value={qosOutbound} onChange={(event) => setQosOutbound(event.target.value)} disabled={qosMutation.isPending} /></div>
+            <div className="space-y-2"><Label htmlFor="vm-network-qos-out-peak">{i18nT("vms.m-abbf19ff")}</Label><Input id="vm-network-qos-out-peak" data-testid="vm-network-qos-out-peak" type="number" min={0} step="any" value={qosOutboundPeak} onChange={(event) => setQosOutboundPeak(event.target.value)} disabled={qosMutation.isPending} /></div>
+            <div className="space-y-2"><Label htmlFor="vm-network-qos-out-burst">{i18nT("vms.m-877b2222")}</Label><Input id="vm-network-qos-out-burst" data-testid="vm-network-qos-out-burst" type="number" min={0} step="any" value={qosOutboundBurst} onChange={(event) => setQosOutboundBurst(event.target.value)} disabled={qosMutation.isPending} /></div>
           </div></section>
           {qosError ? <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{qosError}</p> : null}
         </div>
       </Modal>
 
-      <Modal open={modelInterface !== null} onClose={() => { if (!modelMutation.isPending) setModelInterface(null); }} title={`修改网卡型号 · ${modelInterface?.mac || ""}`} description="网卡型号会写入虚拟机持久配置，重启后生效。当前仅支持 virtio 与 e1000。" testId="vm-network-model-modal" footer={<><Button variant="ghost" disabled={modelMutation.isPending} onClick={() => setModelInterface(null)}>取消</Button><Button data-testid="vm-network-model-submit" disabled={modelMutation.isPending || !modelInterface?.mac} onClick={submitModel}>{modelMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Pencil className="h-4 w-4" />}{modelMutation.isPending ? "正在保存..." : "保存型号"}</Button></>}>
+      <Modal open={modelInterface !== null} onClose={() => { if (!modelMutation.isPending) setModelInterface(null); }} title={i18nT("vms.m-094ec226", { p0: (modelInterface?.mac || "") })} description={i18nT("vms.m-c51e6992")} testId="vm-network-model-modal" footer={<><Button variant="ghost" disabled={modelMutation.isPending} onClick={() => setModelInterface(null)}>{i18nT("common.m-4d0b4688")}</Button><Button data-testid="vm-network-model-submit" disabled={modelMutation.isPending || !modelInterface?.mac} onClick={submitModel}>{modelMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Pencil className="h-4 w-4" />}{modelMutation.isPending ? i18nT("vms.m-d8d9e214") : i18nT("vms.m-5696677c")}</Button></>}>
         <div className="space-y-4">
-          <div className="rounded-md border bg-muted/20 px-3 py-2 text-sm"><span className="text-muted-foreground">当前型号：</span><span className="font-mono">{modelInterface?.model || "virtio"}</span></div>
+          <div className="rounded-md border bg-muted/20 px-3 py-2 text-sm"><span className="text-muted-foreground">{i18nT("vms.m-2e01e4a4")}</span><span className="font-mono">{modelInterface?.model || "virtio"}</span></div>
           <div className="space-y-2">
-            <Label htmlFor="vm-network-model-value">新网卡型号</Label>
+            <Label htmlFor="vm-network-model-value">{i18nT("vms.m-c2c84d1f")}</Label>
             <select id="vm-network-model-value" data-testid="vm-network-model-value" value={modelEditValue} onChange={(event) => setModelEditValue(event.target.value as VMNICModel)} disabled={modelMutation.isPending} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">
-              <option value="virtio">virtio（推荐，性能更好）</option>
-              <option value="e1000">e1000（兼容旧操作系统）</option>
+              <option value="virtio">{i18nT("vms.m-9c2d8b4a")}</option>
+              <option value="e1000">{i18nT("vms.m-5b9845b5")}</option>
             </select>
           </div>
           {modelError ? <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">{modelError}</p> : null}

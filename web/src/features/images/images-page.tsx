@@ -18,7 +18,8 @@ import { useStoragePoolsQuery, useStorageVolumesQuery } from "@/features/storage
 import { queryKeys } from "@/lib/query-keys";
 import { formatBytes } from "@/lib/utils";
 
-const timeFormatter = new Intl.DateTimeFormat("zh-CN", {
+import { currentLocale, i18nT, i18nTN } from "@/i18n";
+const timeFormatter = new Intl.DateTimeFormat(currentLocale(), {
   year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false,
 });
 
@@ -71,7 +72,7 @@ export function ImagesPage() {
   const readOnly = Boolean(session.data?.readOnly);
   const viewer = session.data?.user.role === "viewer";
   const canManage = Boolean(session.data) && !readOnly && !viewer;
-  const disabledReason = readOnly ? "系统当前处于只读模式" : viewer ? "当前账号没有管理镜像的权限" : "";
+  const disabledReason = readOnly ? i18nT("common.m-c3efee76") : viewer ? i18nT("images.m-ba526955") : "";
 
   useEffect(() => {
     if (form.pool || !activePools.length) return;
@@ -82,20 +83,20 @@ export function ImagesPage() {
   const registerMutation = useMutation({
     mutationFn: (input: VMImageInput) => api.registerImage(input),
     onSuccess: (image) => {
-      setNotice({ tone: "success", text: `镜像 ${image.name} 已登记。请刷新以计算 SHA-256 校验值。` });
+      setNotice({ tone: "success", text: i18nT("images.m-7bd787ce", { p0: (image.name) }) });
       setForm(initialForm);
       setFormOpen(false);
       void queryClient.invalidateQueries({ queryKey: imagesQueryKey });
     },
-    onError: (cause) => setNotice({ tone: "error", text: imageError(cause, "登记镜像失败，请稍后重试。") }),
+    onError: (cause) => setNotice({ tone: "error", text: imageError(cause, i18nT("images.m-5ec3e704")) }),
   });
 
   const uploadMutation = useMutation({
     mutationFn: async () => {
-      if (!uploadFile) throw new Error("请选择要上传的镜像文件。");
-      if (!/\.(qcow2|raw)$/i.test(uploadFile.name)) throw new Error("仅支持 .qcow2 和 .raw 镜像文件。");
+      if (!uploadFile) throw new Error(i18nT("images.m-c09da489"));
+      if (!/\.(qcow2|raw)$/i.test(uploadFile.name)) throw new Error(i18nT("images.m-88389842"));
       if (uploadFile.size < minImageBytes || uploadFile.size > maxImageBytes) {
-        throw new Error(`镜像大小必须在 ${formatBytes(minImageBytes)} 到 ${formatBytes(maxImageBytes)} 之间。`);
+        throw new Error(i18nT("images.m-ed066940", { p0: (formatBytes(minImageBytes)), p1: (formatBytes(maxImageBytes)) }));
       }
       const uploaded = await api.uploadStorageVolume(form.pool, uploadFile);
       try {
@@ -109,38 +110,38 @@ export function ImagesPage() {
           throw cause;
         } catch (cleanupCause) {
           if (cleanupCause === cause) throw cause;
-          throw new Error(`${imageError(cause, "镜像登记失败。")}；上传卷 ${uploaded.name} 自动清理失败，请到存储页手动处理。`);
+          throw new Error(i18nT("images.m-62ee9d31", { p0: (imageError(cause, i18nT("common.m-5d8b41ec"))), p1: (uploaded.name) }));
         }
       }
     },
     onSuccess: (image) => {
-      setNotice({ tone: "success", text: `镜像 ${image.name} 已上传并登记。可点击刷新计算 SHA-256。` });
+      setNotice({ tone: "success", text: i18nT("images.m-d9989d20", { p0: (image.name) }) });
       setForm(initialForm);
       setUploadFile(null);
       setFormOpen(false);
       void queryClient.invalidateQueries({ queryKey: imagesQueryKey });
       void queryClient.invalidateQueries({ queryKey: queryKeys.storage.root });
     },
-    onError: (cause) => setNotice({ tone: "error", text: imageError(cause, "上传镜像失败，请稍后重试。") }),
+    onError: (cause) => setNotice({ tone: "error", text: imageError(cause, i18nT("images.m-3158224b")) }),
   });
 
   const refreshMutation = useMutation({
     mutationFn: (image: VMImage) => api.refreshImage(image.id),
     onSuccess: (image) => {
-      setNotice({ tone: "success", text: `镜像 ${image.name} 的容量与 SHA-256 已刷新。` });
+      setNotice({ tone: "success", text: i18nT("images.m-a32743a9", { p0: (image.name) }) });
       void queryClient.invalidateQueries({ queryKey: imagesQueryKey });
     },
-    onError: (cause) => setNotice({ tone: "error", text: imageError(cause, "刷新镜像失败，请稍后重试。") }),
+    onError: (cause) => setNotice({ tone: "error", text: imageError(cause, i18nT("images.m-3f941ae1")) }),
   });
 
   const deleteMutation = useMutation({
     mutationFn: (image: VMImage) => api.deleteImage(image.id),
     onSuccess: (_, image) => {
       setDeleteTarget(null);
-      setNotice({ tone: "success", text: `镜像条目 ${image.name} 已移除；底层磁盘卷未被删除。` });
+      setNotice({ tone: "success", text: i18nT("images.m-03fab5a4", { p0: (image.name) }) });
       void queryClient.invalidateQueries({ queryKey: imagesQueryKey });
     },
-    onError: (cause) => setNotice({ tone: "error", text: imageError(cause, "移除镜像失败，请稍后重试。") }),
+    onError: (cause) => setNotice({ tone: "error", text: imageError(cause, i18nT("images.m-039a4df2")) }),
   });
 
   function update<K extends keyof ImageForm>(key: K, value: ImageForm[K]) {
@@ -183,17 +184,17 @@ export function ImagesPage() {
   return (
     <div data-testid="images-page">
       <PageHeader
-        title="镜像库"
-        breadcrumb="总览 / 镜像库"
-        description="上传或登记存储池中的 qcow2/raw 基础磁盘，作为新建虚拟机和模板的系统盘来源。创建虚拟机时使用全量克隆。"
-        actions={<div className="flex flex-wrap gap-2"><Button variant="outline" data-testid="image-upload-toggle" onClick={() => openCreate("upload")} disabled={!canManage} title={canManage ? undefined : disabledReason}><Upload className="h-4 w-4" />上传镜像</Button><Button data-testid="image-create-toggle" onClick={() => openCreate("register")} disabled={!canManage} title={canManage ? undefined : disabledReason}><Plus className="h-4 w-4" />登记已有卷</Button></div>}
+        title={i18nT("common.m-3349c876")}
+        breadcrumb={i18nT("images.m-0e359a50")}
+        description={i18nT("images.m-b5d0e3a7")}
+        actions={<div className="flex flex-wrap gap-2"><Button variant="outline" data-testid="image-upload-toggle" onClick={() => openCreate("upload")} disabled={!canManage} title={canManage ? undefined : disabledReason}><Upload className="h-4 w-4" />{i18nT("images.m-db010a9f")}</Button><Button data-testid="image-create-toggle" onClick={() => openCreate("register")} disabled={!canManage} title={canManage ? undefined : disabledReason}><Plus className="h-4 w-4" />{i18nT("images.m-a51d4c22")}</Button></div>}
       />
 
       <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        <Badge variant="outline"><Layers3 className="h-3 w-3" />共 <span data-testid="image-total">{images.length}</span> 个镜像</Badge>
-        <Badge variant="outline">全量克隆</Badge>
-        <Badge variant="outline">SHA-256 按需计算</Badge>
-        {readOnly || viewer ? <span className="text-warning" data-testid="image-read-only-notice">{disabledReason}，镜像写操作已禁用。</span> : null}
+        <Badge variant="outline"><Layers3 className="h-3 w-3" />{i18nT("common.m-3b6ef811")} <span data-testid="image-total">{images.length}</span> {i18nT("images.m-3ab694c8")}</Badge>
+        <Badge variant="outline">{i18nT("images.m-e6dfdc18")}</Badge>
+        <Badge variant="outline">{i18nT("images.m-29b40771")}</Badge>
+        {readOnly || viewer ? <span className="text-warning" data-testid="image-read-only-notice">{i18nT("images.m-354c88f8", { p0: (disabledReason) })}</span> : null}
       </div>
 
       {notice ? <p role="status" data-testid="image-notice" className={notice.tone === "success" ? "mb-4 flex items-center gap-2 rounded-md border border-success/30 bg-success/5 px-3 py-2 text-sm text-success" : "mb-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive"}>{notice.tone === "success" ? <CheckCircle2 className="h-4 w-4" /> : null}{notice.text}</p> : null}
@@ -201,17 +202,17 @@ export function ImagesPage() {
       {formOpen ? (
         <Card className="mb-4" data-testid="image-form-card">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><ImageIcon className="h-4 w-4 text-primary" />{formMode === "upload" ? "上传并登记新镜像" : "登记已有磁盘卷"}</CardTitle>
-            <CardDescription>{formMode === "upload" ? "上传 qcow2/raw 文件到目标存储池，完成后自动登记为镜像。只支持 1 MiB 至 256 GiB 的文件。" : "只接受活跃存储池中的 qcow2/raw 卷。登记不会修改磁盘内容，也不会上传文件。"}</CardDescription>
+            <CardTitle className="flex items-center gap-2"><ImageIcon className="h-4 w-4 text-primary" />{formMode === "upload" ? i18nT("images.m-c9a87dc3") : i18nT("images.m-36a73f2f")}</CardTitle>
+            <CardDescription>{formMode === "upload" ? i18nT("images.m-3be149e6") : i18nT("images.m-a64b7536")}</CardDescription>
           </CardHeader>
           <CardContent>
             <form className="space-y-4" onSubmit={submit} data-testid="image-form">
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="space-y-2"><Label htmlFor="image-name">镜像名称</Label><Input id="image-name" data-testid="image-name" value={form.name} onChange={(event) => update("name", event.target.value)} placeholder="ubuntu-24.04-cloud" required maxLength={64} /></div>
-                <div className="space-y-2"><Label htmlFor="image-pool">存储池</Label><select id="image-pool" data-testid="image-pool" value={form.pool} onChange={(event) => { update("pool", event.target.value); update("volume", ""); }} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">{!activePools.length ? <option value="">{poolsQuery.isLoading ? "正在读取存储池..." : "没有活跃存储池"}</option> : null}{activePools.map((pool) => <option key={pool.uuid || pool.name} value={pool.name}>{pool.name} · {pool.targetPath || "无目标路径"}</option>)}</select></div>
+                <div className="space-y-2"><Label htmlFor="image-name">{i18nT("images.m-61baed84")}</Label><Input id="image-name" data-testid="image-name" value={form.name} onChange={(event) => update("name", event.target.value)} placeholder="ubuntu-24.04-cloud" required maxLength={64} /></div>
+                <div className="space-y-2"><Label htmlFor="image-pool">{i18nT("common.m-6440c615")}</Label><select id="image-pool" data-testid="image-pool" value={form.pool} onChange={(event) => { update("pool", event.target.value); update("volume", ""); }} className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm">{!activePools.length ? <option value="">{poolsQuery.isLoading ? i18nT("common.m-b7684fcb") : i18nT("common.m-8d3c11cd")}</option> : null}{activePools.map((pool) => <option key={pool.uuid || pool.name} value={pool.name}>{pool.name} · {pool.targetPath || i18nT("common.m-d7f5c050")}</option>)}</select></div>
                 {formMode === "upload" ? (
                   <div className="space-y-2">
-                    <Label htmlFor="image-upload-file">镜像文件</Label>
+                    <Label htmlFor="image-upload-file">{i18nT("images.m-5608bdd3")}</Label>
                     <Input id="image-upload-file" data-testid="image-upload-file" type="file" accept=".qcow2,.raw" required onChange={(event) => {
                       const file = event.target.files?.[0] ?? null;
                       setUploadFile(file);
@@ -223,52 +224,52 @@ export function ImagesPage() {
                         }));
                       }
                     }} className="h-9 py-1 text-xs" />
-                    <p className="text-xs text-muted-foreground">{uploadFile ? `${uploadFile.name} · ${formatBytes(uploadFile.size)}` : "支持 .qcow2 / .raw"}</p>
+                    <p className="text-xs text-muted-foreground">{uploadFile ? `${uploadFile.name} · ${formatBytes(uploadFile.size)}` : i18nT("images.m-87616ef9")}</p>
                   </div>
                 ) : (
-                  <div className="space-y-2"><Label htmlFor="image-volume">磁盘卷</Label><select id="image-volume" data-testid="image-volume" value={form.volume} onChange={(event) => selectVolume(event.target.value)} required className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"><option value="">{volumesQuery.isLoading ? "正在读取存储卷..." : "选择 qcow2/raw 卷"}</option>{volumes.map((volume) => <option key={volume.path || volume.name} value={volume.name}>{volume.name} · {formatBytes(volume.capacityBytes)}</option>)}</select></div>
+                  <div className="space-y-2"><Label htmlFor="image-volume">{i18nT("images.m-bc75fc7f")}</Label><select id="image-volume" data-testid="image-volume" value={form.volume} onChange={(event) => selectVolume(event.target.value)} required className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm"><option value="">{volumesQuery.isLoading ? i18nT("common.m-5dbf2308") : i18nT("images.m-07be1db4")}</option>{volumes.map((volume) => <option key={volume.path || volume.name} value={volume.name}>{volume.name} · {formatBytes(volume.capacityBytes)}</option>)}</select></div>
                 )}
-                <div className="space-y-2"><Label htmlFor="image-description">描述</Label><Input id="image-description" value={form.description} onChange={(event) => update("description", event.target.value)} placeholder="Ubuntu 24.04 LTS Cloud Image" maxLength={512} /></div>
-                <div className="space-y-2"><Label htmlFor="image-os-family">OS 家族</Label><Input id="image-os-family" value={form.osFamily} onChange={(event) => update("osFamily", event.target.value)} placeholder="linux" maxLength={32} /></div>
-                <div className="space-y-2"><Label htmlFor="image-os-name">OS 名称</Label><Input id="image-os-name" value={form.osName} onChange={(event) => update("osName", event.target.value)} placeholder="Ubuntu 24.04 LTS" maxLength={64} /></div>
-                <div className="space-y-2"><Label htmlFor="image-architecture">架构</Label><Input id="image-architecture" value={form.architecture} onChange={(event) => update("architecture", event.target.value)} placeholder="x86_64" maxLength={32} /></div>
+                <div className="space-y-2"><Label htmlFor="image-description">{i18nT("common.m-412f54dc")}</Label><Input id="image-description" value={form.description} onChange={(event) => update("description", event.target.value)} placeholder="Ubuntu 24.04 LTS Cloud Image" maxLength={512} /></div>
+                <div className="space-y-2"><Label htmlFor="image-os-family">{i18nT("images.m-8fdfc080")}</Label><Input id="image-os-family" value={form.osFamily} onChange={(event) => update("osFamily", event.target.value)} placeholder="linux" maxLength={32} /></div>
+                <div className="space-y-2"><Label htmlFor="image-os-name">{i18nT("images.m-7f6c6925")}</Label><Input id="image-os-name" value={form.osName} onChange={(event) => update("osName", event.target.value)} placeholder="Ubuntu 24.04 LTS" maxLength={64} /></div>
+                <div className="space-y-2"><Label htmlFor="image-architecture">{i18nT("common.m-ad929e51")}</Label><Input id="image-architecture" value={form.architecture} onChange={(event) => update("architecture", event.target.value)} placeholder="x86_64" maxLength={32} /></div>
               </div>
-              <div className="flex flex-wrap gap-2"><Button type="submit" data-testid="image-submit" disabled={(formMode === "upload" ? uploadMutation.isPending : registerMutation.isPending) || !form.name.trim() || !form.pool || (formMode === "upload" ? !uploadFile : !form.volume)}>{formMode === "upload" ? (uploadMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />) : (registerMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />)}{formMode === "upload" ? (uploadMutation.isPending ? "正在上传..." : "上传并登记") : "登记镜像"}</Button><Button type="button" variant="outline" onClick={() => setFormOpen(false)} disabled={uploadMutation.isPending || registerMutation.isPending}>取消</Button></div>
+              <div className="flex flex-wrap gap-2"><Button type="submit" data-testid="image-submit" disabled={(formMode === "upload" ? uploadMutation.isPending : registerMutation.isPending) || !form.name.trim() || !form.pool || (formMode === "upload" ? !uploadFile : !form.volume)}>{formMode === "upload" ? (uploadMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />) : (registerMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />)}{formMode === "upload" ? (uploadMutation.isPending ? i18nT("images.m-4730d8c0") : i18nT("images.m-e3c20e75")) : i18nT("common.m-8883f8b1")}</Button><Button type="button" variant="outline" onClick={() => setFormOpen(false)} disabled={uploadMutation.isPending || registerMutation.isPending}>{i18nT("common.m-4d0b4688")}</Button></div>
             </form>
           </CardContent>
         </Card>
       ) : null}
 
       <Card>
-        <CardHeader><CardTitle className="flex items-center gap-2"><Database className="h-4 w-4 text-primary" />镜像清单</CardTitle><CardDescription>移除镜像只删除 VirtMgr 元数据；被模板引用时后端会拒绝移除。底层存储卷始终保留。</CardDescription></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2"><Database className="h-4 w-4 text-primary" />{i18nT("images.m-877f98ef")}</CardTitle><CardDescription>{i18nT("images.m-817f3fa5")}</CardDescription></CardHeader>
         <CardContent className="p-0">
-          {query.isLoading ? <LoadingState label="正在读取镜像库" /> : null}
-          {query.isError ? <ErrorState message={query.error instanceof Error ? query.error.message : "无法读取镜像库"} onRetry={() => void query.refetch()} className="m-4" /> : null}
-          {!query.isLoading && !query.isError && images.length === 0 ? <div className="px-5 py-16 text-center" data-testid="image-empty"><ImageIcon className="mx-auto h-7 w-7 text-muted-foreground" /><p className="mt-3 text-sm font-medium">镜像库为空</p><p className="mt-1 text-xs text-muted-foreground">先把已有 qcow2/raw 卷登记为镜像，再在新建虚拟机或模板中选择。</p></div> : null}
+          {query.isLoading ? <LoadingState label={i18nT("images.m-a4fb49ad")} /> : null}
+          {query.isError ? <ErrorState message={query.error instanceof Error ? query.error.message : i18nT("images.m-378e2256")} onRetry={() => void query.refetch()} className="m-4" /> : null}
+          {!query.isLoading && !query.isError && images.length === 0 ? <div className="px-5 py-16 text-center" data-testid="image-empty"><ImageIcon className="mx-auto h-7 w-7 text-muted-foreground" /><p className="mt-3 text-sm font-medium">{i18nT("common.m-d7c684f0")}</p><p className="mt-1 text-xs text-muted-foreground">{i18nT("images.m-adda7ac1")}</p></div> : null}
           {images.length ? <Table className="min-w-[1080px]">
-            <TableHeader><TableRow><TableHead>镜像</TableHead><TableHead>来源</TableHead><TableHead>格式</TableHead><TableHead>容量</TableHead><TableHead>操作系统</TableHead><TableHead>SHA-256</TableHead><TableHead>更新时间</TableHead><TableHead className="text-right">操作</TableHead></TableRow></TableHeader>
+            <TableHeader><TableRow><TableHead>{i18nT("common.m-e64cd655")}</TableHead><TableHead>{i18nT("common.m-c63f79e6")}</TableHead><TableHead>{i18nT("common.m-9d2601c8")}</TableHead><TableHead>{i18nT("common.m-5ca390fc")}</TableHead><TableHead>{i18nT("common.m-7c30099b")}</TableHead><TableHead>SHA-256</TableHead><TableHead>{i18nT("common.m-093dea88")}</TableHead><TableHead className="text-right">{i18nT("common.m-f3ea6d34")}</TableHead></TableRow></TableHeader>
             <TableBody>{images.map((image) => (
               <TableRow key={image.id} data-testid={`image-row-${image.id}`}>
-                <TableCell><p className="font-medium">{image.name}</p><p className="max-w-64 truncate text-xs text-muted-foreground">{image.description || "无描述"}</p></TableCell>
+                <TableCell><p className="font-medium">{image.name}</p><p className="max-w-64 truncate text-xs text-muted-foreground">{image.description || i18nT("common.m-2070d97c")}</p></TableCell>
                 <TableCell className="text-xs"><p className="flex items-center gap-1"><HardDrive className="h-3 w-3" />{image.pool}</p><p className="max-w-48 truncate font-mono text-[10px] text-muted-foreground" title={image.volume}>{image.volume}</p></TableCell>
                 <TableCell><Badge variant="outline">{image.format}</Badge></TableCell>
-                <TableCell className="whitespace-nowrap text-xs"><p>{formatBytes(image.capacityBytes)}</p><p className="text-muted-foreground">占用 {formatBytes(image.allocationBytes)}</p></TableCell>
+                <TableCell className="whitespace-nowrap text-xs"><p>{formatBytes(image.capacityBytes)}</p><p className="text-muted-foreground">{i18nT("images.m-c4fd8007", { p0: (formatBytes(image.allocationBytes)) })}</p></TableCell>
                 <TableCell className="text-xs"><p>{image.osName || "-"}</p><p className="text-muted-foreground">{image.osFamily || "unknown"} · {image.architecture || "-"}</p></TableCell>
-                <TableCell><p className="max-w-40 truncate font-mono text-[10px]" title={image.sha256 || "尚未计算"}>{image.sha256 ? `${image.sha256.slice(0, 16)}…` : "未计算"}</p><p className="text-[10px] text-muted-foreground">{image.sha256 ? <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3 w-3" />已计算</span> : "点击刷新计算"}</p></TableCell>
+                <TableCell><p className="max-w-40 truncate font-mono text-[10px]" title={image.sha256 || i18nT("images.m-8ef272bb")}>{image.sha256 ? `${image.sha256.slice(0, 16)}…` : i18nT("images.m-0141035a")}</p><p className="text-[10px] text-muted-foreground">{image.sha256 ? <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3 w-3" />{i18nT("images.m-2611508a")}</span> : i18nT("images.m-b9a299e7")}</p></TableCell>
                 <TableCell className="whitespace-nowrap text-xs text-muted-foreground">{formatTime(image.updatedAt)}</TableCell>
-                <TableCell><div className="flex justify-end gap-1"><Button variant="outline" size="sm" data-testid={`image-refresh-${image.id}`} disabled={!canManage || refreshMutation.isPending} title={canManage ? "计算 SHA-256 并刷新容量" : disabledReason} onClick={() => refreshMutation.mutate(image)}>{refreshMutation.isPending && refreshMutation.variables?.id === image.id ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}刷新</Button><Button variant="outline" size="sm" data-testid={`image-delete-${image.id}`} disabled={!canManage || deleteMutation.isPending} title={canManage ? "仅移除镜像条目" : disabledReason} onClick={() => setDeleteTarget(image)}><Trash2 className="h-3.5 w-3.5" />移除</Button></div></TableCell>
+                <TableCell><div className="flex justify-end gap-1"><Button variant="outline" size="sm" data-testid={`image-refresh-${image.id}`} disabled={!canManage || refreshMutation.isPending} title={canManage ? i18nT("images.m-22163cad") : disabledReason} onClick={() => refreshMutation.mutate(image)}>{i18nTN("common.m-71b7678f", { p0: (refreshMutation.isPending && refreshMutation.variables?.id === image.id ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />) })}</Button><Button variant="outline" size="sm" data-testid={`image-delete-${image.id}`} disabled={!canManage || deleteMutation.isPending} title={canManage ? i18nT("images.m-8c715da1") : disabledReason} onClick={() => setDeleteTarget(image)}><Trash2 className="h-3.5 w-3.5" />{i18nT("images.m-2f752c00")}</Button></div></TableCell>
               </TableRow>
             ))}</TableBody>
           </Table> : null}
         </CardContent>
       </Card>
 
-      <div className="mt-4 flex items-start gap-2 rounded-md border bg-muted/25 px-3 py-2 text-xs text-muted-foreground"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /><p>创建虚拟机时可选择全量克隆，或为 qcow2 镜像选择同存储池链接克隆。链接克隆的基础卷在子卷存在时禁止删除；跨池自动搬移和镜像格式转换暂未提供。</p></div>
+      <div className="mt-4 flex items-start gap-2 rounded-md border bg-muted/25 px-3 py-2 text-xs text-muted-foreground"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /><p>{i18nT("images.m-d7dece1c")}</p></div>
 
       <AlertDialog open={Boolean(deleteTarget)} onOpenChange={(open) => { if (!open) setDeleteTarget(null); }}>
         <AlertDialogContent>
-          <AlertDialogHeader><AlertDialogTitle>移除镜像条目？</AlertDialogTitle><AlertDialogDescription>将从 VirtMgr 移除 {deleteTarget?.name} 的登记信息，但不会删除存储池中的卷 {deleteTarget?.volume}。被模板引用时操作会失败。</AlertDialogDescription></AlertDialogHeader>
-          <AlertDialogFooter><AlertDialogCancel>取消</AlertDialogCancel><Button variant="destructive" data-testid="confirm-delete-image" disabled={!deleteTarget || deleteMutation.isPending} onClick={() => { if (deleteTarget) deleteMutation.mutate(deleteTarget); }}>{deleteMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}确认移除</Button></AlertDialogFooter>
+          <AlertDialogHeader><AlertDialogTitle>{i18nT("images.m-33db6903")}</AlertDialogTitle><AlertDialogDescription>{i18nT("images.m-6117a969", { p0: (deleteTarget?.name), p1: (deleteTarget?.volume) })}</AlertDialogDescription></AlertDialogHeader>
+          <AlertDialogFooter><AlertDialogCancel>{i18nT("common.m-4d0b4688")}</AlertDialogCancel><Button variant="destructive" data-testid="confirm-delete-image" disabled={!deleteTarget || deleteMutation.isPending} onClick={() => { if (deleteTarget) deleteMutation.mutate(deleteTarget); }}>{i18nTN("common.m-5f7c1714", { p0: (deleteMutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />) })}</Button></AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>

@@ -1,5 +1,6 @@
 import type { Role, VMXMLFormat } from "@/api/types";
 
+import { i18nT } from "@/i18n";
 export const maxVMXMLBytes = 512 * 1024;
 
 export function canEditVMConfigXML(role: Role | undefined, readOnly: boolean, persistent: boolean, format: VMXMLFormat) {
@@ -7,7 +8,7 @@ export function canEditVMConfigXML(role: Role | undefined, readOnly: boolean, pe
 }
 
 export function validateVMXMLDraft(xmlText: string) {
-  if (!xmlText.trim()) return "域 XML 不能为空。";
-  if (new TextEncoder().encode(xmlText).length > maxVMXMLBytes) return "域 XML 不能超过 512 KiB。";
+  if (!xmlText.trim()) return i18nT("vms.m-d8a27a6c");
+  if (new TextEncoder().encode(xmlText).length > maxVMXMLBytes) return i18nT("vms.m-eb3b35ec");
   return "";
 }

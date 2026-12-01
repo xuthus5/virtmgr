@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { vmQueryKey } from "@/features/vms/use-vm-query";
 import { queryKeys } from "@/lib/query-keys";
 
+import { i18nT } from "@/i18n";
 function tagText(tags?: string[]) {
   return (tags ?? []).join(", ");
 }
@@ -53,9 +54,9 @@ export function VMMetadataCard({ vm, canMutate, disabledReason }: {
       void queryClient.invalidateQueries({ queryKey: queryKeys.vms.root });
       setEditing(false);
       setError("");
-      setNotice("虚拟机组织信息已保存。");
+      setNotice(i18nT("vms.m-f4c25385"));
     },
-    onError: (cause) => setError(cause instanceof ApiError ? cause.message : "保存虚拟机标签失败，请稍后重试。"),
+    onError: (cause) => setError(cause instanceof ApiError ? cause.message : i18nT("vms.m-be24c8c7")),
   });
 
   return (
@@ -63,12 +64,12 @@ export function VMMetadataCard({ vm, canMutate, disabledReason }: {
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <CardTitle className="flex items-center gap-2"><FolderTree className="h-4 w-4 text-primary" />文件夹、分组与标签</CardTitle>
-            <CardDescription>用层级文件夹浏览资源，用资源分组表达业务归属；元数据保存在 VirtMgr 数据库中。</CardDescription>
+            <CardTitle className="flex items-center gap-2"><FolderTree className="h-4 w-4 text-primary" />{i18nT("vms.m-f6c251e6")}</CardTitle>
+            <CardDescription>{i18nT("vms.m-577481dc")}</CardDescription>
           </div>
           <div className="flex items-center gap-2">
-            {vm.metadata?.updatedBy ? <Badge variant="outline">最近更新 {vm.metadata.updatedBy}</Badge> : null}
-            {!editing ? <Button size="sm" variant="outline" disabled={!canMutate} title={canMutate ? "编辑文件夹、分组、标签与备注" : disabledReason} onClick={() => { setNotice(""); setError(""); setEditing(true); }}>编辑</Button> : null}
+            {vm.metadata?.updatedBy ? <Badge variant="outline">{i18nT("vms.m-c26c7206", { p0: (vm.metadata.updatedBy) })}</Badge> : null}
+            {!editing ? <Button size="sm" variant="outline" disabled={!canMutate} title={canMutate ? i18nT("vms.m-462472fa") : disabledReason} onClick={() => { setNotice(""); setError(""); setEditing(true); }}>{i18nT("common.m-a7f814c0")}</Button> : null}
           </div>
         </div>
       </CardHeader>
@@ -77,31 +78,31 @@ export function VMMetadataCard({ vm, canMutate, disabledReason }: {
           <div className="space-y-3">
             <div className="grid gap-3 md:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="vm-metadata-folder">文件夹</Label>
-                <Input id="vm-metadata-folder" data-testid="vm-metadata-folder" value={folder} maxLength={255} placeholder="生产/数据库" onChange={(event) => setFolder(event.target.value)} />
-                <p className="text-xs text-muted-foreground">使用 / 分隔层级，最多 8 层；留空表示未归档。</p>
+                <Label htmlFor="vm-metadata-folder">{i18nT("vms.m-46ecac29")}</Label>
+                <Input id="vm-metadata-folder" data-testid="vm-metadata-folder" value={folder} maxLength={255} placeholder={i18nT("vms.m-d8883cd6")} onChange={(event) => setFolder(event.target.value)} />
+                <p className="text-xs text-muted-foreground">{i18nT("vms.m-e5be5813")}</p>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="vm-metadata-group">资源分组</Label>
-                <Input id="vm-metadata-group" data-testid="vm-metadata-group" value={resourceGroup} maxLength={128} placeholder="核心业务" onChange={(event) => setResourceGroup(event.target.value)} />
-                <p className="text-xs text-muted-foreground">用于跨文件夹的业务归属和筛选。</p>
+                <Label htmlFor="vm-metadata-group">{i18nT("vms.m-c6153198")}</Label>
+                <Input id="vm-metadata-group" data-testid="vm-metadata-group" value={resourceGroup} maxLength={128} placeholder={i18nT("vms.m-018391ed")} onChange={(event) => setResourceGroup(event.target.value)} />
+                <p className="text-xs text-muted-foreground">{i18nT("vms.m-63b9fe04")}</p>
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="vm-metadata-tags">标签</Label>
-              <Input id="vm-metadata-tags" data-testid="vm-metadata-tags" value={tags} maxLength={1024} placeholder="prod, database, 华东" onChange={(event) => setTags(event.target.value)} />
-              <p className="text-xs text-muted-foreground">使用逗号分隔，最多 20 个；自动去重和忽略空白。</p>
+              <Label htmlFor="vm-metadata-tags">{i18nT("vms.m-ae0a7afe")}</Label>
+              <Input id="vm-metadata-tags" data-testid="vm-metadata-tags" value={tags} maxLength={1024} placeholder={i18nT("vms.m-c076c941")} onChange={(event) => setTags(event.target.value)} />
+              <p className="text-xs text-muted-foreground">{i18nT("vms.m-090a59b3")}</p>
             </div>
             <div className="grid gap-3 md:grid-cols-2">
-              <div className="space-y-2"><Label htmlFor="vm-metadata-owner">负责人</Label><Input id="vm-metadata-owner" data-testid="vm-metadata-owner" value={owner} maxLength={128} placeholder="例如 platform-team" onChange={(event) => setOwner(event.target.value)} /></div>
-              <div className="space-y-2"><Label htmlFor="vm-metadata-note">备注</Label><Textarea id="vm-metadata-note" data-testid="vm-metadata-note" value={note} maxLength={2000} rows={3} placeholder="用途、维护窗口或联系信息" onChange={(event) => setNote(event.target.value)} /></div>
+              <div className="space-y-2"><Label htmlFor="vm-metadata-owner">{i18nT("vms.m-974d383f")}</Label><Input id="vm-metadata-owner" data-testid="vm-metadata-owner" value={owner} maxLength={128} placeholder={i18nT("vms.m-249270f9")} onChange={(event) => setOwner(event.target.value)} /></div>
+              <div className="space-y-2"><Label htmlFor="vm-metadata-note">{i18nT("vms.m-e0361480")}</Label><Textarea id="vm-metadata-note" data-testid="vm-metadata-note" value={note} maxLength={2000} rows={3} placeholder={i18nT("vms.m-98324087")} onChange={(event) => setNote(event.target.value)} /></div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Button size="sm" data-testid="vm-metadata-save" disabled={mutation.isPending} onClick={() => mutation.mutate()}>
                 {mutation.isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
-                {mutation.isPending ? "保存中..." : "保存"}
+                {mutation.isPending ? i18nT("vms.m-d70d4250") : i18nT("vms.m-fadf24db")}
               </Button>
-              <Button size="sm" variant="ghost" disabled={mutation.isPending} onClick={() => { setEditing(false); setError(""); }}>取消</Button>
+              <Button size="sm" variant="ghost" disabled={mutation.isPending} onClick={() => { setEditing(false); setError(""); }}>{i18nT("common.m-4d0b4688")}</Button>
             </div>
           </div>
         ) : (
@@ -109,11 +110,11 @@ export function VMMetadataCard({ vm, canMutate, disabledReason }: {
             <div className="flex flex-wrap gap-1.5">
               {vm.metadata?.folder ? <Badge variant="outline" className="font-mono"><FolderTree className="mr-1 h-3 w-3" />{vm.metadata.folder}</Badge> : null}
               {vm.metadata?.resourceGroup ? <Badge><Tags className="mr-1 h-3 w-3" />{vm.metadata.resourceGroup}</Badge> : null}
-              {vm.metadata?.tags?.length ? vm.metadata.tags.map((tag) => <Badge key={tag} variant="secondary">{tag}</Badge>) : <span className="text-sm text-muted-foreground">未设置标签</span>}
+              {vm.metadata?.tags?.length ? vm.metadata.tags.map((tag) => <Badge key={tag} variant="secondary">{tag}</Badge>) : <span className="text-sm text-muted-foreground">{i18nT("vms.m-e2e897ce")}</span>}
             </div>
             <div className="grid gap-3 text-sm md:grid-cols-2">
-              <div><p className="text-xs text-muted-foreground">负责人</p><p className="mt-1">{vm.metadata?.owner || "-"}</p></div>
-              <div><p className="text-xs text-muted-foreground">备注</p><p className="mt-1 whitespace-pre-wrap">{vm.metadata?.note || "-"}</p></div>
+              <div><p className="text-xs text-muted-foreground">{i18nT("vms.m-974d383f")}</p><p className="mt-1">{vm.metadata?.owner || "-"}</p></div>
+              <div><p className="text-xs text-muted-foreground">{i18nT("vms.m-e0361480")}</p><p className="mt-1 whitespace-pre-wrap">{vm.metadata?.note || "-"}</p></div>
             </div>
           </div>
         )}

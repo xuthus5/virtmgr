@@ -6,6 +6,7 @@ import type { ConsoleConnectionState, VNCScaleMode } from "@/features/console/co
 import { consoleWebSocketURL } from "@/features/console/console-model";
 import { openRetryingConsoleSocket } from "@/features/console/console-socket";
 
+import { i18nT } from "@/i18n";
 type VNCStateEvent = CustomEvent<{ clean?: boolean }>;
 type VNCSecurityEvent = CustomEvent<{ reason?: string }>;
 
@@ -23,7 +24,7 @@ function typeDelay(ms: number) {
 }
 
 function typeAbortError() {
-  return new DOMException("已停止键入", "AbortError");
+  return new DOMException(i18nT("console.m-2310770c"), "AbortError");
 }
 
 export function useVNCSession({
@@ -62,10 +63,10 @@ export function useVNCSession({
 
   const typeText = useCallback(async (text: string, options: TypeTextOptions = {}) => {
     const rfb = rfbRef.current;
-    if (!rfb || !connectedRef.current) throw new Error("VNC 控制台尚未连接。");
-    if (typingRef.current) throw new Error("已有键入任务正在进行。");
+    if (!rfb || !connectedRef.current) throw new Error(i18nT("console.m-09f9a5b0"));
+    if (typingRef.current) throw new Error(i18nT("console.m-ce28ca39"));
     const analysis = analyzeConsoleTextInput(text);
-    if (analysis.unsupported.length > 0) throw new Error("键入内容包含非 ASCII 字符。");
+    if (analysis.unsupported.length > 0) throw new Error(i18nT("console.m-9eebf74b"));
     if (analysis.keystrokes.length === 0) return 0;
 
     typingRef.current = true;
@@ -73,7 +74,7 @@ export function useVNCSession({
     try {
       for (let index = 0; index < analysis.keystrokes.length; index += 1) {
         if (options.signal?.aborted) throw typeAbortError();
-        if (!connectedRef.current) throw new Error("VNC 控制台连接已断开。");
+        if (!connectedRef.current) throw new Error(i18nT("console.m-12229322"));
         const keystroke = analysis.keystrokes[index];
         if (keystroke.shift) rfb.sendKey(CONSOLE_SHIFT_KEYSYM, "ShiftLeft", true);
         rfb.sendKey(keystroke.keysym, keystroke.code, true);
@@ -114,7 +115,7 @@ export function useVNCSession({
     async function connect() {
       connectedRef.current = false;
       setError("");
-      setConnectionNote("正在申请一次性控制台凭证…");
+      setConnectionNote(i18nT("console.m-fbbfc4a4"));
       setState("authorizing");
       try {
         const { default: RFBClient } = await import("@novnc/novnc");
@@ -130,19 +131,19 @@ export function useVNCSession({
             if (disposed) return;
             setState("connecting");
             setConnectionNote(current === 1
-              ? "正在申请凭证并建立安全 WebSocket 通道…"
-              : `正在进行第 ${current}/${total} 次连接尝试…`);
+              ? i18nT("console.m-012d3629")
+              : i18nT("console.m-9ca6932f", { p0: (current), p1: (total) }));
           },
           onRetry: (failedAttempt, total, delayMs) => {
             if (disposed) return;
-            setConnectionNote(`上次连接未完成，${Math.ceil(delayMs / 1_000)} 秒后进行第 ${failedAttempt + 1}/${total} 次尝试…`);
+            setConnectionNote(i18nT("console.m-f9e1442f", { p0: (Math.ceil(delayMs / 1_000)), p1: (failedAttempt + 1), p2: (total) }));
           },
         });
         if (disposed || !screenRef.current) {
           socket.close();
           return;
         }
-        setConnectionNote("WebSocket 已建立，正在等待 VNC 协议握手…");
+        setConnectionNote(i18nT("console.m-301eea2d"));
         screenRef.current.replaceChildren();
         rfb = new RFBClient(screenRef.current, socket, { shared: true });
         rfb.scaleViewport = scaleModeRef.current === "fit";
@@ -166,7 +167,7 @@ export function useVNCSession({
           const event = _event as VNCStateEvent;
           if (disposed || vncHandshakeTimedOut) return;
           setState("disconnected");
-          if (!event.detail.clean) setError("控制台连接已中断，请重新连接。");
+          if (!event.detail.clean) setError(i18nT("console.m-db32f24c"));
         });
         rfb.addEventListener("securityfailure", (event: Event) => {
           connectedRef.current = false;
@@ -174,13 +175,13 @@ export function useVNCSession({
           if (disposed) return;
           const failure = event as VNCSecurityEvent;
           setState("error");
-          setError(failure.detail.reason || "VNC 安全协商失败，请重新连接。");
+          setError(failure.detail.reason || i18nT("console.m-c973495e"));
         });
         handshakeTimer = window.setTimeout(() => {
           if (disposed || connectedRef.current) return;
           vncHandshakeTimedOut = true;
           setState("error");
-          setError(`WebSocket 已建立，但 ${VNC_HANDSHAKE_TIMEOUT_MS / 1_000} 秒内未收到 VNC 协议握手。请重新连接；若频繁出现，说明代理链路能建连但数据通道不稳定。`);
+          setError(i18nT("console.m-5f283487", { p0: (VNC_HANDSHAKE_TIMEOUT_MS / 1_000) }));
           try {
             rfb?.disconnect();
           } catch {
@@ -193,7 +194,7 @@ export function useVNCSession({
         if (disposed) return;
         setState("error");
         setConnectionNote("");
-        setError(cause instanceof ApiError ? cause.message : cause instanceof Error ? cause.message : "无法建立 VNC 连接。");
+        setError(cause instanceof ApiError ? cause.message : cause instanceof Error ? cause.message : i18nT("console.m-6003d370"));
       }
     }
 
